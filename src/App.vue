@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Languages, Menu, X, MessageCircle } from 'lucide-vue-next'
 
@@ -11,6 +11,7 @@ import ProjectsSection from './components/section/ProjectsSection.vue'
 import ContactSection from './components/section/ContactSection.vue'
 import Footer from './components/section/FooterSection.vue'
 import { navigateTo } from './navigation.js'
+import { LOCALE_PATHS } from './i18n.js'
 
 const isDark = ref(false)
 const showMenu = ref(false)
@@ -37,20 +38,10 @@ const navigateFromMenu = (id) => {
   navigateTo(id)
 }
 
-const toggleLang = () => {
-  locale.value = locale.value === 'fr' ? 'en' : 'fr'
-  localStorage.setItem('lang', locale.value)
-}
-
-// L'attribut lang doit suivre la langue affichée (crawlers + lecteurs d'écran).
-// Garde `typeof document` : ce composant est aussi rendu côté serveur au moment du pré-rendu.
-watch(
-  locale,
-  (value) => {
-    if (typeof document !== 'undefined') document.documentElement.lang = value
-  },
-  { immediate: true },
-)
+// Le changement de langue est un vrai lien vers l'autre URL (`/` ↔ `/en`) : les robots le suivent
+// et chaque version est indexée séparément. La langue de chaque page est fixée par son URL.
+const otherLocale = computed(() => (locale.value === 'fr' ? 'en' : 'fr'))
+const otherLocaleHref = computed(() => LOCALE_PATHS[otherLocale.value])
 
 onMounted(() => {
   const visible = new Set()
@@ -133,13 +124,15 @@ onBeforeUnmount(() => shortcutObserver?.disconnect())
       </ul>
 
       <div class="flex items-center gap-4">
-        <button
-          @click="toggleLang"
+        <a
+          :href="otherLocaleHref"
+          :hreflang="otherLocale"
+          :lang="otherLocale"
           class="hidden md:inline-flex p-2 rounded-full cursor-pointer border border-primary text-primary hover:bg-muted transition"
-          :aria-label="locale === 'fr' ? 'Passer à l’anglais' : 'Switch to French'"
+          :aria-label="locale === 'fr' ? 'English version' : 'Version française'"
         >
           <Languages class="w-5 h-5" aria-hidden="true" />
-        </button>
+        </a>
 
         <button
           type="button"
@@ -192,14 +185,15 @@ onBeforeUnmount(() => shortcutObserver?.disconnect())
         class="hover:underline font-semibold"
         >{{ t('nav.contact') }}</a
       >
-      <button
-        type="button"
+      <a
+        :href="otherLocaleHref"
+        :hreflang="otherLocale"
+        :lang="otherLocale"
         class="mx-auto inline-flex items-center gap-2 rounded-full border border-primary px-4 py-2 text-primary"
-        @click="toggleLang"
       >
         <Languages class="w-4 h-4" aria-hidden="true" />
         {{ locale === 'fr' ? 'English' : 'Français' }}
-      </button>
+      </a>
     </div>
 
     <!-- Raccourci mobile : la position la plus visible sert à convertir, pas à changer de langue. -->
