@@ -8,8 +8,8 @@
 export const SITE = 'https://devay.dev'
 
 export const PAGES = {
-  fr: { path: '/', url: `${SITE}/`, htmlLang: 'fr', ogLocale: 'fr_FR', inLanguage: 'fr-FR' },
-  en: { path: '/en', url: `${SITE}/en`, htmlLang: 'en', ogLocale: 'en_US', inLanguage: 'en' },
+  fr: { path: '/', url: `${SITE}/`, image: `${SITE}/og-image.jpg`, htmlLang: 'fr', ogLocale: 'fr_FR', inLanguage: 'fr-FR' },
+  en: { path: '/en', url: `${SITE}/en`, image: `${SITE}/og-image-en.jpg`, htmlLang: 'en', ogLocale: 'en_US', inLanguage: 'en' },
 }
 
 const SAME_AS = [
@@ -17,7 +17,6 @@ const SAME_AS = [
   'https://www.linkedin.com/in/hudayfa-koujdal-930068258/',
 ]
 const EMAIL = 'mailto:hudayfa.k.pro@gmail.com'
-const IMAGE = `${SITE}/og-image.jpg`
 
 const TEXT = {
   fr: {
@@ -111,7 +110,7 @@ function jsonLd(locale) {
         '@id': `${SITE}/#hudayfa`,
         name: 'Hudayfa Koujdal',
         url: page.url,
-        image: IMAGE,
+        image: page.image,
         email: EMAIL,
         jobTitle: t.jobTitle,
         description: t.personDescription,
@@ -125,7 +124,7 @@ function jsonLd(locale) {
         '@id': `${SITE}/#service`,
         name: t.serviceName,
         url: page.url,
-        image: IMAGE,
+        image: page.image,
         founder: { '@id': `${SITE}/#hudayfa` },
         provider: { '@id': `${SITE}/#hudayfa` },
         email: EMAIL,
@@ -177,7 +176,7 @@ export function renderHead(locale) {
     <meta property="og:url" content="${page.url}" />
     <meta property="og:title" content="${a(t.title)}" />
     <meta property="og:description" content="${a(t.ogDescription)}" />
-    <meta property="og:image" content="${IMAGE}" />
+    <meta property="og:image" content="${page.image}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="${a(t.imageAlt)}" />
@@ -187,7 +186,7 @@ export function renderHead(locale) {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${a(t.title)}" />
     <meta name="twitter:description" content="${a(t.ogDescription)}" />
-    <meta name="twitter:image" content="${IMAGE}" />
+    <meta name="twitter:image" content="${page.image}" />
     <meta name="twitter:image:alt" content="${a(t.imageAlt)}" />
 
     <script type="application/ld+json">${JSON.stringify(jsonLd(locale)).replace(/</g, '\\u003c')}</script>`

@@ -132,8 +132,8 @@
     <main class="layout">
       <div>
         <p class="name">Hudayfa<br />Koujdal</p>
-        <p class="role">Développeur web freelance</p>
-        <p class="work">Migrations, refontes et corrections<br />sur Shopify et WordPress</p>
+        <p class="role" data-en="Freelance web developer">Développeur web freelance</p>
+        <p class="work" data-en="Migrations, redesigns and fixes<br />on Shopify and WordPress">Migrations, refontes et corrections<br />sur Shopify et WordPress</p>
         <p class="domain">devay.dev</p>
       </div>
 
@@ -155,5 +155,12 @@
 <span class="n">7</span><span class="p">}</span></pre>
       </div>
     </main>
+    <script>
+      // `?lang=en` : remplace les textes par leur version anglaise (attributs data-en).
+      if (new URLSearchParams(location.search).get('lang') === 'en') {
+        document.documentElement.lang = 'en'
+        document.querySelectorAll('[data-en]').forEach((el) => (el.innerHTML = el.dataset.en))
+      }
+    </script>
   </body>
 </html>

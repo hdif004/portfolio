@@ -26,7 +26,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://devay.dev/en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://devay.dev/" />
     <image:image>
-      <image:loc>https://devay.dev/og-image.jpg</image:loc>
+      <image:loc>https://devay.dev/og-image-en.jpg</image:loc>
       <image:title>Hudayfa Koujdal – Freelance Shopify web developer</image:title>
     </image:image>
   </url>
