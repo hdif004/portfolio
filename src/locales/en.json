@@ -31,7 +31,8 @@
       "cvFallback": "The PDF preview is not available on this device.",
       "home": "Home",
       "mail": "Mail",
-      "openCv": "Open my CV"
+      "openCv": "Open my CV",
+      "homeHint": "Tap here to go back home"
     },
     "profile": {
       "role": "Freelance web developer"

@@ -53,8 +53,17 @@ const openApp = (id) => {
   app.value = id
 }
 
+/**
+ * Bulle « Touchez ici pour revenir à l'accueil » au-dessus de la barre d'accueil. Sur un vrai
+ * téléphone on glisserait vers le haut, mais ici ce geste fait défiler la page : on montre où
+ * toucher, jusqu'à ce que le visiteur l'ait fait une fois.
+ */
+const homeHintDone = ref(false)
+const showHomeHint = computed(() => !intro.value && !props.off && app.value !== null && !homeHintDone.value)
+
 const goHome = () => {
   endIntro()
+  homeHintDone.value = true
   app.value = null
 }
 
@@ -277,10 +286,25 @@ onBeforeUnmount(() => {
           </div>
         </Transition>
 
+        <!-- Indication : où toucher pour revenir à l'accueil -->
+        <Transition name="hint" type="transition">
+          <button
+            v-if="showHomeHint"
+            type="button"
+            tabindex="-1"
+            aria-hidden="true"
+            class="home-hint absolute z-30"
+            @click="goHome"
+          >
+            <span class="home-hint-bubble">{{ t('hero.os.homeHint') }}</span>
+          </button>
+        </Transition>
+
         <!-- Barre d'accueil : retour à l'écran d'accueil -->
         <button
           type="button"
           class="home-indicator absolute bottom-0 left-1/2 z-30 -translate-x-1/2"
+          :class="{ 'is-hinted': showHomeHint }"
           :aria-label="t('hero.os.home')"
           @click="goHome"
         >
@@ -547,6 +571,76 @@ onBeforeUnmount(() => {
   background: rgb(255 255 255 / 0.85);
 }
 
+.home-indicator.is-hinted span {
+  animation: indicator-pulse 1.6s ease-in-out infinite;
+}
+
+/* ---------- Bulle d'aide : barre d'accueil ---------- */
+.home-hint {
+  left: 50%;
+  bottom: 8.5cqw;
+  transform: translateX(-50%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: hint-bob 1.6s ease-in-out infinite;
+}
+
+.home-hint-bubble {
+  position: relative;
+  display: block;
+  padding: 2cqw 3.5cqw;
+  border-radius: 3cqw;
+  background: #f4f1e8;
+  color: #1f2b22;
+  font-size: max(11px, 3.4cqw);
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 1.5cqw 4cqw rgb(0 0 0 / 0.35);
+}
+
+/* Pointe de la bulle, dirigée vers la barre d'accueil. */
+.home-hint-bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  border: 2cqw solid transparent;
+  border-top-color: #f4f1e8;
+  transform: translateX(-50%);
+}
+
+.hint-enter-active,
+.hint-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.hint-enter-from,
+.hint-leave-to {
+  opacity: 0;
+}
+
+@keyframes hint-bob {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -1.5cqw);
+  }
+}
+
+@keyframes indicator-pulse {
+  0%,
+  100% {
+    background: rgb(255 255 255 / 0.85);
+    box-shadow: 0 0 0 0 rgb(244 241 232 / 0);
+  }
+  50% {
+    background: #fff;
+    box-shadow: 0 0 0 1.2cqw rgb(244 241 232 / 0.35);
+  }
+}
+
 .app-enter-active,
 .app-leave-active {
   transition:
@@ -791,7 +885,9 @@ onBeforeUnmount(() => {
   .intro .app-grid li,
   .intro .dock,
   .intro .tap,
-  .intro .app-view {
+  .intro .app-view,
+  .home-hint,
+  .home-indicator.is-hinted span {
     animation: none !important;
   }
 }

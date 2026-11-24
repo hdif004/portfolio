@@ -31,7 +31,8 @@
       "cvFallback": "L'aperçu du PDF n'est pas disponible sur cet appareil.",
       "home": "Accueil",
       "mail": "Mail",
-      "openCv": "Ouvrir le CV"
+      "openCv": "Ouvrir le CV",
+      "homeHint": "Touchez ici pour revenir à l'accueil"
     },
     "profile": {
       "role": "Développeur web freelance"

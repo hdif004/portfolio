@@ -24,7 +24,7 @@ const profile = computed(() => ({
   lastName: 'Koujdal',
   role: `💻 ${t('hero.profile.role')}`,
   stack: ['Shopify', 'Liquid', 'JavaScript', 'WordPress'],
-  projects: 5,
+  projects: 6,
   contact: {
     email: { text: 'hudayfa.k.pro@gmail.com', href: 'mailto:hudayfa.k.pro@gmail.com' },
     github: { text: 'github.com/hdif004', href: 'https://github.com/hdif004', external: true },
