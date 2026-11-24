@@ -12,6 +12,7 @@
 - Développement et refonte de thèmes Shopify en Liquid (sections, blocs, panier, tunnel d'achat).
 - Optimisation SEO technique et performance (Core Web Vitals, poids des pages, images, CLS).
 - Sites WordPress, y compris en headless.
+- Création de sites vitrines en Nuxt.
 
 ## Réalisations
 
@@ -27,6 +28,11 @@
   offerte et suggestions de produits, en Liquid et JavaScript. https://santibe.fr
 - **Soliferme** (décembre 2025) — intégration de la page d'accueil à partir d'une maquette fournie
   et modifications de la page produit. https://soliferme.fr
+- **Isaac Alpine** (octobre – novembre 2026) — création du site vitrine d'un service de chauffeurs
+  privés à Genève et dans les Alpes, en français et en anglais : design, toutes les sections,
+  pages de destination et formulaire de demande de réservation. Développé en Nuxt (icônes
+  Phosphor), déployé avec GitHub Actions. Création de la fiche Google Business Profile.
+  https://isaac-alpine.com
 - **Soraali** (juin 2026) — correction ponctuelle de bugs à l'ajout au panier sur thème Shopify
   Horizon.
   https://soraali.com
@@ -36,7 +42,7 @@
 Licence professionnelle en programmation informatique, Université de Limoges, suivie à distance
 (2022 – 2025). Stages : Synergie Media à Agadir (2023, intégration Bootstrap et thèmes WordPress),
 Zakaria Outahar (2024, thèmes Shopify et Liquid), TheWebcake à Casablanca (2025, MonFeed, SaaS de
-gestion de réseaux sociaux avec IA, en Vue.js et Strapi). Freelance depuis novembre 2025, cinq clients.
+gestion de réseaux sociaux avec IA, en Vue.js et Strapi). Freelance depuis novembre 2025, six clients.
 
 ## Contact
 

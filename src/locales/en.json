@@ -45,7 +45,7 @@
         "date": "Since November 2025",
         "role": "Freelance web developer",
         "place": "remote",
-        "text": "Migrations, rebuilds and fixes on Shopify and WordPress for five clients."
+        "text": "Showcase websites, migrations, rebuilds and fixes on Shopify, WordPress and Nuxt for six clients."
       },
       {
         "date": "March – June 2025",
@@ -83,7 +83,7 @@
   },
   "projects": {
     "title": "Work",
-    "subtitle": "Five clients since November 2025.",
+    "subtitle": "Six clients since November 2025.",
     "viewSite": "Visit the site",
     "details": "See details",
     "openDetails": "See details: {project}",
@@ -142,6 +142,21 @@
         "details": [
           "Fixed add-to-cart bugs on the Horizon theme.",
           "One-off job."
+        ]
+      },
+      {
+        "title": "Isaac Alpine — Nuxt showcase website",
+        "desc": "Built the showcase website of a private chauffeur service in Geneva and the Alps, in French and English: design, every section, destination pages and a booking request form. Built with Nuxt, deployed with GitHub Actions. Set up the Google Business Profile. October – November 2026.",
+        "meta": "Private chauffeurs in Geneva and the Alps · October – November 2026",
+        "details": [
+          "Designed the website.",
+          "Built with Nuxt, using Phosphor icons.",
+          "Every section: services, destinations, fleet, drivers, customer reviews and FAQ.",
+          "Destination pages: Geneva Airport, Geneva, Chamonix, Courchevel.",
+          "Booking request form.",
+          "Bilingual site, in French and English.",
+          "Automated deployment with GitHub Actions.",
+          "Set up the Google Business Profile."
         ]
       }
     ],

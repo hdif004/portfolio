@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ArrowUpRight } from 'lucide-vue-next'
 import BrowserMock from '../BrowserMock.vue'
@@ -22,6 +22,12 @@ const projectItems = [
     link: 'https://mudaparis.com',
     preview: 'mudaparis',
     technos: ['Shopify', 'WooCommerce', 'Migration', 'Redirections 301'],
+  },
+  {
+    key: 'projects.items[5]',
+    link: 'https://isaac-alpine.com',
+    preview: 'isaac-alpine',
+    technos: ['Nuxt', 'Design', 'Phosphor Icons', 'GitHub Actions', 'Google Business Profile'],
   },
   {
     key: 'projects.items[1]',
@@ -49,10 +55,6 @@ const projectItems = [
   },
 ]
 
-/** Le premier projet est mis en avant sur toute la largeur, les suivants passent en grille. */
-const featured = computed(() => projectItems[0])
-const others = computed(() => projectItems.slice(1))
-
 const selected = ref(null)
 
 const previewSrc = (project, format) =>
@@ -71,72 +73,9 @@ const hostname = (url) => new URL(url).hostname.replace(/^www\./, '')
       <p class="mt-3 text-text-muted md:text-lg">{{ t('projects.subtitle') }}</p>
     </div>
 
-    <!-- Projet mis en avant -->
-    <article
-      class="group mb-10 grid cursor-pointer items-center gap-8 rounded-3xl bg-surface p-4 sm:p-5 md:mb-8 md:grid-cols-5 md:p-8"
-      @click="selected = featured"
-    >
-      <button
-        type="button"
-        class="relative block w-full cursor-pointer text-left md:col-span-3"
-        :aria-label="t('projects.openDetails', { project: t(`${featured.key}.title`) })"
-      >
-        <BrowserMock
-          :src="previewSrc(featured, 'desktop')"
-          :alt="t('projects.previewDesktop', { site: hostname(featured.link) })"
-          :host="hostname(featured.link)"
-          class="transition duration-300 group-hover:-translate-y-1 group-hover:shadow-xl"
-        />
-        <img
-          :src="previewSrc(featured, 'mobile')"
-          :alt="t('projects.previewMobile', { site: hostname(featured.link) })"
-          width="390"
-          height="844"
-          loading="lazy"
-          decoding="async"
-          class="absolute -bottom-4 -right-2 w-[20%] min-w-20 rounded-xl border-4 border-card-text bg-background shadow-xl transition duration-300 group-hover:-translate-y-2"
-        />
-      </button>
-
-      <div class="md:col-span-2">
-        <!-- Pas de ligne `meta` ici : la description complète mentionne déjà le client et la date. -->
-        <h3 class="text-2xl md:text-3xl font-bold leading-snug">
-          {{ t(`${featured.key}.title`) }}
-        </h3>
-        <p class="mt-4 text-text">{{ t(`${featured.key}.desc`) }}</p>
-        <ul class="mt-5 flex flex-wrap gap-2 text-sm">
-          <li
-            v-for="tech in featured.technos"
-            :key="tech"
-            class="rounded-full bg-background px-3 py-1 font-semibold text-primary"
-          >
-            {{ tech }}
-          </li>
-        </ul>
-        <div class="mt-6 flex flex-wrap items-center gap-5">
-          <span
-            class="inline-flex rounded-md bg-primary-strong px-5 py-2.5 font-semibold text-on-primary transition group-hover:bg-primary-dark"
-          >
-            {{ t('projects.details') }}
-          </span>
-          <a
-            :href="featured.link"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
-            @click.stop
-          >
-            {{ t('projects.viewSite') }}
-            <ArrowUpRight class="w-4 h-4" aria-hidden="true" />
-          </a>
-        </div>
-      </div>
-    </article>
-
-    <!-- Autres projets -->
     <div class="grid gap-x-8 gap-y-12 md:grid-cols-2">
       <article
-        v-for="project in others"
+        v-for="project in projectItems"
         :key="project.key"
         class="group cursor-pointer"
         @click="selected = project"

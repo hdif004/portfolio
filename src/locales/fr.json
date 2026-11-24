@@ -45,7 +45,7 @@
         "date": "Depuis novembre 2025",
         "role": "Développeur web freelance",
         "place": "à distance",
-        "text": "Migrations, refontes et corrections sur Shopify et WordPress pour cinq clients."
+        "text": "Sites vitrines, migrations, refontes et corrections sur Shopify, WordPress et Nuxt pour six clients."
       },
       {
         "date": "Mars – juin 2025",
@@ -83,7 +83,7 @@
   },
   "projects": {
     "title": "Réalisations",
-    "subtitle": "Cinq clients depuis novembre 2025.",
+    "subtitle": "Six clients depuis novembre 2025.",
     "viewSite": "Voir le site",
     "details": "Voir le détail",
     "openDetails": "Voir le détail : {project}",
@@ -142,6 +142,21 @@
         "details": [
           "Correction de bugs à l'ajout au panier sur le thème Horizon.",
           "Mission ponctuelle."
+        ]
+      },
+      {
+        "title": "Isaac Alpine — site vitrine en Nuxt",
+        "desc": "Création du site vitrine d'un service de chauffeurs privés à Genève et dans les Alpes, en français et en anglais : design, toutes les sections, pages de destination et formulaire de demande de réservation. Développé en Nuxt, déployé avec GitHub Actions. Création de la fiche Google Business Profile. Octobre – novembre 2026.",
+        "meta": "Chauffeurs privés à Genève et dans les Alpes · Octobre – novembre 2026",
+        "details": [
+          "Conception du design du site.",
+          "Développement en Nuxt, avec les icônes Phosphor.",
+          "Toutes les sections : services, destinations, flotte, chauffeurs, avis clients et FAQ.",
+          "Pages de destination : aéroport de Genève, Genève, Chamonix, Courchevel.",
+          "Formulaire de demande de réservation.",
+          "Site bilingue, en français et en anglais.",
+          "Déploiement automatisé avec GitHub Actions.",
+          "Création de la fiche Google Business Profile."
         ]
       }
     ],

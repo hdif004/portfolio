@@ -30,6 +30,7 @@ const SITES = [
   { id: 'santibe', url: 'https://santibe.fr' },
   { id: 'soliferme', url: 'https://soliferme.fr' },
   { id: 'soraali', url: 'https://soraali.com' },
+  { id: 'isaac-alpine', url: 'https://isaac-alpine.com' },
 ]
 
 /**

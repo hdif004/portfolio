@@ -22,9 +22,9 @@ const TEXT = {
   fr: {
     title: 'Hudayfa Koujdal – Développeur web freelance Shopify',
     description:
-      'Développeur web freelance : migrations, refontes et corrections sur Shopify et WordPress. Cinq clients depuis novembre 2025.',
+      'Développeur web freelance : migrations, refontes et corrections sur Shopify et WordPress. Six clients depuis novembre 2025.',
     ogDescription:
-      'Migrations, refontes et corrections sur Shopify et WordPress. Cinq clients depuis novembre 2025.',
+      'Migrations, refontes et corrections sur Shopify et WordPress. Six clients depuis novembre 2025.',
     imageAlt: 'Hudayfa Koujdal, développeur web freelance – Shopify et WordPress',
     jobTitle: 'Développeur web freelance',
     personDescription:
@@ -41,12 +41,14 @@ const TEXT = {
       'WordPress headless',
       'SEO et performance',
       'Vue.js',
+      'Nuxt',
     ],
     serviceType: [
       'Migration WooCommerce vers Shopify',
       'Développement de thèmes Shopify en Liquid',
       'Corrections Shopify',
       'Refonte WordPress headless',
+      'Création de sites vitrines',
     ],
     university: 'Université de Limoges',
     noscript: {
@@ -60,9 +62,9 @@ const TEXT = {
   en: {
     title: 'Hudayfa Koujdal – Freelance Shopify web developer',
     description:
-      'Freelance web developer: migrations, redesigns and fixes on Shopify and WordPress. Five clients since November 2025.',
+      'Freelance web developer: migrations, redesigns and fixes on Shopify and WordPress. Six clients since November 2025.',
     ogDescription:
-      'Migrations, redesigns and fixes on Shopify and WordPress. Five clients since November 2025.',
+      'Migrations, redesigns and fixes on Shopify and WordPress. Six clients since November 2025.',
     imageAlt: 'Hudayfa Koujdal, freelance web developer – Shopify and WordPress',
     jobTitle: 'Freelance web developer',
     personDescription:
@@ -79,12 +81,14 @@ const TEXT = {
       'Headless WordPress',
       'SEO and performance',
       'Vue.js',
+      'Nuxt',
     ],
     serviceType: [
       'WooCommerce to Shopify migration',
       'Shopify theme development in Liquid',
       'Shopify fixes',
       'Headless WordPress redesign',
+      'Showcase website development',
     ],
     university: 'University of Limoges',
     noscript: {
