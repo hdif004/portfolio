@@ -13,10 +13,7 @@ const year = new Date().getFullYear()
     <BuildScene class="table" />
 
     <div class="wrap content">
-      <div>
-        <p class="line">{{ t('footer.line1') }}<br />{{ t('footer.line2') }}</p>
-        <p class="role">{{ t('footer.role') }}</p>
-      </div>
+      <p class="role">{{ t('footer.role') }}</p>
       <nav :aria-label="t('a11y.footerNav')" class="links">
         <a
           v-for="id in SECTIONS.slice(1)"
@@ -62,17 +59,10 @@ const year = new Date().getFullYear()
   gap: 24px;
 }
 
-.line {
-  font-size: 28px;
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-}
-
 .role {
-  margin-top: 8px;
-  color: var(--color-green-pale);
-  line-height: 1.6;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 .links {
