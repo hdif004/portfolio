@@ -1,7 +1,7 @@
 # Hudayfa Koujdal
 
 > Hudayfa Koujdal est un développeur web freelance. Il réalise des migrations, des refontes et des
-> corrections sur Shopify et WordPress.
+> corrections sur Shopify et WordPress, et propose des applications internes sur mesure.
 > Contact : hudayfa.k.pro@gmail.com
 > Version anglaise du site : https://devay.dev/en
 
@@ -12,6 +12,7 @@
 - Changement de plateforme : WooCommerce → Shopify, redirections 301, référencement conservé.
 - Amélioration d'une boutique existante : panier, page produit, fonctionnalités sur mesure.
 - Site vitrine : Nuxt ou WordPress headless, référencement local.
+- Application interne sur mesure : CRM, suivi des commandes, tableaux de bord.
 - Dépannage et suivi : bugs Liquid et JavaScript, ajustements, optimisation.
 
 ## Réalisations

@@ -11,6 +11,7 @@ const SERVICES = [
   { id: 'migration', example: 'Mudaparis' },
   { id: 'sales', example: 'Sàntibé' },
   { id: 'showcase', example: 'Isaac Alpine, Amadal' },
+  { id: 'app' },
   { id: 'support', example: 'Soraali' },
 ]
 
@@ -138,7 +139,7 @@ const pick = async (id) => {
                       @click.prevent="navigateTo('contact')"
                       >{{ t('services.talk') }}</a
                     >
-                    <p>{{ t('services.example', { name: example }) }}</p>
+                    <p v-if="example">{{ t('services.example', { name: example }) }}</p>
                   </div>
                 </div>
               </div>

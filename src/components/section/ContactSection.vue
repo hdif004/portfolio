@@ -35,7 +35,7 @@ watchEffect(() => {
   draft.progress = isSent.value ? STEPS + 1 : step.value
   draft.need = answers.need
   draft.brand = answers.brand
-  draft.picks = [answers.ready, answers.problems, answers.goals].flat().length
+  draft.picks = [answers.ready, answers.problems, answers.goals, answers.uses].flat().length
 })
 
 /** Titre personnalisé et rappel des réponses, quand le projet a été commencé dans la démo. */
@@ -201,7 +201,9 @@ const onSubmit = async (event) => {
                 rows="4"
                 maxlength="2000"
                 :aria-label="t('contact.idea.label')"
-                :placeholder="t('contact.idea.placeholder')"
+                :placeholder="
+                  t(`contact.idea.${answers.need === 'app' ? 'placeholderApp' : 'placeholder'}`)
+                "
               ></textarea>
 
               <div v-else class="who">

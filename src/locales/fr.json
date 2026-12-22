@@ -28,7 +28,8 @@
       "available": "Disponible",
       "stores": {
         "title": "Des boutiques qui vendent.",
-        "text": "Création, migration et refonte de votre boutique."
+        "text": "Boutiques, sites et applications internes, comme un CRM.",
+        "logos": "Shopify, WordPress, applications internes"
       },
       "project": {
         "title": "Un projet en tête ?",
@@ -159,7 +160,7 @@
   "services": {
     "eyebrow": "Ce que je fais pour vous",
     "title": "Services",
-    "intro": "Cinq façons de travailler ensemble. Choisissez un service pour voir ce qu'il couvre et un exemple de mon travail.",
+    "intro": "Six façons de travailler ensemble. Choisissez un service pour voir ce qu'il couvre, avec un exemple quand j'en ai un à montrer.",
     "talk": "En parler",
     "example": "Exemple : {name}",
     "toolsLabel": "Mes outils :",
@@ -183,6 +184,11 @@
         "title": "Un site vitrine rapide et soigné",
         "tags": ["Nuxt", "WordPress headless", "Référencement local"],
         "text": "Un site rapide, soigné et bien référencé pour présenter votre activité et recevoir des demandes."
+      },
+      "app": {
+        "title": "Une application interne sur mesure",
+        "tags": ["CRM", "Suivi des commandes", "Tableaux de bord"],
+        "text": "Je développe l'outil qui manque à votre équipe, comme un CRM ou un suivi de commandes, pensé pour votre façon de travailler."
       },
       "support": {
         "title": "Dépannage et suivi",
@@ -291,6 +297,7 @@
         "store": "Une nouvelle boutique",
         "showcase": "Un site vitrine",
         "both": "Un site avec boutique",
+        "app": "Une application interne",
         "improve": "Améliorer mon site",
         "platform": "Changer de plateforme",
         "fix": "Un dépannage",
@@ -318,7 +325,8 @@
       "title": "Racontez-moi.",
       "hint": "Une phrase suffit, avec vos mots.",
       "label": "Votre idée",
-      "placeholder": "Par exemple : une page de réservation pour mon salon"
+      "placeholder": "Par exemple : une page de réservation pour mon salon",
+      "placeholderApp": "Par exemple : un outil pour suivre mes clients et leurs devis"
     },
     "problems": {
       "title": "Qu'est⁠-⁠ce qui vous gêne aujourd'hui ?",
@@ -340,6 +348,17 @@
         "google": "Être trouvé sur Google",
         "leads": "Recevoir des demandes",
         "easy": "Le gérer facilement"
+      }
+    },
+    "uses": {
+      "title": "Que doit gérer l'application ?",
+      "hint": "Plusieurs réponses possibles.",
+      "options": {
+        "clients": "Les clients",
+        "orders": "Les commandes",
+        "planning": "Le planning",
+        "invoices": "Les devis et factures",
+        "team": "L'équipe"
       }
     },
     "timing": {
@@ -378,6 +397,7 @@
         "ready": "dejaPret",
         "problems": "aAmeliorer",
         "goals": "priorites",
+        "uses": "aGerer",
         "timing": "delai",
         "firstName": "prenom"
       },
@@ -398,6 +418,7 @@
         "ready": "Déjà prêt",
         "problems": "Ce qui gêne",
         "goals": "Priorités",
+        "uses": "À gérer",
         "timing": "Délai",
         "note": "Mot libre"
       }

@@ -182,7 +182,7 @@ onBeforeUnmount(() => {
               </g>
             </g>
 
-            <!-- Trois cartes : produits ou services, selon le projet -->
+            <!-- Trois cartes : produits, services ou graphiques, selon le projet -->
             <g
               v-for="i in CARDS"
               :key="i"
@@ -197,7 +197,21 @@ onBeforeUnmount(() => {
               >
                 <rect x="16" y="126" width="88" height="48" rx="6" fill="#fff" />
                 <rect class="soft" x="16" y="126" width="88" height="48" rx="6" />
-                <g v-if="isServices">
+                <!-- Application interne : des graphiques -->
+                <g v-if="draft.need === 'app'">
+                  <rect class="ink" x="24" y="133" :width="[34, 26, 40][i]" height="4" rx="2" />
+                  <rect
+                    v-for="(h, n) in [12, 20, 15, 26, 18]"
+                    :key="n"
+                    :class="n === i + 1 ? 'main' : 'sky'"
+                    :x="24 + n * 15"
+                    :y="169 - h"
+                    width="10"
+                    :height="h"
+                    rx="2"
+                  />
+                </g>
+                <g v-else-if="isServices">
                   <circle class="main" cx="31" cy="140" r="7" />
                   <path d="M28 140l2.300 2.300 4-4.300" class="tick" />
                   <rect class="ink" x="24" y="153" :width="[44, 56, 38][i]" height="4" rx="2" />

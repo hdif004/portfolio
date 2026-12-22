@@ -14,6 +14,7 @@ const emptyAnswers = () => ({
   ready: [],
   problems: [],
   goals: [],
+  uses: [],
   timing: '',
   firstName: '',
   brand: '',
@@ -27,17 +28,22 @@ const NEEDS = {
   store: 'new',
   showcase: 'new',
   both: 'new',
+  app: 'app',
   improve: 'existing',
   platform: 'existing',
   fix: 'existing',
   other: 'other',
 }
+/** Deuxième et troisième questions, selon la nature du projet. */
+const DETAIL = { new: 'ready', existing: 'site', app: 'idea', other: 'idea' }
+const FOCUS = { new: 'goals', existing: 'problems', app: 'uses', other: 'goals' }
 
 const OPTIONS = {
   need: Object.keys(NEEDS),
   ready: ['logo', 'photos', 'texts', 'domain', 'design'],
   problems: ['sales', 'slow', 'dated', 'bugs', 'hard'],
   goals: ['sell', 'design', 'google', 'leads', 'easy'],
+  uses: ['clients', 'orders', 'planning', 'invoices', 'team'],
   timing: ['asap', 'month', 'quarter', 'curious'],
 }
 
@@ -55,8 +61,8 @@ export function useProjectForm() {
   const status = ref('idle') // 'idle' | 'sending' | 'sent' | 'error'
 
   const kind = computed(() => NEEDS[answers.need] ?? 'new')
-  const detailKey = computed(() => ({ new: 'ready', existing: 'site', other: 'idea' })[kind.value])
-  const focusKey = computed(() => (kind.value === 'existing' ? 'problems' : 'goals'))
+  const detailKey = computed(() => DETAIL[kind.value])
+  const focusKey = computed(() => FOCUS[kind.value])
 
   /** Clé de la question affichée : elle donne aussi ses textes (`contact.<clé>`). */
   const question = computed(
@@ -93,8 +99,8 @@ export function useProjectForm() {
     if (NEEDS[id] !== NEEDS[answers.need]) {
       // On n'efface que ce qui dépend vraiment de la première réponse.
       Object.assign(answers, { site: '', idea: '', ready: [] })
-      if ((NEEDS[id] === 'existing') !== (NEEDS[answers.need] === 'existing')) {
-        Object.assign(answers, { problems: [], goals: [] })
+      if (FOCUS[NEEDS[id]] !== FOCUS[NEEDS[answers.need]]) {
+        Object.assign(answers, { problems: [], goals: [], uses: [] })
       }
     }
     answers.need = id

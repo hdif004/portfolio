@@ -28,7 +28,8 @@
       "available": "Available",
       "stores": {
         "title": "Stores that sell.",
-        "text": "Building, moving or redesigning your store."
+        "text": "Stores, websites and internal apps, like a CRM.",
+        "logos": "Shopify, WordPress, internal apps"
       },
       "project": {
         "title": "Got a project in mind?",
@@ -156,7 +157,7 @@
   "services": {
     "eyebrow": "What I do for you",
     "title": "Services",
-    "intro": "Five ways to work together. Pick a service to see what it covers and an example of my work.",
+    "intro": "Six ways to work together. Pick a service to see what it covers, with an example when I have one to show.",
     "talk": "Let's talk",
     "example": "Example: {name}",
     "toolsLabel": "My tools:",
@@ -180,6 +181,11 @@
         "title": "A fast, polished business website",
         "tags": ["Nuxt", "Headless WordPress", "Local SEO"],
         "text": "A fast, polished site that ranks well, presents your business and brings in enquiries."
+      },
+      "app": {
+        "title": "A custom internal app",
+        "tags": ["CRM", "Order tracking", "Dashboards"],
+        "text": "I build the tool your team is missing, like a CRM or order tracking, designed around the way you work."
       },
       "support": {
         "title": "Fixes and support",
@@ -288,6 +294,7 @@
         "store": "A new store",
         "showcase": "A business website",
         "both": "A website with a store",
+        "app": "An internal app",
         "improve": "Improve my site",
         "platform": "Switch platforms",
         "fix": "A fix",
@@ -315,7 +322,8 @@
       "title": "Tell me about it.",
       "hint": "One sentence is enough, in your own words.",
       "label": "Your idea",
-      "placeholder": "For example: a booking page for my salon"
+      "placeholder": "For example: a booking page for my salon",
+      "placeholderApp": "For example: a tool to keep track of my clients and their quotes"
     },
     "problems": {
       "title": "What's bothering you today?",
@@ -337,6 +345,17 @@
         "google": "Being found on Google",
         "leads": "Getting enquiries",
         "easy": "Managing it easily"
+      }
+    },
+    "uses": {
+      "title": "What should it handle?",
+      "hint": "Pick as many as you like.",
+      "options": {
+        "clients": "Clients",
+        "orders": "Orders",
+        "planning": "Scheduling",
+        "invoices": "Quotes and invoices",
+        "team": "The team"
       }
     },
     "timing": {
@@ -375,6 +394,7 @@
         "ready": "alreadyHave",
         "problems": "toImprove",
         "goals": "priorities",
+        "uses": "toManage",
         "timing": "timing",
         "firstName": "firstName"
       },
@@ -395,6 +415,7 @@
         "ready": "Already have",
         "problems": "What bothers them",
         "goals": "Priorities",
+        "uses": "To manage",
         "timing": "Timing",
         "note": "Extra note"
       }

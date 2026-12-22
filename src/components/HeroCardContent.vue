@@ -1,6 +1,6 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
-import { siPrestashop, siShopify, siWordpress } from 'simple-icons'
+import { siShopify, siWordpress } from 'simple-icons'
 
 /** Contenu des deux cartes de la hero, partagé entre le bureau et le mobile. */
 defineProps({
@@ -12,7 +12,7 @@ defineProps({
 const { t } = useI18n()
 
 /** Logos officiels (simple-icons), dans leurs couleurs d'origine. Le premier est devant. */
-const logos = [siShopify, siWordpress, siPrestashop]
+const logos = [siShopify, siWordpress]
 </script>
 
 <template>
@@ -21,11 +21,24 @@ const logos = [siShopify, siWordpress, siPrestashop]
       v-if="card === 'stores'"
       class="logos"
       role="img"
-      aria-label="Shopify, WordPress, PrestaShop"
+      :aria-label="t('hero.cards.stores.logos')"
     >
       <span v-for="logo in logos" :key="logo.slug" class="logo">
         <svg viewBox="0 0 24 24" :fill="`#${logo.hex}`" aria-hidden="true">
           <path :d="logo.path" />
+        </svg>
+      </span>
+      <!-- Applications internes : une fenêtre d'outil de gestion -->
+      <span class="logo">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="1" y="2" width="22" height="20" rx="4.5" fill="var(--color-green)" />
+          <path
+            d="M5 6.500h4M12.500 6.500H19M5 11h4M5 14.500h4M5 18h4M13 18v-3.500M16 18v-7M19 18v-5"
+            fill="none"
+            stroke="#fff"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
         </svg>
       </span>
     </span>
