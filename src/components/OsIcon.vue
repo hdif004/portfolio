@@ -3,7 +3,7 @@ import { siGithub } from 'simple-icons'
 
 /** Icône d'application de l'ordinateur et du téléphone. La taille est fixée par le parent. */
 defineProps({
-  name: { type: String, required: true }, // json | cv | projects | github | mail | contact
+  name: { type: String, required: true }, // json | cv | projects | github | mail | contact | linkedin
 })
 </script>
 
@@ -31,6 +31,10 @@ defineProps({
       <template v-else-if="name === 'mail'">
         <rect x="9" y="14" width="30" height="21" rx="4" fill="#fff" />
         <path d="M11 17l13 10 13-10" fill="none" stroke="#2f7fe6" stroke-width="2.4" />
+      </template>
+      <template v-else-if="name === 'linkedin'">
+        <circle cx="15.5" cy="14.5" r="3" fill="#fff" />
+        <path d="M15.5 21.5V34M23 34V21.5M23 28c0-7.500 10-7.500 10 0v6" class="stroke" />
       </template>
       <path
         v-else
@@ -94,6 +98,16 @@ defineProps({
 
 .mail {
   background: linear-gradient(#5cb6ff, #1d6fe8);
+}
+
+.linkedin {
+  background: linear-gradient(#2f86d6, #0a5aa8);
+  color: #fff;
+}
+
+.linkedin .stroke {
+  stroke-width: 4.6;
+  stroke-linecap: butt;
 }
 
 .contact {

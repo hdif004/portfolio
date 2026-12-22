@@ -2,11 +2,9 @@
 import { useI18n } from 'vue-i18n'
 import { siShopify, siWordpress } from 'simple-icons'
 
-/** Contenu des deux cartes de la hero, partagé entre le bureau et le mobile. */
+/** Contenu des deux cartes de la hero, à côté du laptop. */
 defineProps({
   card: { type: String, required: true }, // 'stores' | 'project'
-  /** Fait apparaître les logos un à un. */
-  play: { type: Boolean, default: true },
 })
 
 const { t } = useI18n()
@@ -16,7 +14,7 @@ const logos = [siShopify, siWordpress]
 </script>
 
 <template>
-  <span class="content" :class="{ play }">
+  <span class="content">
     <span
       v-if="card === 'stores'"
       class="logos"
@@ -103,15 +101,15 @@ const logos = [siShopify, siWordpress]
   --i: 2;
 }
 
-.play .logo {
+.logo {
   animation: logo-pop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) var(--start, 0.15s) backwards;
 }
 
-.play .logo:nth-child(2) {
+.logo:nth-child(2) {
   animation-delay: calc(var(--start, 0.15s) + 0.16s);
 }
 
-.play .logo:nth-child(3) {
+.logo:nth-child(3) {
   animation-delay: calc(var(--start, 0.15s) + 0.32s);
 }
 
@@ -167,11 +165,10 @@ const logos = [siShopify, siWordpress]
   }
 }
 
-/* Écran tactile : pas de survol, le paquet s'ouvre une fois la carte sortie. */
+/* Écran tactile : pas de survol, les logos restent écartés. */
 @media (hover: none) {
-  .play .logo {
+  .logo {
     --x: 0px;
-    transition-delay: calc(0.75s + var(--i) * 35ms);
   }
 }
 

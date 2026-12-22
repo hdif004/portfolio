@@ -24,7 +24,6 @@
     "seeWork": "See my work",
     "contactMe": "Get in touch",
     "cards": {
-      "show": "Show: {title}",
       "available": "Available",
       "stores": {
         "title": "Your project, made for you.",
@@ -54,6 +53,29 @@
     },
     "profile": {
       "role": "Freelance web developer"
+    },
+    "phone": {
+      "sky": "Switch between day and night",
+      "island": "Show my availability",
+      "power": "Turn the screen off or on",
+      "messages": {
+        "auto": "Automatic replies",
+        "hello": "Hi, I'm Hudayfa.",
+        "ask": "Got a project in mind?",
+        "go": "With pleasure. Five questions and we're off.",
+        "tip": "Then press and hold an icon on the home screen.",
+        "tipNight": "And tap the sky, there's a surprise.",
+        "replies": {
+          "store": "A store",
+          "showcase": "A website",
+          "app": "An app",
+          "curious": "Just curious"
+        },
+        "continue": "Continue"
+      },
+      "photos": {
+        "back": "Back"
+      }
     }
   },
   "about": {

@@ -1,7 +1,6 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import HeroCard from '../HeroCard.vue'
 import HeroCardContent from '../HeroCardContent.vue'
 import LaptopMockup from '../LaptopMockup.vue'
 import PhoneMockup from '../PhoneMockup.vue'
@@ -193,11 +192,9 @@ onBeforeUnmount(() => {
     <h1 class="sr-only">{{ t('hero.name') }}, {{ t('hero.title') }} ({{ t('hero.specialty') }})</h1>
 
     <div class="pin">
-      <!-- Mobile : téléphone, avec les cartes rangées derrière -->
+      <!-- Mobile : un téléphone à explorer -->
       <div v-pause-offscreen class="phone-stage">
-        <HeroCard card="stores" side="left" />
-        <PhoneMockup class="phone-mockup" :off="phoneOff" />
-        <HeroCard card="project" side="right" />
+        <PhoneMockup :off="phoneOff" />
       </div>
 
       <!-- Tablette et ordinateur : laptop, avec les cartes de chaque côté -->
@@ -248,12 +245,6 @@ onBeforeUnmount(() => {
   display: flex;
   justify-content: center;
   width: 100%;
-  max-width: 350px;
-}
-
-.phone-mockup {
-  position: relative;
-  z-index: 2;
 }
 
 .scene {

@@ -24,7 +24,6 @@
     "seeWork": "Voir mes réalisations",
     "contactMe": "Me contacter",
     "cards": {
-      "show": "Afficher : {title}",
       "available": "Disponible",
       "stores": {
         "title": "Votre projet, fait sur mesure.",
@@ -54,6 +53,29 @@
     },
     "profile": {
       "role": "Développeur web freelance"
+    },
+    "phone": {
+      "sky": "Passer du jour à la nuit",
+      "island": "Afficher ma disponibilité",
+      "power": "Éteindre ou rallumer l'écran",
+      "messages": {
+        "auto": "Réponses automatiques",
+        "hello": "Bonjour, moi c'est Hudayfa.",
+        "ask": "Vous avez un projet en tête ?",
+        "go": "Avec plaisir. Cinq questions et c'est parti.",
+        "tip": "Alors gardez le doigt appuyé sur une icône de l'accueil.",
+        "tipNight": "Et touchez le ciel, il y a une surprise.",
+        "replies": {
+          "store": "Une boutique",
+          "showcase": "Un site vitrine",
+          "app": "Une application",
+          "curious": "Juste curieux"
+        },
+        "continue": "Continuer"
+      },
+      "photos": {
+        "back": "Retour"
+      }
     }
   },
   "about": {
