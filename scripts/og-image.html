@@ -29,81 +29,113 @@
         align-items: center;
         justify-content: space-between;
         height: 100%;
-        padding: 0 72px;
+        padding: 0 64px;
       }
 
-      .name {
+      .logo {
+        display: block;
+        height: 104px;
+        overflow: visible;
+      }
+
+      .line {
+        margin-top: 40px;
         color: #2f5d3a;
-        font-size: 76px;
+        font-size: 50px;
         font-weight: 800;
-        line-height: 0.95;
-        letter-spacing: -1.5px;
-      }
-
-      .role {
-        margin-top: 26px;
-        font-size: 34px;
-        font-weight: 600;
-        color: #447048;
+        line-height: 1.08;
+        letter-spacing: -1.2px;
       }
 
       .work {
-        margin-top: 22px;
+        margin-top: 20px;
         font-size: 25px;
         line-height: 1.45;
       }
 
-      .domain {
-        margin-top: 40px;
-        font-size: 22px;
+      .who {
+        margin-top: 34px;
+        font-size: 19px;
         font-weight: 600;
+        line-height: 1.5;
         color: #447048;
       }
 
-      .window {
+      /* L'ordinateur de la page d'accueil */
+      .laptop {
+        width: 640px;
+        margin-right: -26px;
+      }
+
+      .lid {
         width: 540px;
+        margin: 0 auto;
+        padding: 11px;
+        border-radius: 20px 20px 4px 4px;
+        background: #121412;
+        box-shadow: 0 0 0 3px #dddcd9;
+      }
+
+      .screen {
+        height: 338px;
+        padding: 26px 34px;
         overflow: hidden;
-        border-radius: 14px;
-        background: #1b221d;
-        box-shadow:
-          0 30px 60px -20px rgb(0 0 0 / 0.45),
-          0 0 0 1px rgb(0 0 0 / 0.15);
-        transform: rotate(2deg);
+        border-radius: 9px 9px 2px 2px;
+        background: linear-gradient(170deg, #2c3767, #5b4d85 45%, #b06f8e 75%, #e3a08c);
+      }
+
+      .base {
+        height: 26px;
+        border-radius: 4px 4px 22px 22px;
+        background: linear-gradient(#fff, #e9e8e6 45%, #bdbcb8);
+        box-shadow: 0 34px 44px -22px rgb(30 43 33 / 0.5);
+      }
+
+      .base::before {
+        content: '';
+        display: block;
+        width: 110px;
+        height: 9px;
+        margin: 0 auto;
+        border-radius: 0 0 10px 10px;
+        background: #b5b4b0;
+      }
+
+      .window {
+        overflow: hidden;
+        border-radius: 12px;
+        background: #1d1d20;
+        box-shadow: 0 24px 40px -16px rgb(0 0 0 / 0.6);
       }
 
       .bar {
         display: flex;
         align-items: center;
-        height: 44px;
-        padding: 0 18px;
-        border-bottom: 1px solid rgb(255 255 255 / 0.08);
-        background: #151b17;
+        justify-content: space-between;
+        height: 38px;
+        padding: 0 14px 0 18px;
+        background: #2a2a2e;
+        color: #f0f0f2;
+        font-size: 15px;
+        font-weight: 600;
       }
 
       .dots {
         display: flex;
-        gap: 8px;
+        gap: 7px;
       }
 
       .dots span {
-        width: 12px;
-        height: 12px;
+        width: 16px;
+        height: 16px;
         border-radius: 50%;
-      }
-
-      .file {
-        flex: 1;
-        margin-right: 52px;
-        text-align: center;
-        font-family: Consolas, monospace;
-        font-size: 17px;
-        color: #c9d6c5;
+        background: #4a4a50;
       }
 
       pre {
-        padding: 22px 26px 26px;
+        padding: 14px 20px 18px;
         font-family: Consolas, monospace;
-        font-size: 20px;
+        font-size: 17px;
         line-height: 1.6;
         color: #c9d6c5;
       }
@@ -136,20 +168,17 @@
   <body>
     <main class="layout">
       <div>
-        <p class="name">Hudayfa<br />Koujdal</p>
-        <p class="role" data-en="Freelance web developer">Développeur web freelance</p>
-        <p class="work" data-en="Migrations, redesigns and fixes<br />on Shopify and WordPress">Migrations, refontes et corrections<br />sur Shopify et WordPress</p>
-        <p class="domain">devay.dev</p>
+        <svg class="logo" viewBox="0 0 3120 950" aria-label="DevAy"><g transform="translate(-68.571 -68.571) scale(8.571)"><path fill="#141815" d="M8 8H42A42 42 0 0 1 82.819 40.112L62.351 44.819A21 21 0 0 0 42 29H29V52.49L8 57.32Z"/><path fill="#2F5D3A" d="M21 61.33L42 56.5V71H55A21 21 0 0 0 75.959 48.689L96.562 43.951A42 42 0 0 1 55 92H21Z"/></g><path fill="#141815" transform="translate(775 -40)" d="M321 775Q238 775 175 739Q112 704 76 641Q40 578 40 497Q40 408 75 343Q110 278 172 241Q233 205 313 205Q398 205 458 245Q517 285 546 358Q574 430 566 528H431V478Q431 396 405 359Q378 323 319 323Q250 323 217 365Q184 408 184 490Q184 566 217 607Q250 648 313 648Q353 648 382 630Q410 613 425 580L561 619Q530 693 465 734Q399 775 321 775ZM142 528V427H500V528ZM796 760 600 220H736L864 594L992 220H1128L932 760ZM1140 760 1360 40H1563L1783 760H1643L1447 125H1473L1280 760ZM1272 610V483H1652V610ZM1914 1000 2018 714 2020 798 1785 220H1926L2084 629H2052L2209 220H2345L2040 1000Z"/></svg>
+        <p class="line" data-en="Your project,<br />made for you.">Votre projet,<br />fait sur mesure.</p>
+        <p class="work" data-en="Stores, websites<br />and internal apps">Boutiques, sites<br />et applications internes</p>
+        <p class="who" data-en="Hudayfa Koujdal, freelance web developer<br />devay.dev">Hudayfa Koujdal, développeur web freelance<br />devay.dev</p>
       </div>
 
-      <div class="window">
+      <div class="laptop">
+        <div class="lid"><div class="screen"><div class="window">
         <div class="bar">
-          <span class="dots">
-            <span style="background: #ff5f57"></span>
-            <span style="background: #febc2e"></span>
-            <span style="background: #28c840"></span>
-          </span>
-          <span class="file">hudayfa.json</span>
+          <span>hudayfa.json</span>
+          <span class="dots"><span></span><span></span><span></span></span>
         </div>
         <pre><span class="n">1</span><span class="p">{</span>
 <span class="n">2</span>  <span class="k">"firstName"</span><span class="p">: </span><span class="s">"Hudayfa"</span><span class="p">,</span>
@@ -158,6 +187,8 @@
 <span class="n">5</span>  <span class="k">"projects"</span><span class="p">: </span><span class="d">6</span><span class="p">,</span>
 <span class="n">6</span>  <span class="k">"coffeeAddict"</span><span class="p">: </span><span class="d">true</span>
 <span class="n">7</span><span class="p">}</span></pre>
+        </div></div></div>
+        <div class="base"></div>
       </div>
     </main>
     <script>

@@ -25,7 +25,7 @@ const TEXT = {
       'Développeur web freelance : boutiques Shopify, sites WordPress et applications internes sur mesure (CRM, outils de gestion). Six clients depuis novembre 2025.',
     ogDescription:
       'Migrations, refontes et corrections sur Shopify et WordPress. Six clients depuis novembre 2025.',
-    imageAlt: 'Hudayfa Koujdal, développeur web freelance – Shopify et WordPress',
+    imageAlt: 'Hudayfa Koujdal, développeur web freelance : boutiques, sites et applications internes',
     jobTitle: 'Développeur web freelance',
     personDescription:
       'Hudayfa Koujdal est un développeur web freelance. Il réalise des migrations, des refontes et des corrections sur Shopify et WordPress, et propose des applications internes sur mesure, comme un CRM.',
@@ -66,7 +66,7 @@ const TEXT = {
       'Freelance web developer: Shopify stores, WordPress sites and custom internal apps (CRM, management tools). Six clients since November 2025.',
     ogDescription:
       'Migrations, redesigns and fixes on Shopify and WordPress. Six clients since November 2025.',
-    imageAlt: 'Hudayfa Koujdal, freelance web developer – Shopify and WordPress',
+    imageAlt: 'Hudayfa Koujdal, freelance web developer: stores, websites and internal apps',
     jobTitle: 'Freelance web developer',
     personDescription:
       'Hudayfa Koujdal is a freelance web developer. He handles migrations, redesigns and fixes on Shopify and WordPress, and offers custom internal apps, such as a CRM.',
