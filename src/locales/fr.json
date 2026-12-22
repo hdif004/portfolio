@@ -1,25 +1,42 @@
 {
   "brand": "DevAy",
   "nav": {
-    "home": "Accueil",
+    "hero": "Accueil",
     "about": "À propos",
-    "skills": "Compétences",
     "projects": "Réalisations",
-    "contact": "Contact"
+    "services": "Services",
+    "contact": "Contact",
+    "start": "Démarrer un projet"
   },
   "a11y": {
     "skipToContent": "Aller au contenu principal",
     "openMenu": "Ouvrir le menu de navigation",
     "closeMenu": "Fermer le menu de navigation",
-    "contactShortcut": "Aller au formulaire de contact",
-    "toggleTheme": "Activer ou désactiver le mode sombre"
+    "mainNav": "Navigation principale",
+    "footerNav": "Pied de page",
+    "switchLocale": "FR, passer à la version anglaise"
   },
   "hero": {
     "name": "Hudayfa Koujdal",
     "title": "Développeur web freelance",
     "specialty": "Shopify et WordPress",
+    "status": "Disponible pour de nouvelles missions",
+    "seeWork": "Voir mes réalisations",
+    "contactMe": "Me contacter",
+    "cards": {
+      "show": "Afficher : {title}",
+      "available": "Disponible",
+      "stores": {
+        "title": "Des boutiques qui vendent.",
+        "text": "Création, migration et refonte de votre boutique."
+      },
+      "project": {
+        "title": "Un projet en tête ?",
+        "text": "Racontez-le-moi en une minute."
+      }
+    },
     "os": {
-      "desktop": "Bureau interactif : ouvrez les fichiers pour en savoir plus",
+      "desktop": "Bureau interactif : ouvrez les fichiers pour en savoir plus",
       "minimize": "Réduire",
       "maximize": "Agrandir",
       "restore": "Restaurer",
@@ -39,167 +56,361 @@
     }
   },
   "about": {
-    "title": "À propos",
-    "intro": "Licence professionnelle en programmation informatique à l'Université de Limoges, suivie à distance de 2022 à 2025, avec trois stages en entreprise. Freelance depuis novembre 2025.",
-    "timeline": [
-      {
-        "date": "Depuis novembre 2025",
-        "role": "Développeur web freelance",
-        "place": "à distance",
-        "text": "Sites vitrines, migrations, refontes et corrections sur Shopify, WordPress et Nuxt pour six clients."
+    "eyebrow": "À propos",
+    "title": "Bonjour, moi c'est Hudayfa.",
+    "intro": "Je crée et j'améliore des boutiques en ligne et des sites vitrines pour des marques et des indépendants. Mon objectif : un site qui vous ressemble, qui charge vite et qui vous apporte des clients.",
+    "background": "Formé en programmation à l'Université de Limoges, freelance depuis novembre 2025, six clients accompagnés.",
+    "cv": "Télécharger mon CV",
+    "promises": {
+      "clear": {
+        "title": "Communication claire",
+        "text": "Vous savez toujours où en est votre projet : des points réguliers, des réponses rapides et pas de jargon."
       },
-      {
-        "date": "Mars – juin 2025",
-        "role": "Stage de fin de licence",
-        "place": "TheWebcake, Casablanca",
-        "text": "Développement de MonFeed, un SaaS de gestion de réseaux sociaux avec IA, en Vue.js et Strapi."
+      "flexible": {
+        "title": "Je m'adapte",
+        "text": "Vous changez d'avis en cours de route ? On en parle simplement et on ajuste, sans complications."
       },
-      {
-        "date": "Mars – mai 2024",
-        "role": "Stage front-end",
-        "place": "Zakaria Outahar",
-        "text": "Thèmes Shopify, Liquid et intégrations sur mesure pour ses clients."
-      },
-      {
-        "date": "Avril – mai 2023",
-        "role": "Stage front-end",
-        "place": "Synergie Media, Agadir",
-        "text": "Intégration de maquettes avec Bootstrap et thèmes WordPress."
+      "after": {
+        "title": "Suivi après livraison",
+        "text": "Je reste disponible après la mise en ligne pour les ajustements, les questions et les petites évolutions."
       }
-    ]
-  },
-  "skills": {
-    "title": "Compétences",
-    "subtitle": "Classées par fréquence d'utilisation.",
-    "categories": {
-      "daily": "Au quotidien",
-      "solid": "Maîtrisé",
-      "learning": "Notions"
-    },
-    "captions": {
-      "daily": "Sur mes missions clients, chaque semaine.",
-      "solid": "De quoi livrer un projet complet.",
-      "learning": "Des bases que j'utilise ponctuellement."
     }
   },
   "projects": {
     "title": "Réalisations",
     "subtitle": "Six clients depuis novembre 2025.",
     "viewSite": "Voir le site",
-    "details": "Voir le détail",
-    "openDetails": "Voir le détail : {project}",
-    "close": "Fermer",
-    "work": "Ce que j'ai fait",
-    "stack": "Technologies",
-    "items": [
-      {
-        "title": "Mudaparis — migration WooCommerce vers Shopify",
-        "desc": "Plus de 100 produits, une dizaine de collections et les avis clients transférés de WooCommerce vers Shopify, par export CSV et script. Redirections 301 de toutes les anciennes URL, puis configuration du thème Horizon. Marque de tenues traditionnelles marocaines pour hommes. Novembre 2025.",
-        "meta": "Marque de tenues traditionnelles marocaines pour hommes · Novembre 2025",
-        "details": [
-          "Export du catalogue WooCommerce en CSV : plus de 100 produits et plus de dix collections.",
-          "Import des produits et des avis clients dans Shopify à l'aide d'un script.",
-          "Redirections 301 de toutes les anciennes URL vers les nouvelles pages Shopify.",
-          "Configuration du thème Horizon depuis l'éditeur Shopify, sans code."
-        ]
-      },
-      {
-        "title": "Amadal — refonte en React et WordPress headless",
-        "desc": "Front-end en React relié à un WordPress headless : développement de l'API et configuration de l'administration, où le client gère son contenu. Travail SEO et performance : page d'accueil affichée en moins d'une seconde, 286 Ko transférés, CLS à 0 (mesures PageSpeed Insights). Entreprise de systèmes d'irrigation. Avril 2026.",
-        "meta": "Entreprise de systèmes d'irrigation · Avril 2026",
-        "details": [
-          "Développement du front-end en React.",
-          "WordPress utilisé en headless : développement de l'API qui fournit le contenu au front-end.",
-          "Configuration de l'administration WordPress, où le client modifie lui-même le contenu du site.",
-          "Travail SEO et performance. Page d'accueil mesurée avec PageSpeed Insights : affichage en moins d'une seconde, 286 Ko transférés, CLS à 0."
-        ]
-      },
-      {
-        "title": "Sàntibé — refonte du panier",
-        "desc": "Nouvelle interface et nouveau parcours pour le panier latéral, avec une barre de livraison offerte et des suggestions de produits. Développé en Liquid et JavaScript, sans application tierce. Marque de bijoux. Avril 2026.",
-        "meta": "Marque de bijoux · Avril 2026",
-        "details": [
-          "Nouvelle interface pour le panier latéral du thème Horizon.",
-          "Nouveau parcours dans le panier.",
-          "Barre de progression vers la livraison offerte.",
-          "Suggestions de produits dans le panier.",
-          "Développé en Liquid et JavaScript, sans application tierce."
-        ]
-      },
-      {
-        "title": "Soliferme — page d'accueil et page produit",
-        "desc": "Intégration de la nouvelle page d'accueil à partir d'une maquette fournie, et modifications de la page produit, sur le thème Horizon. Décembre 2025.",
-        "meta": "Décembre 2025",
-        "details": [
-          "Intégration de toute la page d'accueil à partir d'une maquette fournie.",
-          "Modifications de la page produit.",
-          "Développé en Liquid sur le thème Shopify Horizon."
-        ]
-      },
-      {
-        "title": "Soraali — corrections Shopify",
-        "desc": "Mission ponctuelle : correction de bugs à l'ajout au panier sur le thème Horizon. Marque de mode. Juin 2026.",
-        "meta": "Marque de mode · Juin 2026",
-        "details": [
-          "Correction de bugs à l'ajout au panier sur le thème Horizon.",
-          "Mission ponctuelle."
-        ]
-      },
-      {
-        "title": "Isaac Alpine — site vitrine en Nuxt",
-        "desc": "Création du site vitrine d'un service de chauffeurs privés à Genève et dans les Alpes, en français et en anglais : design, toutes les sections, pages de destination et formulaire de demande de réservation. Développé en Nuxt, déployé avec GitHub Actions. Création de la fiche Google Business Profile. Octobre – novembre 2026.",
-        "meta": "Chauffeurs privés à Genève et dans les Alpes · Octobre – novembre 2026",
+    "swipe": "Faites glisser pour voir les six projets",
+    "newTab": "nouvel onglet",
+    "previewDesktop": "Page d’accueil de {site} sur ordinateur",
+    "previewMobile": "Page d’accueil de {site} sur mobile",
+    "items": {
+      "isaac": {
+        "meta": "Chauffeurs privés à Genève · Oct. - nov. 2026",
+        "title": "Isaac Alpine, site vitrine pour chauffeurs privés",
+        "tags": ["Nuxt", "Design", "Google Business Profile"],
         "details": [
           "Conception du design du site.",
-          "Développement en Nuxt, avec les icônes Phosphor.",
-          "Toutes les sections : services, destinations, flotte, chauffeurs, avis clients et FAQ.",
-          "Pages de destination : aéroport de Genève, Genève, Chamonix, Courchevel.",
-          "Formulaire de demande de réservation.",
-          "Site bilingue, en français et en anglais.",
-          "Déploiement automatisé avec GitHub Actions.",
-          "Création de la fiche Google Business Profile."
+          "Toutes les sections : services, destinations, flotte, chauffeurs, avis clients et questions fréquentes.",
+          "Une page par destination : aéroport de Genève, Genève, Chamonix et Courchevel.",
+          "Un formulaire de demande de réservation.",
+          "Le site en français et en anglais.",
+          "La création de la fiche Google de l'entreprise."
+        ]
+      },
+      "amadal": {
+        "meta": "Systèmes d'irrigation · Avril 2026",
+        "title": "Amadal, refonte du site d'une entreprise d'irrigation",
+        "tags": ["React", "WordPress headless", "SEO"],
+        "details": [
+          "Un nouveau site développé en React, relié à WordPress.",
+          "Un espace d'administration où le client modifie lui-même son contenu.",
+          "Un travail sur le référencement et la vitesse.",
+          "Une page d'accueil affichée en moins d'une seconde, mesurée avec PageSpeed Insights."
+        ]
+      },
+      "santibe": {
+        "meta": "Marque de bijoux · Avril 2026",
+        "title": "Sàntibé, refonte du panier",
+        "tags": ["Shopify", "Liquid", "Upsell"],
+        "details": [
+          "Une nouvelle interface pour le panier qui s'ouvre sur le côté.",
+          "Un nouveau parcours dans le panier.",
+          "Une barre de progression vers la livraison offerte.",
+          "Des suggestions de produits dans le panier.",
+          "Le tout développé sur mesure, sans application tierce."
+        ]
+      },
+      "soliferme": {
+        "meta": "Cadeaux nature · Décembre 2025",
+        "title": "Soliferme, page d'accueil et page produit",
+        "tags": ["Shopify", "Liquid", "Intégration de maquette"],
+        "details": [
+          "Toute la page d'accueil, réalisée à partir d'une maquette fournie.",
+          "Des modifications de la page produit.",
+          "Le tout sur le thème Shopify Horizon."
+        ]
+      },
+      "soraali": {
+        "meta": "Marque de mode · Juin 2026",
+        "title": "Soraali, corrections de la boutique",
+        "tags": ["Shopify", "Liquid", "Debug"],
+        "details": [
+          "La correction des bugs à l'ajout au panier.",
+          "Une mission ponctuelle, sur le thème Shopify Horizon."
+        ]
+      },
+      "mudaparis": {
+        "meta": "Tenues traditionnelles marocaines · Novembre 2025",
+        "title": "Mudaparis, migration de la boutique",
+        "tags": ["Shopify", "Migration", "Redirections 301"],
+        "details": [
+          "Plus de 100 produits et plus de dix collections transférés de WooCommerce vers Shopify.",
+          "Les avis clients transférés eux aussi.",
+          "Toutes les anciennes adresses redirigées vers les nouvelles pages.",
+          "La configuration du thème de la boutique."
         ]
       }
-    ],
-    "previewDesktop": "Page d’accueil de {site} sur ordinateur",
-    "previewMobile": "Page d’accueil de {site} sur mobile"
+    },
+    "seeDetail": "Voir le détail",
+    "close": "Fermer",
+    "work": "Ce que j'ai fait"
+  },
+  "services": {
+    "eyebrow": "Ce que je fais pour vous",
+    "title": "Services",
+    "intro": "Cinq façons de travailler ensemble. Choisissez un service pour voir ce qu'il couvre et un exemple de mon travail.",
+    "talk": "En parler",
+    "example": "Exemple : {name}",
+    "toolsLabel": "Mes outils :",
+    "items": {
+      "store": {
+        "title": "Votre boutique en ligne sur mesure",
+        "tags": ["Thème Liquid", "Intégration de maquette", "Pages d'accueil et produit"],
+        "text": "Je crée votre boutique à partir de vos maquettes, avec des pages qui chargent vite et que vous gérez facilement."
+      },
+      "migration": {
+        "title": "Changer de plateforme sans rien perdre",
+        "tags": ["WooCommerce vers Shopify", "Redirections 301", "Référencement conservé"],
+        "text": "Je transfère votre boutique vers une nouvelle plateforme sans casser vos liens, pour ne rien perdre de votre visibilité."
+      },
+      "sales": {
+        "title": "Une boutique qui vend plus",
+        "tags": ["Panier", "Upsell", "Fonctionnalités sur mesure"],
+        "text": "Je retravaille les points qui freinent l'achat, comme le panier ou la page produit, sans tout refaire."
+      },
+      "showcase": {
+        "title": "Un site vitrine rapide et soigné",
+        "tags": ["Nuxt", "WordPress headless", "Référencement local"],
+        "text": "Un site rapide, soigné et bien référencé pour présenter votre activité et recevoir des demandes."
+      },
+      "support": {
+        "title": "Dépannage et suivi",
+        "tags": ["Bugs Liquid et JavaScript", "Ajustements", "Optimisation"],
+        "text": "Un bug, un ajustement ou une amélioration sur une boutique existante : je m'en occupe."
+      }
+    }
+  },
+  "try": {
+    "title": "Et si c'était votre site ?",
+    "intro": "Choisissez votre type de site, tapez votre nom et regardez.",
+    "label": "Le nom de votre marque",
+    "yourBrand": "Votre marque",
+    "build": "Construire",
+    "building": "En cours",
+    "replay": "Rejouer",
+    "done": "Voilà une première idée pour {brand}. On continue ?",
+    "code": {
+      "store": "boutique",
+      "site": "site",
+      "name": "nom",
+      "menu": "menu",
+      "home": "accueil",
+      "heading": "titre",
+      "button": "bouton",
+      "products": "produits",
+      "services": "services",
+      "count": "nombre",
+      "cart": "panier",
+      "cartValue": "rapide",
+      "contact": "contact",
+      "contactValue": "simple"
+    },
+    "shop": {
+      "cart": "Panier ({count})",
+      "essential": "L'essentiel",
+      "classic": "Le classique",
+      "signature": "Le signature",
+      "price": "{amount} €",
+      "add": "Ajouter au panier : {product}"
+    },
+    "typeLabel": "Type de site",
+    "types": {
+      "showcase": "Site vitrine",
+      "store": "Boutique",
+      "both": "Les deux"
+    },
+    "continue": "Continuer",
+    "demo": {
+      "store": {
+        "menu": ["Boutique", "Nouveautés", "À propos"],
+        "heading": "La collection",
+        "line1": "La nouvelle",
+        "line2": "collection est là.",
+        "button": "Découvrir"
+      },
+      "showcase": {
+        "menu": ["Services", "À propos", "Contact"],
+        "heading": "Votre métier",
+        "line1": "Votre métier,",
+        "line2": "bien présenté.",
+        "button": "Nos services"
+      },
+      "both": {
+        "menu": ["Services", "Boutique", "À propos"],
+        "heading": "Bienvenue",
+        "line1": "Découvrez-nous,",
+        "line2": "puis commandez.",
+        "button": "Voir la boutique"
+      }
+    },
+    "service": {
+      "advice": {
+        "title": "Conseil",
+        "text": "À votre écoute"
+      },
+      "custom": {
+        "title": "Sur mesure",
+        "text": "Pensé pour vous"
+      },
+      "care": {
+        "title": "Suivi",
+        "text": "Toujours là"
+      }
+    },
+    "write": "Nous écrire",
+    "written": "Message reçu"
   },
   "contact": {
-    "title": "Contact",
-    "subtitle": "Par le formulaire ou par e-mail.",
-    "name": "Nom",
-    "email": "E-mail",
-    "message": "Message",
-    "namePlaceholder": "Votre nom",
-    "emailPlaceholder": "vous{'@'}exemple.fr",
-    "messagePlaceholder": "Votre projet, en quelques lignes…",
-    "projectType": "Type de projet",
-    "projectTypeOptions": {
-      "showcase": "Site vitrine",
-      "shopify": "Création de boutique Shopify",
-      "migration": "Migration vers Shopify",
-      "theme": "Refonte de thème",
-      "fix": "Correction ou évolution",
-      "other": "Autre"
+    "title": "Parlons de votre projet.",
+    "titleBrand": "{brand}, parlons-en.",
+    "introSide": "Cinq questions, une minute. Votre brief s'écrit tout seul à côté.",
+    "introBelow": "Cinq questions, une minute. Votre brief s'écrit tout seul en dessous.",
+    "progress": "{step} sur {total}",
+    "back": "Retour",
+    "next": "Continuer",
+    "skip": "Passer",
+    "send": "Envoyer mon projet",
+    "sending": "Envoi en cours",
+    "again": "Envoyer un autre projet",
+    "optional": "(facultatif)",
+    "need": {
+      "title": "De quoi avez⁠-⁠vous besoin ?",
+      "hint": "Choisissez ce qui s'en rapproche le plus.",
+      "options": {
+        "store": "Une nouvelle boutique",
+        "showcase": "Un site vitrine",
+        "both": "Un site avec boutique",
+        "improve": "Améliorer mon site",
+        "platform": "Changer de plateforme",
+        "fix": "Un dépannage",
+        "other": "Autre chose"
+      }
     },
-    "budget": "Budget envisagé",
-    "budgetOptions": {
-      "unknown": "Je ne sais pas encore",
-      "s": "Moins de 1 000 €",
-      "m": "1 000 – 3 000 €",
-      "l": "3 000 – 8 000 €",
-      "xl": "Plus de 8 000 €"
+    "site": {
+      "title": "C'est quel site ?",
+      "hint": "Je le regarde avant de vous répondre.",
+      "label": "Adresse de votre site",
+      "placeholder": "monsite.com"
     },
-    "optional": "facultatif",
-    "select": "Sélectionnez…",
-    "send": "Envoyer",
-    "sending": "Envoi…",
-    "success": "Message envoyé, merci.",
-    "error": "L'envoi a échoué. Vous pouvez m'écrire directement à hudayfa.k.pro{'@'}gmail.com.",
-    "privacy": "Vos informations servent uniquement à répondre à votre demande. Elles ne sont ni revendues ni utilisées pour de la prospection, et sont supprimées sur demande."
+    "ready": {
+      "title": "Qu'avez⁠-⁠vous déjà ?",
+      "hint": "Plusieurs réponses possibles. Rien encore ? Pas de souci, passez.",
+      "options": {
+        "logo": "Un logo",
+        "photos": "Des photos",
+        "texts": "Les textes",
+        "domain": "Un nom de domaine",
+        "design": "Une maquette"
+      }
+    },
+    "idea": {
+      "title": "Racontez-moi.",
+      "hint": "Une phrase suffit, avec vos mots.",
+      "label": "Votre idée",
+      "placeholder": "Par exemple : une page de réservation pour mon salon"
+    },
+    "problems": {
+      "title": "Qu'est⁠-⁠ce qui vous gêne aujourd'hui ?",
+      "hint": "Plusieurs réponses possibles.",
+      "options": {
+        "sales": "Il ne vend pas assez",
+        "slow": "Il est trop lent",
+        "dated": "Il fait vieillot",
+        "bugs": "Il y a des bugs",
+        "hard": "Il est dur à gérer"
+      }
+    },
+    "goals": {
+      "title": "Qu'est⁠-⁠ce qui compte le plus ?",
+      "hint": "Plusieurs réponses possibles.",
+      "options": {
+        "sell": "Vendre en ligne",
+        "design": "Avoir un beau design",
+        "google": "Être trouvé sur Google",
+        "leads": "Recevoir des demandes",
+        "easy": "Le gérer facilement"
+      }
+    },
+    "timing": {
+      "title": "C'est pour quand ?",
+      "hint": "Une idée approximative suffit.",
+      "options": {
+        "asap": "Dès que possible",
+        "month": "Dans le mois",
+        "quarter": "Dans 2 ou 3 mois",
+        "curious": "Je me renseigne"
+      }
+    },
+    "who": {
+      "title": "Où est⁠-⁠ce que je vous réponds ?",
+      "hint": "Dernière étape.",
+      "firstName": "Prénom",
+      "brand": "Marque",
+      "reach": "E-mail ou WhatsApp",
+      "note": "Autre chose à me dire ?"
+    },
+    "sent": {
+      "title": "Merci {name}, votre demande est bien prise en compte.",
+      "hint": "Vous allez recevoir une réponse sous 24 heures sur {reach}."
+    },
+    "error": "L'envoi n'a pas marché. Vos réponses sont toujours là : réessayez, ou écrivez-moi à",
+    "brief": {
+      "label": "Votre brief",
+      "file": "votre-projet.json",
+      "inProgress": "En cours",
+      "sent": "Envoyé",
+      "keys": {
+        "brand": "marque",
+        "need": "besoin",
+        "site": "site",
+        "idea": "idee",
+        "ready": "dejaPret",
+        "problems": "aAmeliorer",
+        "goals": "priorites",
+        "timing": "delai",
+        "firstName": "prenom"
+      },
+      "received": "Bien reçu"
+    },
+    "mail": {
+      "line": "{label} :",
+      "subject": "Nouveau projet : {who}",
+      "intro": "Nouvelle demande depuis devay.dev",
+      "empty": "Non précisé",
+      "labels": {
+        "firstName": "Prénom",
+        "brand": "Marque",
+        "reach": "Répondre à",
+        "need": "Besoin",
+        "site": "Site actuel",
+        "idea": "L'idée",
+        "ready": "Déjà prêt",
+        "problems": "Ce qui gêne",
+        "goals": "Priorités",
+        "timing": "Délai",
+        "note": "Mot libre"
+      }
+    },
+    "direct": "Vous préférez m'écrire directement ?",
+    "privacy": "Vos informations servent uniquement à répondre à votre demande.",
+    "fromDemo": "Déjà noté"
   },
   "footer": {
-    "role": "Développeur web freelance",
+    "line1": "Un café,",
+    "line2": "et on en parle ?",
+    "role": "Hudayfa Koujdal, développeur web freelance.",
+    "top": "Retour en haut",
     "rights": "Tous droits réservés."
   }
 }

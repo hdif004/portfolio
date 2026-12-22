@@ -5,14 +5,14 @@
 > Contact : hudayfa.k.pro@gmail.com
 > Version anglaise du site : https://devay.dev/en
 
-## Prestations
+## Services
 
-- Migration WooCommerce → Shopify : produits, collections, clients, avis, redirections 301 et
-  préservation du référencement existant.
-- Développement et refonte de thèmes Shopify en Liquid (sections, blocs, panier, tunnel d'achat).
-- Optimisation SEO technique et performance (Core Web Vitals, poids des pages, images, CLS).
-- Sites WordPress, y compris en headless.
-- Création de sites vitrines en Nuxt.
+- Boutique en ligne sur mesure : thème Shopify en Liquid, intégration de maquette, pages d'accueil et
+  produit.
+- Changement de plateforme : WooCommerce → Shopify, redirections 301, référencement conservé.
+- Amélioration d'une boutique existante : panier, page produit, fonctionnalités sur mesure.
+- Site vitrine : Nuxt ou WordPress headless, référencement local.
+- Dépannage et suivi : bugs Liquid et JavaScript, ajustements, optimisation.
 
 ## Réalisations
 

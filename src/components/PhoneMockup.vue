@@ -1,8 +1,9 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { siGithub } from 'simple-icons'
 import ProfileJson from './ProfileJson.vue'
+import OsIcon from './OsIcon.vue'
+import OsWallpaper from './OsWallpaper.vue'
 import BatteryIcon from './BatteryIcon.vue'
 import { useBattery } from '../composables/useBattery.js'
 import { navigateTo } from '../navigation.js'
@@ -28,15 +29,21 @@ const now = ref(null)
 let clockTimer
 
 const clockTime = computed(() =>
-  now.value ? now.value.toLocaleTimeString(locale.value, { hour: '2-digit', minute: '2-digit' }) : '',
+  now.value
+    ? now.value.toLocaleTimeString(locale.value, { hour: '2-digit', minute: '2-digit' })
+    : '',
 )
 const clockDate = computed(() =>
-  now.value ? now.value.toLocaleDateString(locale.value, { weekday: 'long', day: 'numeric', month: 'long' }) : '',
+  now.value
+    ? now.value.toLocaleDateString(locale.value, { weekday: 'long', day: 'numeric', month: 'long' })
+    : '',
 )
 
 /** Date affichée en haut de la note, comme dans l'appli Notes (« 17 septembre 2026 à 16:52 »). */
 const noteDate = computed(() =>
-  now.value ? now.value.toLocaleString(locale.value, { dateStyle: 'long', timeStyle: 'short' }) : '',
+  now.value
+    ? now.value.toLocaleString(locale.value, { dateStyle: 'long', timeStyle: 'short' })
+    : '',
 )
 
 /* ---------- Séquence d'ouverture et applis ---------- */
@@ -59,7 +66,9 @@ const openApp = (id) => {
  * toucher, jusqu'à ce que le visiteur l'ait fait une fois.
  */
 const homeHintDone = ref(false)
-const showHomeHint = computed(() => !intro.value && !props.off && app.value !== null && !homeHintDone.value)
+const showHomeHint = computed(
+  () => !intro.value && !props.off && app.value !== null && !homeHintDone.value,
+)
 
 const goHome = () => {
   endIntro()
@@ -97,7 +106,7 @@ onMounted(() => {
   clockTimer = setInterval(() => (now.value = new Date()), 15000)
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) endIntro()
-  else introTimer = setTimeout(endIntro, 4400)
+  else introTimer = setTimeout(endIntro, 1050)
 })
 
 onBeforeUnmount(() => {
@@ -116,8 +125,8 @@ onBeforeUnmount(() => {
       <span aria-hidden="true" class="side-btn side-btn-vol-down"></span>
       <span aria-hidden="true" class="side-btn side-btn-power"></span>
 
-      <div class="screen" role="region" :aria-label="t('hero.os.desktop')">
-        <div class="wallpaper absolute inset-0"></div>
+      <div class="screen os-theme" role="region" :aria-label="t('hero.os.desktop')">
+        <OsWallpaper />
 
         <!-- Barre d'état -->
         <div aria-hidden="true" class="status-bar absolute inset-x-0 top-0 z-30 items-center">
@@ -135,7 +144,11 @@ onBeforeUnmount(() => {
               <path d="M3.6 7a6.2 6.2 0 0 1 8.8 0l-1.3 1.3a4.4 4.4 0 0 0-6.2 0z" />
               <path d="M1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.3 1.3a7.8 7.8 0 0 0-11 0z" />
             </svg>
-            <BatteryIcon class="status-icon status-battery" :level="batteryLevel" :charging="batteryCharging" />
+            <BatteryIcon
+              class="status-icon status-battery"
+              :level="batteryLevel"
+              :charging="batteryCharging"
+            />
           </span>
         </div>
 
@@ -144,33 +157,31 @@ onBeforeUnmount(() => {
           <ul class="app-grid">
             <li>
               <button type="button" class="app-icon" @click="openApp('json')">
-                <span class="app-tile bg-[#1f2b22] font-mono font-bold text-[#a3b18a]" aria-hidden="true">{ }</span>
+                <OsIcon class="app-tile" name="json" />
                 <span class="app-label">hudayfa.json</span>
               </button>
             </li>
             <li>
               <button type="button" class="app-icon" @click="openApp('cv')">
-                <span class="app-tile bg-[#f4f1e8]" aria-hidden="true">
-                  <span class="rounded-[0.8cqw] bg-[#c42b1c] px-[1.2cqw] font-bold text-white">PDF</span>
-                </span>
+                <OsIcon class="app-tile" name="cv" />
                 <span class="app-label">CV.pdf</span>
               </button>
             </li>
             <li>
               <button type="button" class="app-icon" @click="openSection('projects')">
-                <span class="app-tile bg-[#e9c46a]" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" class="tile-svg">
-                    <path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h4.6l2 2h8.4A2.5 2.5 0 0 1 22 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5z" fill="#f7e3a8" />
-                  </svg>
-                </span>
+                <OsIcon class="app-tile" name="projects" />
                 <span class="app-label">{{ t('hero.os.projects') }}</span>
               </button>
             </li>
             <li>
-              <a :href="GITHUB_URL" target="_blank" rel="noopener noreferrer" class="app-icon" @click="endIntro">
-                <span class="app-tile bg-[#f4f1e8]" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" class="tile-svg"><path :d="siGithub.path" fill="#1f2b22" /></svg>
-                </span>
+              <a
+                :href="GITHUB_URL"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="app-icon"
+                @click="endIntro"
+              >
+                <OsIcon class="app-tile" name="github" />
                 <span class="app-label">GitHub</span>
               </a>
             </li>
@@ -179,45 +190,55 @@ onBeforeUnmount(() => {
           <!-- Dock -->
           <div class="dock">
             <a :href="MAIL_URL" class="app-icon" :aria-label="t('hero.os.mail')" @click="endIntro">
-              <span class="app-tile bg-[#5f8fb4]" aria-hidden="true">
-                <svg viewBox="0 0 24 24" class="tile-svg">
-                  <rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="#fff" />
-                  <path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="#5f8fb4" stroke-width="1.8" stroke-linejoin="round" />
-                </svg>
-              </span>
+              <OsIcon class="app-tile" name="mail" />
             </a>
-            <button type="button" class="app-icon" :aria-label="t('hero.os.contact')" @click="openSection('contact')">
-              <span class="app-tile bg-[#588157]" aria-hidden="true">
-                <svg viewBox="0 0 24 24" class="tile-svg">
-                  <path d="M12 3.5c5 0 9 3.3 9 7.5s-4 7.5-9 7.5c-1 0-2-.1-2.9-.4L4.5 20l1.2-3.6C4 15 3 13.1 3 11c0-4.2 4-7.5 9-7.5z" fill="#fff" />
-                </svg>
-              </span>
+            <button
+              type="button"
+              class="app-icon"
+              :aria-label="t('hero.os.contact')"
+              @click="openSection('contact')"
+            >
+              <OsIcon class="app-tile" name="contact" />
             </button>
-            <button type="button" class="app-icon" aria-label="hudayfa.json" @click="openApp('json')">
-              <span class="app-tile bg-[#1f2b22] font-mono font-bold text-[#a3b18a]" aria-hidden="true">{ }</span>
+            <button
+              type="button"
+              class="app-icon"
+              aria-label="hudayfa.json"
+              @click="openApp('json')"
+            >
+              <OsIcon class="app-tile" name="json" />
             </button>
           </div>
         </div>
 
         <!-- Écran de verrouillage -->
         <div aria-hidden="true" class="lock-screen absolute inset-0 flex flex-col items-center">
-          <div class="wallpaper absolute inset-0"></div>
+          <OsWallpaper />
           <svg viewBox="0 0 24 24" class="lock-icon relative">
             <rect x="5" y="10.5" width="14" height="10.5" rx="2.5" fill="currentColor" />
-            <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2" />
+            <path
+              d="M8 10.5V8a4 4 0 0 1 8 0v2.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
           </svg>
           <p class="lock-date relative">{{ clockDate }}</p>
           <p class="lock-time relative">{{ clockTime }}</p>
           <div class="lock-actions absolute inset-x-0 flex justify-between">
             <span class="lock-action">
               <svg viewBox="0 0 24 24">
-                <path d="M8 2.5h8l-1 4H9zM9 6.5h6l-1.2 5V21a1 1 0 0 1-1 1h-1.6a1 1 0 0 1-1-1v-9.5z" />
+                <path
+                  d="M8 2.5h8l-1 4H9zM9 6.5h6l-1.2 5V21a1 1 0 0 1-1 1h-1.6a1 1 0 0 1-1-1v-9.5z"
+                />
               </svg>
             </span>
             <span class="lock-action">
               <svg viewBox="0 0 24 24">
-                <path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h2l1.5-2h6l1.5 2h2A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" />
-                <circle cx="12" cy="13" r="3.5" fill="#26241f" />
+                <path
+                  d="M3 8.5A2.5 2.5 0 0 1 5.5 6h2l1.5-2h6l1.5 2h2A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"
+                />
+                <circle cx="12" cy="13" r="3.5" fill="#1b221d" />
               </svg>
             </span>
           </div>
@@ -228,9 +249,18 @@ onBeforeUnmount(() => {
 
         <!-- Applis plein écran -->
         <Transition name="app">
-          <div v-if="app" :key="app" class="app-view absolute inset-0 z-20 flex flex-col bg-[#26241f]" role="dialog" :aria-label="app === 'json' ? 'hudayfa.json' : 'CV.pdf'">
+          <div
+            v-if="app"
+            :key="app"
+            class="app-view absolute inset-0 z-20 flex flex-col bg-code"
+            role="dialog"
+            :aria-label="app === 'json' ? 'hudayfa.json' : 'CV.pdf'"
+          >
             <!-- Barre d'outils façon appli Notes (décorative) -->
-            <div aria-hidden="true" class="app-toolbar flex shrink-0 items-center justify-end text-[#e9c46a]">
+            <div
+              aria-hidden="true"
+              class="app-toolbar flex shrink-0 items-center justify-end text-code-value"
+            >
               <svg viewBox="0 0 24 24" class="toolbar-icon">
                 <path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
               </svg>
@@ -243,10 +273,13 @@ onBeforeUnmount(() => {
             </div>
 
             <template v-if="app === 'json'">
-              <p aria-hidden="true" class="note-date text-center text-[#8d8a80]">{{ noteDate }}</p>
+              <p aria-hidden="true" class="note-date text-center text-code-text">{{ noteDate }}</p>
               <ProfileJson compact class="app-json min-h-0 flex-1" @open-cv="openApp('cv')" />
 
-              <div aria-hidden="true" class="note-toolbar flex shrink-0 items-center justify-between text-[#e9c46a]">
+              <div
+                aria-hidden="true"
+                class="note-toolbar flex shrink-0 items-center justify-between text-code-value"
+              >
                 <svg viewBox="0 0 24 24" class="toolbar-icon">
                   <circle cx="5" cy="6.5" r="1.8" />
                   <circle cx="5" cy="12" r="1.8" />
@@ -254,11 +287,15 @@ onBeforeUnmount(() => {
                   <path d="M10 6.5h10M10 12h10M10 17.5h10" />
                 </svg>
                 <svg viewBox="0 0 24 24" class="toolbar-icon">
-                  <path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h2l1.5-2h6l1.5 2h2A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" />
+                  <path
+                    d="M3 8.5A2.5 2.5 0 0 1 5.5 6h2l1.5-2h6l1.5 2h2A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"
+                  />
                   <circle cx="12" cy="13" r="3.5" />
                 </svg>
                 <svg viewBox="0 0 24 24" class="toolbar-icon">
-                  <path d="M14.5 5.5 18.5 9.5M4 20l1-4.5L16 4.5a2 2 0 0 1 3 0l.5.5a2 2 0 0 1 0 3L8.5 19z" />
+                  <path
+                    d="M14.5 5.5 18.5 9.5M4 20l1-4.5L16 4.5a2 2 0 0 1 3 0l.5.5a2 2 0 0 1 0 3L8.5 19z"
+                  />
                 </svg>
                 <svg viewBox="0 0 24 24" class="toolbar-icon">
                   <path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6" />
@@ -267,19 +304,40 @@ onBeforeUnmount(() => {
               </div>
             </template>
 
-            <div v-else class="cv-app flex min-h-0 flex-1 flex-col items-center justify-center text-center text-[#dad7cd]">
+            <div
+              v-else
+              class="cv-app flex min-h-0 flex-1 flex-col items-center justify-center text-center text-white"
+            >
               <svg viewBox="0 0 40 48" class="cv-icon" aria-hidden="true">
-                <path d="M4 2h22l10 10v32a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#f4f1e8" />
-                <path d="M26 2v10h10" fill="#d9d4c3" />
+                <path
+                  d="M4 2h22l10 10v32a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"
+                  fill="#f9f9f7"
+                />
+                <path d="M26 2v10h10" fill="#edece9" />
                 <rect x="2" y="26" width="30" height="11" rx="1.5" fill="#c42b1c" />
-                <text x="17" y="34.5" text-anchor="middle" font-size="8" font-family="sans-serif" font-weight="700" fill="#fff">PDF</text>
+                <text
+                  x="17"
+                  y="34.5"
+                  text-anchor="middle"
+                  font-size="8"
+                  font-family="sans-serif"
+                  font-weight="700"
+                  fill="#fff"
+                >
+                  PDF
+                </text>
               </svg>
               <p class="cv-name font-semibold">CV.pdf</p>
-              <p class="cv-owner text-[#a3b18a]">Hudayfa Koujdal</p>
-              <a :href="cvUrl" target="_blank" rel="noopener" class="cv-btn bg-[#a3b18a] text-[#1b2820]">
+              <p class="cv-owner text-code-text">Hudayfa Koujdal</p>
+              <a
+                :href="cvUrl"
+                target="_blank"
+                rel="noopener"
+                class="cv-btn bg-white text-[#1d1d20]"
+              >
                 {{ t('hero.os.openCv') }}
               </a>
-              <a :href="cvUrl" download class="cv-btn border border-[#a3b18a] text-[#dad7cd]">
+              <a :href="cvUrl" download class="cv-btn border border-[#77777f] text-white">
                 {{ t('hero.os.download') }}
               </a>
             </div>
@@ -321,73 +379,81 @@ onBeforeUnmount(() => {
 <style scoped>
 /* ---------- Dimensions : tout est relatif à la largeur du téléphone ---------- */
 .phone-scene {
-  width: min(80vw, 22rem, calc((100svh - 6rem) / 2.12));
+  width: clamp(210px, min(64vw, calc((100svh - 292px) / 2.12)), 280px);
   container-type: inline-size;
   perspective: 900px;
 }
 
+/* Cadre en métal clair, comme le laptop : même matière, même lumière venue du haut à gauche. */
 .phone {
   position: relative;
-  padding: 2.6cqw;
-  border-radius: 15cqw;
-  background: linear-gradient(145deg, #3c463f, #1d231f 55%, #2e3631);
+  padding: 3.1cqw;
+  border-radius: 16cqw;
+  background:
+    linear-gradient(115deg, rgb(255 255 255 / 0.75), transparent 22% 70%, rgb(255 255 255 / 0.35)),
+    linear-gradient(180deg, #f3f3f1, #e8e7e6 50%, #cdccc9);
   box-shadow:
-    inset 0 0 0 0.5cqw #56615a,
-    inset 0 0 0 1.1cqw #1a1f1c,
-    0 3cqw 8cqw -2cqw rgb(0 0 0 / 0.45),
-    0 1cqw 2cqw rgb(0 0 0 / 0.25);
+    inset 0 0 0 0.35cqw #fbfafa,
+    inset 0 0 0 0.7cqw #c5c5c2,
+    0 0 0 0.25cqw #bfbebc,
+    0 2cqw 4cqw -1cqw rgb(30 43 33 / 0.35),
+    0 14cqw 22cqw -12cqw rgb(30 43 33 / 0.55);
+}
+
+/* Bord noir de l'écran, fin et régulier. */
+.phone::before {
+  content: '';
+  position: absolute;
+  inset: 1.3cqw;
+  border-radius: 14.7cqw;
+  background: #0b0d0b;
 }
 
 .side-btn {
   position: absolute;
-  width: 1cqw;
-  border-radius: 0.6cqw;
-  background: linear-gradient(90deg, #2a312c, #4b5650);
+  width: 1.1cqw;
+  border-radius: 0.6cqw 0 0 0.6cqw;
+  background: linear-gradient(180deg, #b0afad, #f0efee 8% 90%, #b0afad);
+  box-shadow: inset 0.25cqw 0 0 #bfbebc;
 }
 
 .side-btn-action {
-  left: -0.8cqw;
+  left: -1.2cqw;
   top: 20%;
   height: 6cqw;
 }
 
 .side-btn-vol-up {
-  left: -0.8cqw;
+  left: -1.2cqw;
   top: 29%;
   height: 11cqw;
 }
 
 .side-btn-vol-down {
-  left: -0.8cqw;
+  left: -1.2cqw;
   top: 38%;
   height: 11cqw;
 }
 
 .side-btn-power {
-  right: -0.8cqw;
+  right: -1.2cqw;
   top: 31%;
   height: 17cqw;
-  background: linear-gradient(270deg, #2a312c, #4b5650);
+  border-radius: 0 0.6cqw 0.6cqw 0;
+  box-shadow: inset -0.25cqw 0 0 #bfbebc;
 }
 
 .screen {
   position: relative;
   aspect-ratio: 9 / 19.5;
   overflow: hidden;
-  border-radius: 12.5cqw;
+  border-radius: 12.9cqw;
   background: #000;
   color: #fff;
   --status-h: 13cqw;
   /* Centre de l'icône hudayfa.json, pour le toucher simulé et l'ouverture de l'appli. */
-  --tap-x: 17%;
+  --tap-x: 15%;
   --tap-y: 12%;
-}
-
-.wallpaper {
-  background:
-    radial-gradient(circle at 80% 15%, rgb(218 215 205 / 0.35), transparent 45%),
-    radial-gradient(circle at 10% 90%, rgb(163 177 138 / 0.5), transparent 55%),
-    linear-gradient(160deg, #344e41, #588157);
 }
 
 /* ---------- Barre d'état ---------- */
@@ -429,7 +495,7 @@ onBeforeUnmount(() => {
 
 /* ---------- Écran d'accueil ---------- */
 .home {
-  padding: calc(var(--status-h) + 4cqw) 6cqw 5cqw;
+  padding: calc(var(--status-h) + 4cqw) 4cqw 5cqw;
 }
 
 .app-grid {
@@ -464,7 +530,7 @@ onBeforeUnmount(() => {
 }
 
 .app-icon:focus-visible {
-  outline: 2px solid #f4f1e8;
+  outline: 2px solid #f9f9f7;
   outline-offset: 1cqw;
   border-radius: 4.2cqw;
 }
@@ -474,9 +540,10 @@ onBeforeUnmount(() => {
 }
 
 .app-label {
-  max-width: 21cqw;
+  max-width: 24cqw;
   overflow: hidden;
-  font-size: max(10px, 3.3cqw);
+  font-size: max(9.5px, 3.3cqw);
+  letter-spacing: -0.03em;
   text-overflow: ellipsis;
   white-space: nowrap;
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
@@ -523,8 +590,8 @@ onBeforeUnmount(() => {
 
 /* 18 lignes compactes : la ligne la plus longue (~40 caractères) tient dans la largeur. */
 .app-json {
-  padding: 3cqw 3.5cqw 2cqw;
-  font-size: max(10px, 3.55cqw);
+  padding: 2.5cqw 4.5cqw 2cqw;
+  font-size: max(10.5px, 3.55cqw);
   line-height: 1.55;
 }
 
@@ -560,7 +627,7 @@ onBeforeUnmount(() => {
   align-items: flex-end;
   justify-content: center;
   width: 45cqw;
-  height: 7cqw;
+  height: 44px;
   padding-bottom: 2.2cqw;
 }
 
@@ -590,7 +657,7 @@ onBeforeUnmount(() => {
   display: block;
   padding: 2cqw 3.5cqw;
   border-radius: 3cqw;
-  background: #f4f1e8;
+  background: #f9f9f7;
   color: #1f2b22;
   font-size: max(11px, 3.4cqw);
   font-weight: 600;
@@ -605,7 +672,7 @@ onBeforeUnmount(() => {
   left: 50%;
   top: 100%;
   border: 2cqw solid transparent;
-  border-top-color: #f4f1e8;
+  border-top-color: #f9f9f7;
   transform: translateX(-50%);
 }
 
@@ -749,20 +816,20 @@ onBeforeUnmount(() => {
 }
 
 .intro .phone {
-  animation: phone-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: phone-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .intro .screen-off {
-  animation: screen-on 0.45s ease-out 0.9s both;
+  animation: screen-on 0.25s ease-out 0.1s both;
 }
 
-/* Écran de verrouillage (0,9 s) → déverrouillage (2,1 s) → accueil → toucher → appli. */
+/* Écran de verrouillage → déverrouillage (0,4 s) → accueil → toucher → appli. */
 .intro .lock-screen {
-  animation: unlock 0.45s cubic-bezier(0.4, 0, 0.2, 1) 2.1s both;
+  animation: unlock 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both;
 }
 
 .intro .status-time {
-  animation: fade-in 0.3s ease 2.3s both;
+  animation: fade-in 0.2s ease 0.6s both;
 }
 
 .intro .app-grid li,
@@ -771,33 +838,33 @@ onBeforeUnmount(() => {
 }
 
 .intro .app-grid li:nth-child(1) {
-  animation-delay: 2.4s;
+  animation-delay: 0.45s;
 }
 
 .intro .app-grid li:nth-child(2) {
-  animation-delay: 2.47s;
+  animation-delay: 0.48s;
 }
 
 .intro .app-grid li:nth-child(3) {
-  animation-delay: 2.54s;
+  animation-delay: 0.51s;
 }
 
 .intro .app-grid li:nth-child(4) {
-  animation-delay: 2.61s;
+  animation-delay: 0.54s;
 }
 
 .intro .dock {
-  animation-delay: 2.7s;
+  animation-delay: 0.54s;
 }
 
 /* Le toucher tombe sur hudayfa.json, première icône de la grille. */
 .intro .tap {
-  animation: tap 0.45s ease-out 3.15s both;
+  animation: tap 0.35s ease-out 0.5s both;
 }
 
 .intro .app-view {
   transform-origin: var(--tap-x) var(--tap-y);
-  animation: app-open 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) 3.5s both;
+  animation: app-open 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) 0.62s both;
 }
 
 @keyframes unlock {
@@ -823,7 +890,7 @@ onBeforeUnmount(() => {
 @keyframes phone-in {
   from {
     opacity: 0;
-    transform: translateY(35%) rotateX(35deg) rotateZ(-8deg);
+    transform: translateY(12%) rotateX(20deg) rotateZ(-3deg);
   }
   to {
     opacity: 1;

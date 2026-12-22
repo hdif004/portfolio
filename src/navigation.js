@@ -1,9 +1,15 @@
+import { prefersReducedMotion } from './motion.js'
+import { settleNow } from './settle.js'
+
 /**
- * Navigation interne commune à la nav, au bouton de contact mobile et aux icônes du mockup.
+ * Navigation interne commune à l'en-tête, aux boutons, au pied de page et aux icônes du mockup.
  *
  * La hero peut enregistrer une étape à jouer avant de quitter le haut de page (refermer
  * l'ordinateur) : `navigateTo` l'attend, puis fait défiler en douceur jusqu'à la section.
  */
+/** Sections du menu, dans l'ordre de la page. */
+export const SECTIONS = ['hero', 'about', 'projects', 'services', 'contact']
+
 let beforeLeavingHero = null
 
 /** Enregistre (ou retire, avec `null`) la fonction asynchrone à jouer avant la navigation. */
@@ -11,9 +17,8 @@ export const setBeforeLeavingHero = (fn) => {
   beforeLeavingHero = fn
 }
 
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
 export const navigateTo = async (id) => {
+  settleNow()
   const behavior = prefersReducedMotion() ? 'auto' : 'smooth'
 
   if (id === 'hero') {

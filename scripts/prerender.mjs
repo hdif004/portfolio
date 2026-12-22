@@ -25,7 +25,13 @@ const OUTPUTS = {
 }
 
 const { render } = await import(pathToFileURL(resolve(root, 'dist-ssr/entry-server.js')).href)
-const template = await readFile(templatePath, 'utf8')
+let template = await readFile(templatePath, 'utf8')
+
+// Une seule page, une seule feuille de style : on l'intègre au HTML pour ne pas retarder l'affichage.
+const stylesheet = template.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/)
+if (!stylesheet) throw new Error('Feuille de style introuvable dans dist/index.html')
+const css = await readFile(resolve(root, `dist${stylesheet[1]}`), 'utf8')
+template = template.replace(stylesheet[0], () => `<style>${css}</style>`)
 
 const replaceOnce = (html, pattern, replacement, label) => {
   if (!pattern.test(html)) throw new Error(`Point d’injection introuvable : ${label}`)

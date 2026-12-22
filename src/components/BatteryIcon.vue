@@ -24,9 +24,26 @@ const fillColor = computed(() => {
 
 <template>
   <svg viewBox="0 0 26 12" aria-hidden="true">
-    <rect x="0.6" y="0.6" width="21.8" height="10.8" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5" />
+    <rect
+      x="0.6"
+      y="0.6"
+      width="21.8"
+      height="10.8"
+      rx="3"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.2"
+      opacity="0.5"
+    />
     <rect x="2.4" y="2.4" :width="fillWidth" height="7.2" rx="1.6" :fill="fillColor" />
     <path d="M24 4v4a2 2 0 0 0 0-4z" fill="currentColor" opacity="0.5" />
-    <path v-if="charging" d="M12.6 1.2 7.4 6.6h3.4l-1.4 4.2 5.2-5.4h-3.4z" fill="#fff" stroke="#1b1b1b" stroke-width="0.6" stroke-linejoin="round" />
+    <path
+      v-if="charging"
+      d="M12.6 1.2 7.4 6.6h3.4l-1.4 4.2 5.2-5.4h-3.4z"
+      fill="#fff"
+      stroke="#1b1b1b"
+      stroke-width="0.6"
+      stroke-linejoin="round"
+    />
   </svg>
 </template>

@@ -3,12 +3,15 @@ import { createSSRApp } from 'vue'
 import { renderToString } from '@vue/server-renderer'
 import App from './App.vue'
 import { createAppI18n, DEFAULT_LOCALE } from './i18n'
+import { pauseOffscreen } from './directives/pauseOffscreen'
 import { reveal } from './directives/reveal'
+import { tilt } from './directives/tilt'
 
 export async function render(locale = DEFAULT_LOCALE) {
   const app = createSSRApp(App)
   app.use(createAppI18n(locale))
-  // Sur le serveur la directive n'a rien à faire : le contenu est rendu visible.
-  app.directive('reveal', { ...reveal, mounted: undefined })
+  app.directive('pause-offscreen', pauseOffscreen)
+  app.directive('reveal', reveal)
+  app.directive('tilt', tilt)
   return renderToString(app)
 }

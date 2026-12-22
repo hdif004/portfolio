@@ -44,11 +44,11 @@ const TEXT = {
       'Nuxt',
     ],
     serviceType: [
-      'Migration WooCommerce vers Shopify',
-      'Développement de thèmes Shopify en Liquid',
-      'Corrections Shopify',
-      'Refonte WordPress headless',
+      'Création de boutiques en ligne sur mesure',
+      'Migration de boutique, par exemple WooCommerce vers Shopify',
+      'Amélioration de boutiques Shopify : panier et page produit',
       'Création de sites vitrines',
+      'Dépannage et suivi de boutiques en ligne',
     ],
     university: 'Université de Limoges',
     noscript: {
@@ -84,11 +84,11 @@ const TEXT = {
       'Nuxt',
     ],
     serviceType: [
-      'WooCommerce to Shopify migration',
-      'Shopify theme development in Liquid',
-      'Shopify fixes',
-      'Headless WordPress redesign',
-      'Showcase website development',
+      'Custom online store development',
+      'Store migration, such as WooCommerce to Shopify',
+      'Shopify store improvements: cart and product page',
+      'Business website development',
+      'Online store fixes and support',
     ],
     university: 'University of Limoges',
     noscript: {
@@ -173,7 +173,7 @@ export function renderHead(locale) {
     <link rel="alternate" hreflang="fr" href="${PAGES.fr.url}" />
     <link rel="alternate" hreflang="en" href="${PAGES.en.url}" />
     <link rel="alternate" hreflang="x-default" href="${PAGES.fr.url}" />
-    <meta name="theme-color" content="#588157" />
+    <meta name="theme-color" content="#fbfaf6" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Hudayfa Koujdal" />

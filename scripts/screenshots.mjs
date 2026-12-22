@@ -164,6 +164,10 @@ async function capture(browser, converter, site, name, format) {
     const webp = await toWebp(converter, jpeg, format.width)
     const file = resolve(outDir, `${site.id}-${name}.webp`)
     await writeFile(file, webp)
+    // Version réduite, servie aux petits écrans (voir BrowserMock.vue).
+    if (name === 'desktop') {
+      await writeFile(file.replace('.webp', '-720.webp'), await toWebp(converter, jpeg, 720))
+    }
     console.log(`✓ ${site.id} ${name} — ${(webp.length / 1024).toFixed(0)} Ko`)
   } catch (error) {
     console.error(`✗ ${site.id} ${name} — ${error.message.split('\n')[0]}`)
