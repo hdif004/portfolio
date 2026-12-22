@@ -1,7 +1,8 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, ref, watch, watchEffect } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { draft, lead } from '../../composables/useLead.js'
+import ContactLaptop from '../ContactLaptop.vue'
+import { lead } from '../../composables/useLead.js'
 import { prefersReducedMotion } from '../../motion.js'
 import { STEPS, useProjectForm } from '../../composables/useProjectForm.js'
 
@@ -21,7 +22,6 @@ const {
   choose,
   setNeed,
   display,
-  brief,
   send,
   reset,
 } = useProjectForm()
@@ -31,12 +31,11 @@ const layout = ref(null)
 const isSent = computed(() => status.value === 'sent')
 const isSending = computed(() => status.value === 'sending')
 
-watchEffect(() => {
-  draft.progress = isSent.value ? STEPS + 1 : step.value
-  draft.need = answers.need
-  draft.brand = answers.brand
-  draft.picks = [answers.ready, answers.problems, answers.goals, answers.uses].flat().length
-})
+/** Besoin survolé à la souris : le laptop le montre avant le clic. */
+const preview = ref('')
+const onHover = (event, id) => {
+  if (event.pointerType === 'mouse' && question.value === 'need') preview.value = id
+}
 
 /** Titre personnalisé et rappel des réponses, quand le projet a été commencé dans la démo. */
 const title = computed(() =>
@@ -85,12 +84,13 @@ const goTo = (next) => {
 watch(lead, (project) => {
   if (!project) return
   if (isSent.value) reset()
-  answers.brand = project.brand
+  if (project.brand) answers.brand = project.brand
   setNeed(project.need)
   goTo(1)
 })
 
 const onChoose = (id) => {
+  preview.value = ''
   choose(id)
   if (!isSingle.value) return
   clearTimeout(autoNext)
@@ -114,7 +114,7 @@ const onSubmit = async (event) => {
   await send()
   if (!isSent.value) return
   await focusHeading()
-  // Sur mobile, le brief est sous le formulaire : on cadre les deux pour voir le départ du fichier.
+  // Sur mobile, le laptop est au-dessus du formulaire : on cadre les deux pour voir l'envoi partir.
   if (window.innerWidth < 900) {
     const behavior = prefersReducedMotion() ? 'auto' : 'smooth'
     layout.value.scrollIntoView({ behavior, block: 'center' })
@@ -127,11 +127,19 @@ const onSubmit = async (event) => {
     <div class="wrap">
       <h2 v-reveal class="title heading">{{ title }}</h2>
       <p v-reveal="{ delay: 80 }" class="intro">
-        <span class="when-side">{{ t('contact.introSide') }}</span>
-        <span class="when-below">{{ t('contact.introBelow') }}</span>
+        {{ t('contact.intro') }}
       </p>
 
       <div ref="layout" class="layout">
+        <ContactLaptop
+          class="laptop"
+          :answers="answers"
+          :question="question"
+          :step="step"
+          :status="status"
+          :preview="preview"
+        />
+
         <form
           v-reveal="{ delay: 120 }"
           class="form"
@@ -173,6 +181,8 @@ const onSubmit = async (event) => {
                   class="chip"
                   :aria-pressed="option.selected"
                   @click="onChoose(option.id)"
+                  @pointerenter="onHover($event, option.id)"
+                  @pointerleave="preview = ''"
                 >
                   {{ option.label }}
                 </button>
@@ -301,52 +311,6 @@ const onSubmit = async (event) => {
             </div>
           </div>
         </form>
-
-        <!-- Le brief, qui se remplit en direct -->
-        <aside
-          v-reveal="{ from: 'right', delay: 260 }"
-          class="brief-area"
-          :class="{ 'is-sending': isSending, 'is-sent': isSent }"
-          :aria-label="t('contact.brief.label')"
-        >
-          <!-- Une fois envoyé, le fichier s'envole et laisse la place à l'accusé de réception. -->
-          <div v-if="isSent" class="receipt">
-            <svg viewBox="0 0 80 80" aria-hidden="true">
-              <circle cx="40" cy="40" r="36" />
-              <path d="M25 41.5 36 52l20-23" pathLength="1" />
-            </svg>
-            <strong>{{ t('contact.brief.received') }}</strong>
-            <span>{{ t('contact.brief.file') }}</span>
-          </div>
-          <div class="brief" :aria-hidden="isSent">
-            <div class="brief-bar">
-              <span>{{ t('contact.brief.file') }}</span>
-              <span class="brief-status">{{
-                t(
-                  isSent
-                    ? 'contact.brief.sent'
-                    : isSending
-                      ? 'contact.sending'
-                      : 'contact.brief.inProgress',
-                )
-              }}</span>
-            </div>
-            <div class="brief-body">
-              <div>{</div>
-              <div
-                v-for="(row, i) in brief"
-                :key="row.key"
-                class="row"
-                :class="{ 'is-empty': !row.value }"
-              >
-                <span class="row-key">"{{ row.key }}"</span>:
-                <span :key="row.value" class="row-value">"{{ row.value || '...' }}"</span
-                >{{ i < brief.length - 1 ? ',' : '' }}
-              </div>
-              <div>}</div>
-            </div>
-          </div>
-        </aside>
       </div>
 
       <p class="direct">
@@ -360,8 +324,9 @@ const onSubmit = async (event) => {
 
 <style scoped>
 .contact {
-  overflow: hidden;
-  padding-block: 56px calc(min(100vw - 2 * var(--gutter), 420px) * 0.55 + 36px);
+  /* `clip` et non `hidden` : le laptop doit pouvoir rester collé en haut. */
+  overflow: clip;
+  padding-block: 56px 40px;
   background: var(--color-sand);
 }
 
@@ -372,19 +337,34 @@ const onSubmit = async (event) => {
 }
 
 .intro {
-  margin: 10px 0 26px;
+  margin: 10px 0 24px;
   color: var(--color-ink-soft);
   line-height: 1.55;
-}
-
-.when-side {
-  display: none;
 }
 
 .layout {
   display: flex;
   flex-direction: column;
-  gap: 30px;
+}
+
+/*
+ * Sur mobile, le laptop est posé sur le formulaire, qui passe derrière lui quand on descend : on voit
+ * toujours l'écran réagir à ce qu'on tape.
+ */
+.laptop {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin-inline: calc(-1 * var(--gutter));
+  padding: 10px max(var(--gutter), calc(50% - 150px)) 0;
+  background: var(--color-sand);
+}
+
+/* Le champ actif ne se cache pas derrière le laptop. */
+.field,
+.chip,
+.nav button {
+  scroll-margin-block: 210px 20px;
 }
 
 /* Repris de la démo : la marque et le type de site. */
@@ -425,7 +405,7 @@ const onSubmit = async (event) => {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 540px;
+  min-height: 480px;
   padding: 22px 20px;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-panel);
@@ -498,8 +478,8 @@ h3 {
 
 .chip {
   animation: chip-in 0.45s var(--ease-spring) calc(60ms + var(--i) * 45ms) backwards;
-  min-height: 52px;
-  padding: 12px 22px;
+  min-height: 48px;
+  padding: 10px 17px;
   border: 1.5px solid var(--color-field);
   border-radius: 999px;
   background: #fff;
@@ -633,155 +613,6 @@ textarea.field {
   opacity: 0.7;
 }
 
-/* ---------- Brief ---------- */
-.brief-area {
-  position: relative;
-  min-width: 0;
-}
-
-.brief {
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  background: var(--color-code);
-  box-shadow: 0 40px 60px -36px rgb(30 43 33 / 0.6);
-  transform: rotate(1.6deg);
-  transition: transform 0.7s var(--ease-spring);
-}
-
-/* Pendant l'envoi, le fichier se redresse et prend son élan. */
-.is-sending .brief {
-  transform: translateY(12px) scale(0.96);
-}
-
-.is-sent .brief {
-  animation: fly 1s cubic-bezier(0.6, 0, 0.7, 0.4) both;
-  pointer-events: none;
-}
-
-@keyframes fly {
-  0% {
-    transform: translateY(12px) scale(0.96);
-  }
-  35% {
-    opacity: 1;
-    transform: translateY(20px) scale(0.5) rotate(-6deg);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(45%, -130%) scale(0.12) rotate(24deg);
-  }
-}
-
-.receipt {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  animation: receipt-in 0.6s var(--ease-spring) 0.85s backwards;
-}
-
-@keyframes receipt-in {
-  from {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-}
-
-.receipt svg {
-  width: 112px;
-  margin-bottom: 18px;
-  fill: none;
-  stroke: #fff;
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.receipt circle {
-  fill: var(--color-green);
-  stroke: var(--color-green-pale);
-  stroke-width: 8;
-}
-
-.receipt path {
-  stroke-dasharray: 1;
-  animation: check 0.45s ease-out 1.15s backwards;
-}
-
-@keyframes check {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
-.receipt strong {
-  color: var(--color-green);
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.receipt span {
-  color: var(--color-ink-soft);
-  font-family: var(--font-mono);
-  font-size: 14px;
-}
-
-.brief-bar {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 22px;
-  border-bottom: 1px solid #303a33;
-  color: var(--color-code-key);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.brief-status {
-  color: #9db59a;
-}
-
-.brief-body {
-  min-height: 230px;
-  padding: 18px 18px 22px;
-  color: var(--color-code-text);
-  font-family: var(--font-mono);
-  font-size: 13.5px;
-  line-height: 1.75;
-}
-
-.row {
-  padding-left: 2ch;
-  overflow-wrap: anywhere;
-  transition: opacity 0.4s;
-}
-
-.row.is-empty {
-  opacity: 0.9;
-}
-
-.row-key {
-  color: var(--color-code-key);
-}
-
-.row-value {
-  color: var(--color-code-value);
-  white-space: pre-line;
-  animation: value-in 0.5s ease-out;
-}
-
-/* Chaque réponse s'allume en arrivant dans le brief. */
-@keyframes value-in {
-  from {
-    background: rgb(231 200 139 / 0.35);
-    color: #fff;
-  }
-}
-
 /* ---------- Contact direct ---------- */
 .direct {
   display: flex;
@@ -829,6 +660,11 @@ textarea.field {
   .chips {
     gap: 12px;
   }
+
+  .chip {
+    min-height: 52px;
+    padding: 12px 22px;
+  }
 }
 
 @media (min-width: 900px) {
@@ -845,37 +681,24 @@ textarea.field {
     font-size: 18px;
   }
 
-  .when-side {
-    display: inline;
-  }
-
-  .when-below {
-    display: none;
-  }
-
-  /* Le brief monte à côté du titre : il laisse la place au laptop, en dessous. */
-  .wrap {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    column-gap: 48px;
-  }
-
-  .wrap > * {
-    grid-column: 1;
-  }
-
   .layout {
-    display: contents;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+    gap: 44px;
+    align-items: center;
+  }
+
+  .laptop {
+    position: static;
+    grid-column: 2;
+    margin: 0;
+    padding: 0;
+    background: none;
   }
 
   .form {
-    grid-column: 1;
-  }
-
-  .brief-area {
-    grid-row: 1 / span 5;
-    grid-column: 2;
-    align-self: start;
+    grid-row: 1;
+    min-height: 560px;
   }
 
   .progress {
@@ -886,18 +709,12 @@ textarea.field {
     margin-bottom: 24px;
   }
 
-  .brief-body {
-    min-height: 250px;
-    padding: 22px 24px 26px;
-    font-size: 15px;
-  }
-
   .direct {
     margin-top: 36px;
   }
 }
 
-/* Sur ordinateur, la carte garde sa hauteur : le laptop ne doit pas remonter sur le brief. */
+/* La carte garde sa hauteur sur ordinateur : le laptop ne bouge pas. */
 .is-sent .question {
   justify-content: center;
 }

@@ -302,8 +302,7 @@
   "contact": {
     "title": "Parlons de votre projet.",
     "titleBrand": "{brand}, parlons-en.",
-    "introSide": "Cinq questions, une minute. Votre brief s'écrit tout seul à côté.",
-    "introBelow": "Cinq questions, une minute. Votre brief s'écrit tout seul en dessous.",
+    "intro": "Cinq questions, une minute. Votre projet prend forme à l'écran.",
     "progress": "{step} sur {total}",
     "back": "Retour",
     "next": "Continuer",
@@ -406,23 +405,10 @@
       "hint": "Vous allez recevoir une réponse sous 24 heures sur {reach}."
     },
     "error": "L'envoi n'a pas marché. Vos réponses sont toujours là : réessayez, ou écrivez-moi à",
-    "brief": {
-      "label": "Votre brief",
-      "file": "votre-projet.json",
-      "inProgress": "En cours",
-      "sent": "Envoyé",
-      "keys": {
-        "brand": "marque",
-        "need": "besoin",
-        "site": "site",
-        "idea": "idee",
-        "ready": "dejaPret",
-        "problems": "aAmeliorer",
-        "goals": "priorites",
-        "uses": "aGerer",
-        "timing": "delai",
-        "firstName": "prenom"
-      },
+    "screen": {
+      "domain": "votre-marque",
+      "idea": "Votre idée s'écrit ici",
+      "hello": "Bonjour {name}",
       "received": "Bien reçu"
     },
     "mail": {

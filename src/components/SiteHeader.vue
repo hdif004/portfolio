@@ -32,11 +32,22 @@ const floating = ref(false)
 const hidden = ref(false)
 let lastY = 0
 
+/** Sur mobile, la barre couvrirait le laptop qui réagit au formulaire : elle attend la fin. */
+const isFilling = () => {
+  const form = window.innerWidth < 900 && document.activeElement?.closest('#contact form')
+  if (!form) return false
+  const { top, bottom } = form.getBoundingClientRect()
+  return top < window.innerHeight / 2 && bottom > 0
+}
+const onFocus = () => {
+  if (!open.value && isFilling()) hidden.value = true
+}
+
 const onScroll = () => {
   const y = window.scrollY
   floating.value = y > 24
   if (y < 80) hidden.value = false
-  else if (Math.abs(y - lastY) > 6) hidden.value = y > lastY && !open.value
+  else if (Math.abs(y - lastY) > 6) hidden.value = !open.value && (y > lastY || isFilling())
   lastY = y
 }
 
@@ -58,6 +69,7 @@ let observer
 onMounted(() => {
   window.addEventListener('keydown', onKeydown)
   window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('focusin', onFocus)
   onScroll()
 
   // Section qui passe au milieu de l'écran.
@@ -76,6 +88,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
   window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('focusin', onFocus)
   observer?.disconnect()
 })
 </script>

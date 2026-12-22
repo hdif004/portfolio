@@ -1,6 +1,5 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
-import BuildScene from '../BuildScene.vue'
 import { navigateTo, SECTIONS } from '../../navigation.js'
 
 const { t } = useI18n()
@@ -9,9 +8,6 @@ const year = new Date().getFullYear()
 
 <template>
   <footer id="footer" class="footer">
-    <!-- Le bloc vert sert de table. -->
-    <BuildScene class="table" />
-
     <div class="wrap content">
       <p class="role">{{ t('footer.role') }}</p>
       <nav :aria-label="t('a11y.footerNav')" class="links">
@@ -39,19 +35,9 @@ const year = new Date().getFullYear()
 
 <style scoped>
 .footer {
-  position: relative;
   padding: 40px var(--gutter) 32px;
   background: var(--color-green);
   color: #fff;
-}
-
-.table {
-  position: absolute;
-  bottom: 100%;
-  right: var(--gutter);
-  left: var(--gutter);
-  max-width: 420px;
-  margin-inline: auto;
 }
 
 .content {
@@ -102,13 +88,6 @@ const year = new Date().getFullYear()
 @media (min-width: 900px) {
   .footer {
     padding-block: 56px 36px;
-  }
-
-  .table {
-    right: max(var(--gutter), calc(50% - 550px));
-    left: auto;
-    width: min(38vw, 430px);
-    max-width: none;
   }
 
   .content {

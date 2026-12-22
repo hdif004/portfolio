@@ -299,8 +299,7 @@
   "contact": {
     "title": "Let's talk about your project.",
     "titleBrand": "{brand}, let's talk.",
-    "introSide": "Five questions, one minute. Your brief writes itself alongside.",
-    "introBelow": "Five questions, one minute. Your brief writes itself below.",
+    "intro": "Five questions, one minute. Your project takes shape on screen.",
     "progress": "{step} of {total}",
     "back": "Back",
     "next": "Continue",
@@ -403,23 +402,10 @@
       "hint": "You'll get a reply within 24 hours at {reach}."
     },
     "error": "That didn't go through. Your answers are still here: try again, or email me at",
-    "brief": {
-      "label": "Your brief",
-      "file": "your-project.json",
-      "inProgress": "In progress",
-      "sent": "Sent",
-      "keys": {
-        "brand": "brand",
-        "need": "need",
-        "site": "site",
-        "idea": "idea",
-        "ready": "alreadyHave",
-        "problems": "toImprove",
-        "goals": "priorities",
-        "uses": "toManage",
-        "timing": "timing",
-        "firstName": "firstName"
-      },
+    "screen": {
+      "domain": "your-brand",
+      "idea": "Your idea appears here",
+      "hello": "Hello {name}",
       "received": "Received"
     },
     "mail": {

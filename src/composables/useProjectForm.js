@@ -48,7 +48,7 @@ const OPTIONS = {
 }
 
 /**
- * Questionnaire de contact : réponses, enchaînement des questions, brief et envoi.
+ * Questionnaire de contact : réponses, enchaînement des questions et envoi.
  *
  * Les choix sont enregistrés par identifiant et traduits à l'affichage.
  */
@@ -116,18 +116,6 @@ export function useProjectForm() {
       .join(', ')
   }
 
-  /** Lignes du fichier `votre-projet.json`. */
-  const brief = computed(() =>
-    [
-      ...(answers.brand.trim() ? ['brand'] : []),
-      'need',
-      detailKey.value,
-      focusKey.value,
-      'timing',
-      'firstName',
-    ].map((key) => ({ key: t(`contact.brief.keys.${key}`), value: display(key) })),
-  )
-
   /** Corps de l'e-mail : du texte simple, une réponse par ligne. */
   const mailText = () => {
     const label = (key) => t('contact.mail.line', { label: t(`contact.mail.labels.${key}`) })
@@ -187,7 +175,6 @@ export function useProjectForm() {
     isFilled,
     choose,
     setNeed,
-    brief,
     display,
     send,
     reset,

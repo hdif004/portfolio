@@ -2,7 +2,7 @@
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import LogoSymbol from '../LogoSymbol.vue'
-import { draft, lead } from '../../composables/useLead.js'
+import { lead } from '../../composables/useLead.js'
 import { prefersReducedMotion } from '../../motion.js'
 import { navigateTo } from '../../navigation.js'
 
@@ -48,7 +48,7 @@ const answer = (id) => {
 }
 
 const goOn = () => {
-  lead.value = { brand: draft.brand, need }
+  lead.value = { brand: '', need }
   navigateTo('contact')
 }
 
