@@ -14,7 +14,7 @@
     "closeMenu": "Close navigation menu",
     "mainNav": "Main navigation",
     "footerNav": "Footer",
-    "switchLocale": "EN, switch to the French version"
+    "language": "Choose a language"
   },
   "hero": {
     "name": "Hudayfa Koujdal",
@@ -27,8 +27,8 @@
       "show": "Show: {title}",
       "available": "Available",
       "stores": {
-        "title": "Stores that sell.",
-        "text": "Stores, websites and internal apps, like a CRM.",
+        "title": "Your project, made for you.",
+        "text": "A store, a website or an app that makes your life easier.",
         "logos": "Shopify, WordPress, internal apps"
       },
       "project": {

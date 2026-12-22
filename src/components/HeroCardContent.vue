@@ -53,12 +53,17 @@ const logos = [siShopify, siWordpress]
 <style scoped>
 .content {
   --tile: 34px;
+  --gap: 1px;
   display: block;
   text-align: left;
 }
 
+/* Le paquet entier suit la souris (`--mx`, `--my`, posés par la hero). */
 .logos {
   display: flex;
+  transform: translate(calc(var(--mx, 0) * 5px), calc(var(--my, 0) * 4px));
+  transition: transform 0.35s var(--ease-out);
+  gap: var(--gap);
   margin-bottom: 14px;
 }
 
@@ -74,18 +79,28 @@ const logos = [siShopify, siWordpress]
 }
 
 /*
- * Les logos arrivent un à un (`--start` : départ, fixé par la carte), puis suivent la souris, chacun
- * à sa profondeur (`--mx`, `--my`, posés par la hero). Au survol de la carte, ils s'écartent.
+ * Un paquet de cartes : les logos sont empilés, le premier devant, et s'écartent au survol
+ * de la carte, toujours alignés avec elle. `--i` : rang dans le paquet. Ils arrivent un à un (`--start` : départ, fixé
+ * par la carte).
  */
 .logo {
-  --depth: 1;
-  --spread: 0px;
-  transform: translate(
-      calc(var(--mx, 0) * var(--depth) * 5px + var(--spread)),
-      calc(var(--my, 0) * var(--depth) * 4px)
-    )
-    rotate(calc(var(--mx, 0) * var(--depth) * 3deg));
-  transition: transform 0.35s var(--ease-spring);
+  --x: calc(var(--i) * (var(--tile) * -0.46 - var(--gap)));
+  position: relative;
+  z-index: calc(3 - var(--i));
+  transform: translateX(var(--x));
+  transition: transform 0.5s var(--ease-spring) calc(var(--i) * 35ms);
+}
+
+.logo:nth-child(1) {
+  --i: 0;
+}
+
+.logo:nth-child(2) {
+  --i: 1;
+}
+
+.logo:nth-child(3) {
+  --i: 2;
 }
 
 .play .logo {
@@ -107,22 +122,6 @@ const logos = [siShopify, siWordpress]
     rotate: -35deg;
     translate: 0 14px;
   }
-}
-
-/* Assez peu recouverts pour que les trois restent reconnaissables. */
-.logo + .logo {
-  margin-left: calc(var(--tile) * -0.2);
-}
-
-.logo:nth-child(1) {
-  --depth: 1.6;
-  position: relative;
-  z-index: 2;
-}
-
-.logo:nth-child(2) {
-  position: relative;
-  z-index: 1;
 }
 
 .logo svg {
@@ -163,12 +162,16 @@ const logos = [siShopify, siWordpress]
 }
 
 @media (hover: hover) {
-  .content:hover .logo:nth-child(2) {
-    --spread: 9px;
+  .content:hover .logo {
+    --x: 0px;
   }
+}
 
-  .content:hover .logo:nth-child(3) {
-    --spread: 18px;
+/* Écran tactile : pas de survol, le paquet s'ouvre une fois la carte sortie. */
+@media (hover: none) {
+  .play .logo {
+    --x: 0px;
+    transition-delay: calc(0.75s + var(--i) * 35ms);
   }
 }
 
@@ -196,6 +199,7 @@ const logos = [siShopify, siWordpress]
 @media (min-width: 768px) {
   .content {
     --tile: 42px;
+    --gap: 5px;
   }
 
   .logos,

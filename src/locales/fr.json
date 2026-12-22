@@ -14,7 +14,7 @@
     "closeMenu": "Fermer le menu de navigation",
     "mainNav": "Navigation principale",
     "footerNav": "Pied de page",
-    "switchLocale": "FR, passer à la version anglaise"
+    "language": "Choisir la langue"
   },
   "hero": {
     "name": "Hudayfa Koujdal",
@@ -27,8 +27,8 @@
       "show": "Afficher : {title}",
       "available": "Disponible",
       "stores": {
-        "title": "Des boutiques qui vendent.",
-        "text": "Boutiques, sites et applications internes, comme un CRM.",
+        "title": "Votre projet, fait sur mesure.",
+        "text": "Une boutique, un site ou une application qui vous simplifie la vie.",
         "logos": "Shopify, WordPress, applications internes"
       },
       "project": {

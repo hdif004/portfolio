@@ -1,18 +1,14 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import LanguagePicker from './LanguagePicker.vue'
 import LogoDevay from './LogoDevay.vue'
 import { navigateTo, SECTIONS } from '../navigation.js'
-import { LOCALE_PATHS } from '../i18n.js'
 
-const { t, locale } = useI18n()
+const { t } = useI18n()
 
 /** Le logo ramène à l'accueil et le bouton vert au contact : inutile de les répéter ici. */
 const NAV = ['about', 'projects', 'services']
-
-// Le changement de langue est un vrai lien vers l'autre URL (`/` ↔ `/en`) : les robots le suivent
-// et chaque version est indexée séparément. La langue de chaque page est fixée par son URL.
-const otherLocale = computed(() => (locale.value === 'fr' ? 'en' : 'fr'))
 
 const open = ref(false)
 const burger = ref(null)
@@ -123,13 +119,7 @@ onBeforeUnmount(() => {
       </nav>
 
       <div class="actions">
-        <a
-          class="lang"
-          :href="LOCALE_PATHS[otherLocale]"
-          :hreflang="otherLocale"
-          :aria-label="t('a11y.switchLocale')"
-          >{{ locale.toUpperCase() }}</a
-        >
+        <LanguagePicker class="lang" />
         <a class="btn btn-primary start" href="#contact" @click.prevent="go('contact')">{{
           t('nav.start')
         }}</a>
@@ -158,14 +148,7 @@ onBeforeUnmount(() => {
           @click.prevent="go(id)"
           >{{ t(`nav.${id}`) }}</a
         >
-        <a
-          :href="LOCALE_PATHS[otherLocale]"
-          :hreflang="otherLocale"
-          :lang="otherLocale"
-          class="menu-lang"
-          :style="{ '--i': SECTIONS.length }"
-          >{{ locale === 'fr' ? 'English' : 'Français' }}</a
-        >
+        <LanguagePicker inline class="menu-lang" :style="{ '--i': SECTIONS.length }" />
       </nav>
     </Transition>
   </header>
@@ -296,17 +279,19 @@ onBeforeUnmount(() => {
   pointer-events: auto;
 }
 
-.menu a {
+.menu > a {
   display: flex;
   align-items: center;
   min-height: 52px;
+}
+
+.menu > * {
   animation: menu-item 0.45s var(--ease-out) calc(var(--i) * 45ms) backwards;
 }
 
-.menu .menu-lang {
-  color: var(--color-green);
-  font-size: 16px;
-  letter-spacing: 0;
+/* Le globe s'aligne sur le texte des liens. */
+.menu-lang {
+  margin: 6px 0 4px -11px;
 }
 
 @keyframes menu-item {
@@ -328,6 +313,24 @@ onBeforeUnmount(() => {
 .menu-leave-to {
   opacity: 0;
   transform: translateY(-10px) scale(0.96);
+}
+
+/* Petits écrans : tout se resserre pour garder le bouton du menu dans la barre. */
+@media (max-width: 389px) {
+  .bar {
+    gap: 4px;
+    padding-inline: 6px 4px;
+  }
+
+  .logo-image {
+    top: 3px;
+    height: 25px;
+  }
+
+  .start {
+    padding-inline: 12px;
+    font-size: 13px;
+  }
 }
 
 @media (min-width: 900px) {
@@ -402,23 +405,7 @@ onBeforeUnmount(() => {
   }
 
   .lang {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    color: var(--color-ink-soft);
-    font-size: 13px;
-    font-weight: 700;
-    transition:
-      background-color 0.2s,
-      color 0.2s;
-  }
-
-  .lang:hover {
-    background: var(--color-green-pale);
-    color: var(--color-green);
+    display: block;
   }
 
   .burger,
