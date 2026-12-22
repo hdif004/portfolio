@@ -1,4 +1,4 @@
-import { ref, shallowRef } from 'vue'
+import { reactive, shallowRef } from 'vue'
 
 /**
  * Projet commencé dans « Et si c'était votre site ? » : `{ brand, need }`, transmis au formulaire de
@@ -6,5 +6,8 @@ import { ref, shallowRef } from 'vue'
  */
 export const lead = shallowRef(null)
 
-/** Avancée du formulaire, affichée sur le laptop du pied de page : questions passées, 6 = envoyé. */
-export const formProgress = ref(0)
+/**
+ * Formulaire en cours, montré sur le laptop du pied de page. `progress` : questions passées, 6 =
+ * envoyé ; `picks` : nombre de choix faits.
+ */
+export const draft = reactive({ progress: 0, need: '', brand: '', picks: 0 })

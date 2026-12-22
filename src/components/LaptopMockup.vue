@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import LogoSymbol from './LogoSymbol.vue'
 import OsIcon from './OsIcon.vue'
 import OsWallpaper from './OsWallpaper.vue'
 import OsWindow from './OsWindow.vue'
@@ -107,7 +108,7 @@ const minimizeWindow = (id) => {
   if (activeWindow.value === id) activeWindow.value = null
 }
 
-/** Bouton { } de la barre des tâches : dégage le bureau, comme l'accueil du téléphone. */
+/** Bouton « D » de la barre des tâches : dégage le bureau, comme l'accueil du téléphone. */
 const showDesktop = () => {
   emit('interact')
   for (const id in windows) if (isShown(id)) minimizeWindow(id)
@@ -256,7 +257,7 @@ const onIconClick = (event, icon) => {
         ></span>
 
         <!-- Dos du capot -->
-        <div aria-hidden="true" class="lid-back"><span class="lid-mark">{}</span></div>
+        <div aria-hidden="true" class="lid-back"><LogoSymbol class="lid-mark" /></div>
 
         <div class="lid-front">
           <span aria-hidden="true" class="camera"></span>
@@ -372,7 +373,7 @@ const onIconClick = (event, icon) => {
                     :aria-label="t('hero.os.home')"
                     @click="showDesktop"
                   >
-                    <span aria-hidden="true" class="start-mark">{ }</span>
+                    <LogoSymbol class="start-mark" />
                     <span aria-hidden="true" class="task-label">{{ t('hero.os.home') }}</span>
                   </button>
                   <component
@@ -518,12 +519,11 @@ const onIconClick = (event, icon) => {
 
 .lid-mark {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: #c2c1be;
-  font: 700 calc(13 * var(--u)) / 1 var(--font-mono);
-  text-shadow: 0 calc(-0.12 * var(--u)) 0 #fdfdfc;
+  top: 50%;
+  left: 50%;
+  width: calc(13 * var(--u));
+  color: #b3b2af;
+  transform: translate(-50%, -50%);
 }
 
 .lid-edge {
@@ -694,9 +694,7 @@ const onIconClick = (event, icon) => {
 }
 
 .start-mark {
-  font: 800 max(11px, 1.9cqw) / 1 var(--font-mono);
-  letter-spacing: -0.25em;
-  text-indent: -0.25em;
+  width: max(13px, 2.3cqw);
 }
 
 @media (hover: hover) {

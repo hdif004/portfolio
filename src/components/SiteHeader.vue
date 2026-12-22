@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import LogoDevay from './LogoDevay.vue'
 import { navigateTo, SECTIONS } from '../navigation.js'
 import { LOCALE_PATHS } from '../i18n.js'
 
@@ -15,6 +16,7 @@ const otherLocale = computed(() => (locale.value === 'fr' ? 'en' : 'fr'))
 
 const open = ref(false)
 const burger = ref(null)
+const logo = ref(null)
 
 const go = (id) => {
   open.value = false
@@ -90,9 +92,15 @@ onBeforeUnmount(() => {
     @focusin="hidden = false"
   >
     <div class="bar">
-      <a href="#hero" class="logo" @click.prevent="go('hero')">
-        <span class="brace" aria-hidden="true">{</span>{{ t('brand')
-        }}<span class="brace is-end" aria-hidden="true">}</span>
+      <a
+        href="#hero"
+        class="logo"
+        :aria-label="t('brand')"
+        @click.prevent="go('hero')"
+        @pointerenter="$event.pointerType === 'mouse' && logo.cut()"
+        @focus="$event.target.matches(':focus-visible') && logo.cut()"
+      >
+        <LogoDevay ref="logo" class="logo-image" />
       </a>
 
       <nav ref="nav" class="nav" :aria-label="t('a11y.mainNav')" @pointerleave="movePill(active)">
@@ -208,41 +216,19 @@ onBeforeUnmount(() => {
   opacity: 1;
 }
 
-/* ---------- Logo : les accolades s'ouvrent au survol ---------- */
+/* ---------- Logo ---------- */
 .logo {
-  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   padding-inline: 6px;
-  color: var(--color-green);
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
 }
 
-.brace {
-  position: absolute;
-  left: -6px;
-  color: var(--color-green-soft);
-  font-weight: 500;
-  opacity: 0;
-  transform: translateX(10px);
-  transition:
-    opacity 0.25s,
-    transform 0.35s var(--ease-spring);
-}
-
-.brace.is-end {
-  right: -6px;
-  left: auto;
-  transform: translateX(-10px);
-}
-
-.logo:hover .brace,
-.logo:focus-visible .brace {
-  opacity: 1;
-  transform: none;
+/* Le y descend sous la ligne : on centre les capitales, pas le dessin entier. */
+.logo-image {
+  position: relative;
+  top: 3.63px;
+  height: 30px;
 }
 
 /* ---------- Liens ---------- */
@@ -353,7 +339,11 @@ onBeforeUnmount(() => {
 
   .logo {
     justify-self: start;
-    font-size: 24px;
+  }
+
+  .logo-image {
+    top: 4.12px;
+    height: 34px;
   }
 
   .nav {

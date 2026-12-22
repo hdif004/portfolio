@@ -1,7 +1,7 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, ref, watch, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { formProgress, lead } from '../../composables/useLead.js'
+import { draft, lead } from '../../composables/useLead.js'
 import { prefersReducedMotion } from '../../motion.js'
 import { STEPS, useProjectForm } from '../../composables/useProjectForm.js'
 
@@ -32,7 +32,10 @@ const isSent = computed(() => status.value === 'sent')
 const isSending = computed(() => status.value === 'sending')
 
 watchEffect(() => {
-  formProgress.value = isSent.value ? STEPS + 1 : step.value
+  draft.progress = isSent.value ? STEPS + 1 : step.value
+  draft.need = answers.need
+  draft.brand = answers.brand
+  draft.picks = [answers.ready, answers.problems, answers.goals].flat().length
 })
 
 /** Titre personnalisé et rappel des réponses, quand le projet a été commencé dans la démo. */
@@ -356,7 +359,7 @@ const onSubmit = async (event) => {
 <style scoped>
 .contact {
   overflow: hidden;
-  padding-block: 56px calc(min(100vw - 2 * var(--gutter), 420px) * 0.66 + 36px);
+  padding-block: 56px calc(min(100vw - 2 * var(--gutter), 420px) * 0.55 + 36px);
   background: var(--color-sand);
 }
 
@@ -848,7 +851,7 @@ textarea.field {
     display: none;
   }
 
-  /* Le brief monte à côté du titre : il laisse la place à la scène du café, en dessous. */
+  /* Le brief monte à côté du titre : il laisse la place au laptop, en dessous. */
   .wrap {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -892,7 +895,7 @@ textarea.field {
   }
 }
 
-/* Sur ordinateur, la carte garde sa hauteur : la scène du café ne doit pas remonter sur le brief. */
+/* Sur ordinateur, la carte garde sa hauteur : le laptop ne doit pas remonter sur le brief. */
 .is-sent .question {
   justify-content: center;
 }

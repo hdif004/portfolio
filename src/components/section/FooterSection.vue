@@ -1,6 +1,6 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
-import CoffeeScene from '../CoffeeScene.vue'
+import BuildScene from '../BuildScene.vue'
 import { navigateTo, SECTIONS } from '../../navigation.js'
 
 const { t } = useI18n()
@@ -10,7 +10,7 @@ const year = new Date().getFullYear()
 <template>
   <footer id="footer" class="footer">
     <!-- Le bloc vert sert de table. -->
-    <CoffeeScene class="table" />
+    <BuildScene class="table" />
 
     <div class="wrap content">
       <div>
