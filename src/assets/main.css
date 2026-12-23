@@ -1,116 +1,252 @@
 @import 'tailwindcss';
 
-/*
- * Palette — tous les couples texte/fond ci-dessous sont vérifiés WCAG 2.2 AA (≥ 4,5:1 pour le
- * texte courant, ≥ 3:1 pour les bordures et composants d'interface).
- * Ne jamais appliquer d'opacité (`text-text/70`) sur du texte : cela casse systématiquement
- * le contraste. Utiliser `text-text-muted` à la place.
- */
+/* Manrope (variable, 400 à 800), hébergée dans le projet. Licence : fonts/LICENSE.txt. */
+@font-face {
+  font-family: 'Manrope';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('./fonts/manrope-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('./fonts/manrope-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Police de secours aux mêmes proportions : aucun décalage quand Manrope arrive. */
+@font-face {
+  font-family: 'Manrope Fallback';
+  src: local('Arial');
+  size-adjust: 103.5%;
+  ascent-override: 103%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+}
+
+/* Palette et formes : la seule source de vérité du site (contrastes texte ≥ 4,5:1). */
+@theme {
+  --font-sans: 'Manrope', 'Manrope Fallback', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --color-paper: #fbfaf6;
+  --color-sand: #f3f1e9;
+  --color-green: #2f5d3a;
+  --color-green-dark: #244a2e;
+  --color-green-soft: #447048;
+  --color-green-pale: #e3ebde;
+  --color-green-mist: #eef3ec;
+  --color-ink: #1e2b21;
+  --color-ink-soft: #55645a;
+  --color-line: #e6e2d6;
+  --color-field: #d9d5c7;
+  --color-code: #1b221d;
+  --color-code-text: #8fa68f;
+  --color-code-key: #c9d6c5;
+  --color-code-value: #e7c98b;
+  --color-code-number: #a3d9a5;
+  --color-code-line: #6f8a72;
+
+  --radius-card: 20px;
+  --radius-panel: 24px;
+}
+
 :root {
-  --app-background: #dad7cd;
-  --app-surface: #cfccc1; /* bandeaux discrets */
-  --app-muted: #c6c3b7; /* survols, séparateurs */
-  --app-text: #3a5a40; /* 5,37:1 sur le fond */
-  --app-text-muted: #3f6046; /* 4,91:1 sur le fond */
-  --app-primary: #588157; /* marque : fonds, icônes, bordures (3,11:1 → OK non-texte) */
-  --app-primary-text: #2f5233; /* 6,14:1 — pour le primaire appliqué à du texte */
-  --app-primary-strong: #46704a; /* fond de bouton : blanc dessus = 5,71:1 */
-  --app-primary-dark: #385c3b;
-  --app-on-primary: #ffffff;
-  --app-card-bg: #ffffff;
-  --app-card-text: #2d3748; /* 12,6:1 sur blanc */
-  --app-card-muted: #4b5563; /* 7,56:1 sur blanc */
+  --gutter: clamp(20px, 5vw, 80px);
+  --header-h: 72px;
+  --ease-out: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --ease-spring: cubic-bezier(0.2, 1.1, 0.4, 1);
+  --shadow-soft: 0 20px 36px -24px rgb(30 43 33 / 0.35);
+  --shadow-float: 0 22px 40px -22px rgb(30 43 33 / 0.35);
+  --shadow-deep: 0 40px 70px -40px rgb(30 43 33 / 0.5);
+  --focus-ring: 0 0 0 4px rgb(47 93 58 / 0.14);
 }
 
-.dark {
-  --app-background: #344e41;
-  --app-surface: #3d5a4b;
-  --app-muted: #456655;
-  --app-text: #dad7cd; /* 6,31:1 */
-  --app-text-muted: #c3cdb4; /* 5,50:1 */
-  --app-primary: #a3b18a; /* 3,98:1 → OK non-texte */
-  --app-primary-text: #c3cdb4; /* 5,50:1 */
-  --app-primary-strong: #a3b18a; /* fond de bouton : texte foncé dessus = 6,72:1 */
-  --app-primary-dark: #b7c4a3;
-  --app-on-primary: #1b2820;
-  --app-card-bg: #2d3748;
-  --app-card-text: #e2e8f0;
-  --app-card-muted: #c3cdb4; /* 7,26:1 sur la carte sombre */
+/*
+ * Sections pas encore mises en page au chargement (voir settle.js). Seulement dans les navigateurs
+ * qui gardent la position de lecture quand une hauteur change au-dessus (`overflow-anchor`).
+ */
+@supports (overflow-anchor: auto) {
+  main > section:not(#hero, .is-settled) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
 }
 
-/* Exposition des variables à Tailwind : génère bg-*, text-*, border-*, /opacité, etc. */
-@theme inline {
-  --color-background: var(--app-background);
-  --color-surface: var(--app-surface);
-  --color-muted: var(--app-muted);
-  --color-text: var(--app-text);
-  --color-text-muted: var(--app-text-muted);
-  --color-primary: var(--app-primary-text);
-  --color-primary-fill: var(--app-primary);
-  --color-primary-strong: var(--app-primary-strong);
-  --color-primary-dark: var(--app-primary-dark);
-  --color-on-primary: var(--app-on-primary);
-  --color-card: var(--app-card-bg);
-  --color-card-text: var(--app-card-text);
-  --color-card-muted: var(--app-card-muted);
+/* Écrans de l'ordinateur et du téléphone : un gris neutre, au lieu du vert du site. */
+.os-theme {
+  --color-code: #1d1d20;
+  --color-code-text: #9c9ca6;
+  --color-code-key: #e8e8ee;
+  --color-code-value: #f2c78a;
+  --color-code-number: #8fc7ff;
+  --color-code-line: #85858f;
 }
 
-/* Défilement doux pour les ancres internes (désactivé plus bas si moins d'animations est demandé). */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Révélation au scroll : uniquement quand le JS a posé la classe `js` sur <html>. */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.6s ease-out var(--reveal-delay, 0ms),
-    transform 0.6s ease-out var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
-}
-
-.js .reveal-left {
-  transform: translateX(-40px);
-}
-
-.js .reveal-right {
-  transform: translateX(40px);
-}
-
-.js .reveal.is-revealed {
-  opacity: 1;
-  transform: none;
-}
-
-/* Le contenu reste visible si le JS ne s'exécute pas ou si l'utilisateur refuse les animations. */
-@media (prefers-reduced-motion: reduce) {
-  .js .reveal {
-    opacity: 1 !important;
-    transform: none !important;
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
   }
 
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :where(a, button, input, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-green);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .section {
+    padding: 52px var(--gutter);
+  }
+
+  .wrap {
+    max-width: 1100px;
+    margin-inline: auto;
+  }
+
+  .eyebrow {
+    margin-bottom: 10px;
+    color: var(--color-green-soft);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .title {
+    color: var(--color-green);
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s,
+      transform 0.3s var(--ease-spring),
+      box-shadow 0.3s;
+  }
+
+  .btn:active {
+    transform: scale(0.96);
+  }
+
+  .btn-primary {
+    background: var(--color-green);
+    color: #fff;
+  }
+
+  .btn-secondary {
+    border: 1.5px solid var(--color-green);
+    background: #fff;
+    color: var(--color-green);
+  }
+
+  .btn-light {
+    background: #fff;
+    color: var(--color-green);
+  }
+
+  @media (hover: hover) {
+    .btn:hover:not(:active, :disabled) {
+      box-shadow: 0 12px 20px -12px rgb(30 43 33 / 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-green-dark);
+    }
+
+    .btn-secondary:hover,
+    .btn-light:hover {
+      background: var(--color-green-mist);
+    }
+  }
+
+  .card {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: #fff;
+  }
+
+  .tag {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--color-green-mist);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .text-link {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 72px;
+    }
+
+    .btn {
+      min-height: 44px;
+    }
+
+    .title {
+      font-size: 40px;
+    }
+  }
+}
+
+/* Directive v-pause-offscreen : les animations en boucle s'arrêtent hors de l'écran. */
+.is-offscreen,
+.is-offscreen *,
+.is-offscreen *::before,
+.is-offscreen *::after {
+  animation-play-state: paused !important;
+}
+
+/* Moins d'animations demandé : les états finaux s'affichent directement. */
+@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    transition-delay: 0s !important;
   }
-}
-
-/* Focus visible cohérent sur tout le site (navigation clavier) */
-:where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid var(--app-primary-text);
-  outline-offset: 2px;
-  border-radius: 0.25rem;
-}
-
-.moon-icon {
-  right: 0.6rem;
-}
-
-.sun-icon {
-  left: 0.35rem;
 }

@@ -1,23 +1,40 @@
 {
   "brand": "DevAy",
   "nav": {
-    "home": "Home",
+    "hero": "Home",
     "about": "About",
-    "skills": "Skills",
     "projects": "Work",
-    "contact": "Contact"
+    "services": "Services",
+    "contact": "Contact",
+    "start": "Start a project"
   },
   "a11y": {
     "skipToContent": "Skip to main content",
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
-    "contactShortcut": "Go to the contact form",
-    "toggleTheme": "Toggle dark mode"
+    "mainNav": "Main navigation",
+    "footerNav": "Footer",
+    "language": "Choose a language"
   },
   "hero": {
     "name": "Hudayfa Koujdal",
     "title": "Freelance web developer",
     "specialty": "Shopify & WordPress",
+    "status": "Available for new projects",
+    "seeWork": "See my work",
+    "contactMe": "Get in touch",
+    "cards": {
+      "available": "Available",
+      "stores": {
+        "title": "Your project, made for you.",
+        "text": "A store, a website or an app that makes your life easier.",
+        "logos": "Shopify, WordPress, internal apps"
+      },
+      "project": {
+        "title": "Got a project in mind?",
+        "text": "Tell me about it in one minute."
+      }
+    },
     "os": {
       "desktop": "Interactive desktop: open the files to learn more",
       "minimize": "Minimize",
@@ -36,170 +53,388 @@
     },
     "profile": {
       "role": "Freelance web developer"
+    },
+    "phone": {
+      "sky": "Switch between day and night",
+      "island": "Show my availability",
+      "power": "Turn the screen off or on",
+      "messages": {
+        "auto": "Automatic replies",
+        "hello": "Hi, I'm Hudayfa.",
+        "ask": "Got a project in mind?",
+        "go": "With pleasure. Five questions and we're off.",
+        "tip": "Then press and hold an icon on the home screen.",
+        "tipNight": "And tap the sky, there's a surprise.",
+        "replies": {
+          "store": "A store",
+          "showcase": "A website",
+          "app": "An app",
+          "curious": "Just curious"
+        },
+        "continue": "Continue"
+      },
+      "photos": {
+        "back": "Back"
+      }
     }
   },
   "about": {
-    "title": "About",
-    "intro": "Professional Bachelor's degree in computer programming from the University of Limoges, studied remotely from 2022 to 2025, with three company internships. Freelance since November 2025.",
-    "timeline": [
-      {
-        "date": "Since November 2025",
-        "role": "Freelance web developer",
-        "place": "remote",
-        "text": "Showcase websites, migrations, rebuilds and fixes on Shopify, WordPress and Nuxt for six clients."
+    "eyebrow": "About",
+    "title": "Hi, I'm Hudayfa.",
+    "intro": "I build and improve online stores and business websites for brands and independents. My goal: a site that feels like you, loads fast and brings you customers.",
+    "background": "Trained in programming at the University of Limoges, freelance since November 2025, six clients so far.",
+    "cv": "Download my CV",
+    "promises": {
+      "clear": {
+        "title": "Clear communication",
+        "text": "You always know where your project stands: regular updates, quick answers and no jargon."
       },
-      {
-        "date": "March – June 2025",
-        "role": "Final-year internship",
-        "place": "TheWebcake, Casablanca",
-        "text": "Built MonFeed, an AI-powered social media management SaaS, with Vue.js and Strapi."
+      "flexible": {
+        "title": "I adapt",
+        "text": "Changed your mind along the way? We talk it through and adjust, no fuss."
       },
-      {
-        "date": "March – May 2024",
-        "role": "Front-end internship",
-        "place": "Zakaria Outahar",
-        "text": "Shopify themes, Liquid and custom integrations for his clients."
-      },
-      {
-        "date": "April – May 2023",
-        "role": "Front-end internship",
-        "place": "Synergie Media, Agadir",
-        "text": "Bootstrap mockup integration and WordPress themes."
+      "after": {
+        "title": "Support after launch",
+        "text": "I stay available once your site is live, for adjustments, questions and small improvements."
       }
-    ]
-  },
-  "skills": {
-    "title": "Skills",
-    "subtitle": "Sorted by how often I use them.",
-    "categories": {
-      "daily": "Every day",
-      "solid": "Solid",
-      "learning": "Working knowledge"
-    },
-    "captions": {
-      "daily": "On client work, every week.",
-      "solid": "Enough to ship a complete project.",
-      "learning": "Basics I reach for occasionally."
     }
   },
   "projects": {
     "title": "Work",
     "subtitle": "Six clients since November 2025.",
     "viewSite": "Visit the site",
-    "details": "See details",
-    "openDetails": "See details: {project}",
-    "close": "Close",
-    "work": "What I did",
-    "stack": "Stack",
-    "items": [
-      {
-        "title": "Mudaparis — WooCommerce to Shopify migration",
-        "desc": "Over 100 products, a dozen collections and the customer reviews moved from WooCommerce to Shopify using CSV exports and a script. 301 redirects for every old URL, then Horizon theme setup. A brand of traditional Moroccan menswear. November 2025.",
-        "meta": "Traditional Moroccan menswear brand · November 2025",
+    "swipe": "Swipe to see all six projects",
+    "newTab": "new tab",
+    "previewDesktop": "{site} homepage on desktop",
+    "previewMobile": "{site} homepage on mobile",
+    "items": {
+      "isaac": {
+        "meta": "Private chauffeurs in Geneva · Oct. - Nov. 2026",
+        "title": "Isaac Alpine, website for private chauffeurs",
+        "tags": ["Nuxt", "Design", "Google Business Profile"],
         "details": [
-          "Exported the WooCommerce catalogue to CSV: over 100 products and more than ten collections.",
-          "Imported the products and customer reviews into Shopify with a script.",
-          "301 redirects from every old URL to the new Shopify pages.",
-          "Set up the Horizon theme in the Shopify editor, no code."
-        ]
-      },
-      {
-        "title": "Amadal — React and headless WordPress rebuild",
-        "desc": "React front end connected to a headless WordPress: API development and admin setup, where the client manages the content. SEO and performance work: homepage renders in under a second, 286 KB transferred, CLS of 0 (measured with PageSpeed Insights). Irrigation systems company. April 2026.",
-        "meta": "Irrigation systems company · April 2026",
-        "details": [
-          "Built the front end in React.",
-          "WordPress used headless: developed the API that serves content to the front end.",
-          "Set up the WordPress admin, where the client edits the site content.",
-          "SEO and performance work. Homepage measured with PageSpeed Insights: renders in under a second, 286 KB transferred, CLS of 0."
-        ]
-      },
-      {
-        "title": "Sàntibé — cart rebuild",
-        "desc": "New interface and flow for the cart drawer, with a free shipping bar and product suggestions. Built in Liquid and JavaScript, no third-party app. A jewellery brand. April 2026.",
-        "meta": "Jewellery brand · April 2026",
-        "details": [
-          "New interface for the Horizon theme cart drawer.",
-          "New flow inside the cart.",
-          "Progress bar towards free shipping.",
-          "Product suggestions in the cart.",
-          "Built in Liquid and JavaScript, no third-party app."
-        ]
-      },
-      {
-        "title": "Soliferme — homepage and product page",
-        "desc": "New homepage built from a supplied mockup, plus changes to the product page, on the Horizon theme. December 2025.",
-        "meta": "December 2025",
-        "details": [
-          "Built the whole homepage from a supplied mockup.",
-          "Changes to the product page.",
-          "Built in Liquid on the Shopify Horizon theme."
-        ]
-      },
-      {
-        "title": "Soraali — Shopify fixes",
-        "desc": "One-off job: fixed add-to-cart bugs on the Horizon theme. A fashion brand. June 2026.",
-        "meta": "Fashion brand · June 2026",
-        "details": [
-          "Fixed add-to-cart bugs on the Horizon theme.",
-          "One-off job."
-        ]
-      },
-      {
-        "title": "Isaac Alpine — Nuxt showcase website",
-        "desc": "Built the showcase website of a private chauffeur service in Geneva and the Alps, in French and English: design, every section, destination pages and a booking request form. Built with Nuxt, deployed with GitHub Actions. Set up the Google Business Profile. October – November 2026.",
-        "meta": "Private chauffeurs in Geneva and the Alps · October – November 2026",
-        "details": [
-          "Designed the website.",
-          "Built with Nuxt, using Phosphor icons.",
+          "Website design.",
           "Every section: services, destinations, fleet, drivers, customer reviews and FAQ.",
-          "Destination pages: Geneva Airport, Geneva, Chamonix, Courchevel.",
-          "Booking request form.",
-          "Bilingual site, in French and English.",
-          "Automated deployment with GitHub Actions.",
-          "Set up the Google Business Profile."
+          "A page for each destination: Geneva Airport, Geneva, Chamonix and Courchevel.",
+          "A booking request form.",
+          "The site in French and in English.",
+          "The company's Google Business Profile."
+        ]
+      },
+      "amadal": {
+        "meta": "Irrigation systems · April 2026",
+        "title": "Amadal, website redesign for an irrigation company",
+        "tags": ["React", "Headless WordPress", "SEO"],
+        "details": [
+          "A new site built in React, connected to WordPress.",
+          "An admin area where the client edits their own content.",
+          "Work on SEO and speed.",
+          "A homepage that shows in under a second, measured with PageSpeed Insights."
+        ]
+      },
+      "santibe": {
+        "meta": "Jewellery brand · April 2026",
+        "title": "Sàntibé, cart redesign",
+        "tags": ["Shopify", "Liquid", "Upsell"],
+        "details": [
+          "A new look for the cart that slides in from the side.",
+          "A new flow inside the cart.",
+          "A progress bar towards free shipping.",
+          "Product suggestions in the cart.",
+          "All custom built, with no third-party app."
+        ]
+      },
+      "soliferme": {
+        "meta": "Nature gifts · December 2025",
+        "title": "Soliferme, homepage and product page",
+        "tags": ["Shopify", "Liquid", "Design to code"],
+        "details": [
+          "The whole homepage, built from a supplied design.",
+          "Changes to the product page.",
+          "All on the Shopify Horizon theme."
+        ]
+      },
+      "soraali": {
+        "meta": "Fashion brand · June 2026",
+        "title": "Soraali, store fixes",
+        "tags": ["Shopify", "Liquid", "Debug"],
+        "details": ["Fixed the add-to-cart bugs.", "A one-off job, on the Shopify Horizon theme."]
+      },
+      "mudaparis": {
+        "meta": "Traditional Moroccan clothing · November 2025",
+        "title": "Mudaparis, store migration",
+        "tags": ["Shopify", "Migration", "301 redirects"],
+        "details": [
+          "Over 100 products and more than ten collections moved from WooCommerce to Shopify.",
+          "Customer reviews moved too.",
+          "Every old address redirected to the new pages.",
+          "Store theme setup."
         ]
       }
-    ],
-    "previewDesktop": "{site} homepage on desktop",
-    "previewMobile": "{site} homepage on mobile"
+    },
+    "seeDetail": "See details",
+    "close": "Close",
+    "work": "What I did"
+  },
+  "services": {
+    "eyebrow": "What I do for you",
+    "title": "Services",
+    "intro": "Six ways to work together. Pick a service to see what it covers, with an example when I have one to show.",
+    "talk": "Let's talk",
+    "example": "Example: {name}",
+    "toolsLabel": "My tools:",
+    "items": {
+      "store": {
+        "title": "Your custom online store",
+        "tags": ["Liquid theme", "Design to code", "Home and product pages"],
+        "text": "I build your store from your designs, with pages that load fast and are easy for you to manage."
+      },
+      "migration": {
+        "title": "Switch platforms without losing anything",
+        "tags": ["WooCommerce to Shopify", "301 redirects", "SEO preserved"],
+        "text": "I move your store to a new platform without breaking your links, so you keep all your visibility."
+      },
+      "sales": {
+        "title": "A store that sells more",
+        "tags": ["Cart", "Upsell", "Custom features"],
+        "text": "I rework what holds buyers back, like the cart or the product page, without rebuilding everything."
+      },
+      "showcase": {
+        "title": "A fast, polished business website",
+        "tags": ["Nuxt", "Headless WordPress", "Local SEO"],
+        "text": "A fast, polished site that ranks well, presents your business and brings in enquiries."
+      },
+      "app": {
+        "title": "A custom internal app",
+        "tags": ["CRM", "Order tracking", "Dashboards"],
+        "text": "I build the tool your team is missing, like a CRM or order tracking, designed around the way you work."
+      },
+      "support": {
+        "title": "Fixes and support",
+        "tags": ["Liquid and JavaScript bugs", "Adjustments", "Optimisation"],
+        "text": "A bug, a tweak or an improvement on an existing store: I'll take care of it."
+      }
+    }
+  },
+  "try": {
+    "title": "What if this were your site?",
+    "intro": "Pick a type of site, type your name and watch.",
+    "label": "Your brand name",
+    "yourBrand": "Your brand",
+    "build": "Build it",
+    "building": "Building",
+    "replay": "Replay",
+    "done": "Here's a first idea for {brand}. Shall we go on?",
+    "code": {
+      "store": "store",
+      "site": "site",
+      "name": "name",
+      "menu": "menu",
+      "home": "home",
+      "heading": "title",
+      "button": "button",
+      "products": "products",
+      "services": "services",
+      "count": "count",
+      "cart": "cart",
+      "cartValue": "quick",
+      "contact": "contact",
+      "contactValue": "simple"
+    },
+    "shop": {
+      "cart": "Cart ({count})",
+      "essential": "The Essential",
+      "classic": "The Classic",
+      "signature": "The Signature",
+      "price": "€{amount}",
+      "add": "Add to cart: {product}"
+    },
+    "typeLabel": "Type of site",
+    "types": {
+      "showcase": "Website",
+      "store": "Store",
+      "both": "Both"
+    },
+    "continue": "Continue",
+    "demo": {
+      "store": {
+        "menu": ["Shop", "New in", "About"],
+        "heading": "The collection",
+        "line1": "The new",
+        "line2": "collection is here.",
+        "button": "Discover"
+      },
+      "showcase": {
+        "menu": ["Services", "About", "Contact"],
+        "heading": "Your work",
+        "line1": "Your work,",
+        "line2": "shown at its best.",
+        "button": "Our services"
+      },
+      "both": {
+        "menu": ["Services", "Shop", "About"],
+        "heading": "Welcome",
+        "line1": "Get to know us,",
+        "line2": "then order.",
+        "button": "Visit the store"
+      }
+    },
+    "service": {
+      "advice": {
+        "title": "Advice",
+        "text": "We listen"
+      },
+      "custom": {
+        "title": "Made for you",
+        "text": "Around your needs"
+      },
+      "care": {
+        "title": "Follow-up",
+        "text": "Always here"
+      }
+    },
+    "write": "Contact us",
+    "written": "Message received"
   },
   "contact": {
-    "title": "Contact",
-    "subtitle": "Through the form or by email.",
-    "name": "Name",
-    "email": "Email",
-    "message": "Message",
-    "namePlaceholder": "Your name",
-    "emailPlaceholder": "you{'@'}example.com",
-    "messagePlaceholder": "Your project, in a few lines…",
-    "projectType": "Project type",
-    "projectTypeOptions": {
-      "showcase": "Business website",
-      "shopify": "New Shopify store",
-      "migration": "Migration to Shopify",
-      "theme": "Theme rebuild",
-      "fix": "Fix or improvement",
-      "other": "Something else"
+    "title": "Let's talk about your project.",
+    "titleBrand": "{brand}, let's talk.",
+    "intro": "Five questions, one minute. Your project takes shape on screen.",
+    "progress": "{step} of {total}",
+    "back": "Back",
+    "next": "Continue",
+    "skip": "Skip",
+    "send": "Send my project",
+    "sending": "Sending",
+    "again": "Send another project",
+    "optional": "(optional)",
+    "need": {
+      "title": "What do you need?",
+      "hint": "Pick the closest match.",
+      "options": {
+        "store": "A new store",
+        "showcase": "A business website",
+        "both": "A website with a store",
+        "app": "An internal app",
+        "improve": "Improve my site",
+        "platform": "Switch platforms",
+        "fix": "A fix",
+        "other": "Something else"
+      }
     },
-    "budget": "Estimated budget",
-    "budgetOptions": {
-      "unknown": "Not sure yet",
-      "s": "Under €1,000",
-      "m": "€1,000 – €3,000",
-      "l": "€3,000 – €8,000",
-      "xl": "Over €8,000"
+    "site": {
+      "title": "Which site is it?",
+      "hint": "I'll take a look before I reply.",
+      "label": "Your site address",
+      "placeholder": "mysite.com"
     },
-    "optional": "optional",
-    "select": "Select…",
-    "send": "Send",
-    "sending": "Sending…",
-    "success": "Message sent, thank you.",
-    "error": "That didn't go through. You can email me directly at hudayfa.k.pro{'@'}gmail.com.",
-    "privacy": "Your details are only used to answer your request. They are never sold or used for outreach, and are deleted on request."
+    "ready": {
+      "title": "What do you already have?",
+      "hint": "Pick as many as you like. Nothing yet? No problem, skip this.",
+      "options": {
+        "logo": "A logo",
+        "photos": "Photos",
+        "texts": "The copy",
+        "domain": "A domain name",
+        "design": "A design"
+      }
+    },
+    "idea": {
+      "title": "Tell me about it.",
+      "hint": "One sentence is enough, in your own words.",
+      "label": "Your idea",
+      "placeholder": "For example: a booking page for my salon",
+      "placeholderApp": "For example: a tool to keep track of my clients and their quotes"
+    },
+    "problems": {
+      "title": "What's bothering you today?",
+      "hint": "Pick as many as you like.",
+      "options": {
+        "sales": "It doesn't sell enough",
+        "slow": "It's too slow",
+        "dated": "It looks dated",
+        "bugs": "It has bugs",
+        "hard": "It's hard to manage"
+      }
+    },
+    "goals": {
+      "title": "What matters most?",
+      "hint": "Pick as many as you like.",
+      "options": {
+        "sell": "Selling online",
+        "design": "A beautiful design",
+        "google": "Being found on Google",
+        "leads": "Getting enquiries",
+        "easy": "Managing it easily"
+      }
+    },
+    "uses": {
+      "title": "What should it handle?",
+      "hint": "Pick as many as you like.",
+      "options": {
+        "clients": "Clients",
+        "orders": "Orders",
+        "planning": "Scheduling",
+        "invoices": "Quotes and invoices",
+        "team": "The team"
+      }
+    },
+    "timing": {
+      "title": "When do you need it?",
+      "hint": "A rough idea is enough.",
+      "options": {
+        "asap": "As soon as possible",
+        "month": "Within a month",
+        "quarter": "In 2 or 3 months",
+        "curious": "Just looking into it"
+      }
+    },
+    "who": {
+      "title": "Where should I reply?",
+      "hint": "Last step.",
+      "firstName": "First name",
+      "brand": "Brand",
+      "reach": "Email or WhatsApp",
+      "note": "Anything else to tell me?"
+    },
+    "sent": {
+      "title": "Thank you {name}, your request has been received.",
+      "hint": "You'll get a reply within 24 hours at {reach}."
+    },
+    "error": "That didn't go through. Your answers are still here: try again, or email me at",
+    "screen": {
+      "domain": "your-brand",
+      "idea": "Your idea appears here",
+      "hello": "Hello {name}",
+      "received": "Received"
+    },
+    "mail": {
+      "line": "{label}:",
+      "subject": "New project: {who}",
+      "intro": "New request from devay.dev",
+      "empty": "Not specified",
+      "labels": {
+        "firstName": "First name",
+        "brand": "Brand",
+        "reach": "Reply to",
+        "need": "Need",
+        "site": "Current site",
+        "idea": "The idea",
+        "ready": "Already have",
+        "problems": "What bothers them",
+        "goals": "Priorities",
+        "uses": "To manage",
+        "timing": "Timing",
+        "note": "Extra note"
+      }
+    },
+    "direct": "Rather email me directly?",
+    "privacy": "Your details are only used to answer your request.",
+    "fromDemo": "Already noted"
   },
   "footer": {
-    "role": "Freelance web developer",
+    "role": "Hudayfa Koujdal, freelance web developer.",
+    "top": "Back to top",
     "rights": "All rights reserved."
   }
 }

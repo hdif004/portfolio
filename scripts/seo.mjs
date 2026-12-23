@@ -22,13 +22,13 @@ const TEXT = {
   fr: {
     title: 'Hudayfa Koujdal – Développeur web freelance Shopify',
     description:
-      'Développeur web freelance : migrations, refontes et corrections sur Shopify et WordPress. Six clients depuis novembre 2025.',
+      'Développeur web freelance : boutiques Shopify, sites WordPress et applications internes sur mesure (CRM, outils de gestion). Six clients depuis novembre 2025.',
     ogDescription:
       'Migrations, refontes et corrections sur Shopify et WordPress. Six clients depuis novembre 2025.',
-    imageAlt: 'Hudayfa Koujdal, développeur web freelance – Shopify et WordPress',
+    imageAlt: 'Hudayfa Koujdal, développeur web freelance : boutiques, sites et applications internes',
     jobTitle: 'Développeur web freelance',
     personDescription:
-      'Hudayfa Koujdal est un développeur web freelance. Il réalise des migrations, des refontes et des corrections sur Shopify et WordPress.',
+      'Hudayfa Koujdal est un développeur web freelance. Il réalise des migrations, des refontes et des corrections sur Shopify et WordPress, et propose des applications internes sur mesure, comme un CRM.',
     serviceName: 'Hudayfa Koujdal – Développeur web freelance',
     knowsAbout: [
       'Shopify',
@@ -44,17 +44,18 @@ const TEXT = {
       'Nuxt',
     ],
     serviceType: [
-      'Migration WooCommerce vers Shopify',
-      'Développement de thèmes Shopify en Liquid',
-      'Corrections Shopify',
-      'Refonte WordPress headless',
+      'Création de boutiques en ligne sur mesure',
+      'Migration de boutique, par exemple WooCommerce vers Shopify',
+      'Amélioration de boutiques Shopify : panier et page produit',
       'Création de sites vitrines',
+      'Développement d’applications internes sur mesure, par exemple un CRM',
+      'Dépannage et suivi de boutiques en ligne',
     ],
     university: 'Université de Limoges',
     noscript: {
       heading: 'Hudayfa Koujdal – Développeur web freelance',
       intro:
-        'Hudayfa Koujdal est un développeur web freelance. Il réalise des migrations, des refontes et des corrections sur Shopify et WordPress.',
+        'Hudayfa Koujdal est un développeur web freelance. Il réalise des migrations, des refontes et des corrections sur Shopify et WordPress, et propose des applications internes sur mesure, comme un CRM.',
       contact:
         "Ce portfolio nécessite JavaScript pour l'affichage complet. Vous pouvez me contacter directement :",
     },
@@ -62,13 +63,13 @@ const TEXT = {
   en: {
     title: 'Hudayfa Koujdal – Freelance Shopify web developer',
     description:
-      'Freelance web developer: migrations, redesigns and fixes on Shopify and WordPress. Six clients since November 2025.',
+      'Freelance web developer: Shopify stores, WordPress sites and custom internal apps (CRM, management tools). Six clients since November 2025.',
     ogDescription:
       'Migrations, redesigns and fixes on Shopify and WordPress. Six clients since November 2025.',
-    imageAlt: 'Hudayfa Koujdal, freelance web developer – Shopify and WordPress',
+    imageAlt: 'Hudayfa Koujdal, freelance web developer: stores, websites and internal apps',
     jobTitle: 'Freelance web developer',
     personDescription:
-      'Hudayfa Koujdal is a freelance web developer. He handles migrations, redesigns and fixes on Shopify and WordPress.',
+      'Hudayfa Koujdal is a freelance web developer. He handles migrations, redesigns and fixes on Shopify and WordPress, and offers custom internal apps, such as a CRM.',
     serviceName: 'Hudayfa Koujdal – Freelance web developer',
     knowsAbout: [
       'Shopify',
@@ -84,17 +85,18 @@ const TEXT = {
       'Nuxt',
     ],
     serviceType: [
-      'WooCommerce to Shopify migration',
-      'Shopify theme development in Liquid',
-      'Shopify fixes',
-      'Headless WordPress redesign',
-      'Showcase website development',
+      'Custom online store development',
+      'Store migration, such as WooCommerce to Shopify',
+      'Shopify store improvements: cart and product page',
+      'Business website development',
+      'Custom internal app development, such as a CRM',
+      'Online store fixes and support',
     ],
     university: 'University of Limoges',
     noscript: {
       heading: 'Hudayfa Koujdal – Freelance web developer',
       intro:
-        'Hudayfa Koujdal is a freelance web developer. He handles migrations, redesigns and fixes on Shopify and WordPress.',
+        'Hudayfa Koujdal is a freelance web developer. He handles migrations, redesigns and fixes on Shopify and WordPress, and offers custom internal apps, such as a CRM.',
       contact: 'This portfolio needs JavaScript to display fully. You can contact me directly:',
     },
   },
@@ -173,7 +175,7 @@ export function renderHead(locale) {
     <link rel="alternate" hreflang="fr" href="${PAGES.fr.url}" />
     <link rel="alternate" hreflang="en" href="${PAGES.en.url}" />
     <link rel="alternate" hreflang="x-default" href="${PAGES.fr.url}" />
-    <meta name="theme-color" content="#588157" />
+    <meta name="theme-color" content="#fbfaf6" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Hudayfa Koujdal" />
