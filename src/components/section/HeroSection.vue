@@ -76,7 +76,10 @@ const updateLid = (time) => {
   } else {
     delete scene.dataset.closing
   }
-  scene.style.setProperty('--close', easeInOut(shown).toFixed(4))
+  const close = easeInOut(shown)
+  scene.style.setProperty('--close', close.toFixed(4))
+  // Les cartes sont transparentes à partir de 0,2 (voir .float) : elles ne sont plus cliquables.
+  scene.toggleAttribute('data-cards-hidden', close >= 0.2)
 
   lastTime = shown === target ? 0 : time
   if (shown !== target) requestUpdate()
@@ -202,10 +205,16 @@ onBeforeUnmount(() => {
         <LaptopMockup :intro="intro" @interact="endIntro" />
         <div class="floats">
           <div class="float float-left">
-            <div class="float-in"><HeroCardContent class="float-body" card="stores" /></div>
+            <a class="float-in" href="#projects" @click.prevent="navigateTo('projects')">
+              <HeroCardContent class="float-body" card="stores" />
+              <span class="sr-only">{{ t('hero.seeWork') }}</span>
+            </a>
           </div>
           <div class="float float-right">
-            <div class="float-in"><HeroCardContent class="float-body" card="project" /></div>
+            <a class="float-in" href="#contact" @click.prevent="navigateTo('contact')">
+              <HeroCardContent class="float-body" card="project" />
+              <span class="sr-only">{{ t('hero.contactMe') }}</span>
+            </a>
           </div>
         </div>
       </div>
@@ -322,7 +331,9 @@ onBeforeUnmount(() => {
 
   /* Une fois le laptop ouvert, les cartes glissent de derrière lui : la gauche, puis la droite. */
   .float-in {
+    display: block;
     height: 100%;
+    border-radius: 22px;
     transition: scale 0.35s var(--ease-spring);
     animation: float-in 0.75s cubic-bezier(0.3, 1.3, 0.5, 1) 0.85s backwards;
   }
@@ -351,6 +362,10 @@ onBeforeUnmount(() => {
     box-shadow: var(--shadow-float);
     transform: perspective(700px) translate(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 12px))
       rotateX(calc(var(--my, 0) * -7deg)) rotateY(calc(var(--mx, 0) * 9deg));
+  }
+
+  .scene[data-cards-hidden] .float-in {
+    pointer-events: none;
   }
 
   .float-body:hover {
