@@ -155,7 +155,7 @@
         ]
       },
       "soraali": {
-        "meta": "Fashion brand · June 2026",
+        "meta": "Cosmetics brand · June 2026",
         "title": "Soraali, store fixes",
         "tags": ["Shopify", "Liquid", "Debug"],
         "details": ["Fixed the add-to-cart bugs.", "A one-off job, on the Shopify Horizon theme."]
