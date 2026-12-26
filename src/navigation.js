@@ -1,3 +1,4 @@
+import { LOCALE_PATHS } from './i18n.js'
 import { prefersReducedMotion } from './motion.js'
 import { settleNow } from './settle.js'
 
@@ -11,9 +12,10 @@ import { settleNow } from './settle.js'
 export const SECTIONS = ['hero', 'about', 'projects', 'services', 'contact']
 
 /** Adresse d'une section. Les pages de service n'ont que le contact : le reste est sur l'accueil. */
-export const sectionHref = (id, home) => {
+export const sectionHref = (id, home, locale) => {
   if (home || id === 'contact') return `#${id}`
-  return id === 'hero' ? '/' : `/#${id}`
+  const start = LOCALE_PATHS[locale]
+  return id === 'hero' ? start : `${start}#${id}`
 }
 
 let beforeLeavingHero = null

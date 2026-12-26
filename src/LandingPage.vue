@@ -1,4 +1,5 @@
 <script setup>
+import { provide } from 'vue'
 import { useI18n } from 'vue-i18n'
 import GlideList from './components/GlideList.vue'
 import HeroCardContent from './components/HeroCardContent.vue'
@@ -14,16 +15,19 @@ import ContactSection from './components/section/ContactSection.vue'
 import SiteFooter from './components/section/FooterSection.vue'
 import ProjectsSection from './components/section/ProjectsSection.vue'
 import TryItSection from './components/section/TryItSection.vue'
-import { LANDINGS, landingPath } from './landing.js'
+import { landingPath, landingPaths, landingsIn } from './landing.js'
+import { LOCALE_PATHS } from './i18n.js'
 import { navigateTo } from './navigation.js'
 import { PROJECTS } from './projects.js'
 
-/** Une page de service, en français, avec les mêmes éléments que l'accueil. Textes : `landing.js`. */
+/** Une page de service, avec les mêmes éléments que l'accueil. Textes : `landing.js`. */
 const props = defineProps({
   page: { type: Object, required: true },
 })
 
 const { t } = useI18n()
+const homePath = LOCALE_PATHS[props.page.locale]
+provide('localePaths', landingPaths(props.page))
 
 const SCENES = { store: StoreScene, move: MoveScene, device: DeviceScene }
 
@@ -36,12 +40,12 @@ const workLink = props.page.blocks.some(({ type }) => type === 'projects' || typ
         navigateTo('projects')
       },
     }
-  : { href: '/#projects' }
+  : { href: `${homePath}#projects` }
 
-const others = LANDINGS.filter(({ slug }) => slug !== props.page.slug)
+const others = landingsIn(props.page.locale).filter(({ slug }) => slug !== props.page.slug)
 
-/** Espace insécable avant la ponctuation double. */
-const fr = (text) => text.replace(/ ([?:;!»])/g, '\u00a0$1')
+/** En français, espace insécable avant la ponctuation double. */
+const fr = (text) => (props.page.locale !== 'fr' ? text : text.replace(/ ([?:;!»])/g, '\u00a0$1'))
 
 const faq = props.page.faq.map(([title, text], i) => ({
   id: `q${i}`,
@@ -58,8 +62,8 @@ const faq = props.page.faq.map(([title, text], i) => ({
     <section id="hero" class="hero">
       <div class="wrap hero-grid">
         <div>
-          <nav aria-label="Fil d'Ariane" class="crumbs">
-            <a href="/" class="text-link">Accueil</a>
+          <nav :aria-label="t('landing.breadcrumb')" class="crumbs">
+            <a :href="homePath" class="text-link">{{ t('nav.hero') }}</a>
             <span aria-hidden="true">/</span>
             <span aria-current="page">{{ page.nav }}</span>
           </nav>
@@ -139,8 +143,8 @@ const faq = props.page.faq.map(([title, text], i) => ({
     <section class="section">
       <div class="wrap faq">
         <div v-reveal>
-          <h2 class="title">Questions fréquentes</h2>
-          <p class="also">Voir aussi</p>
+          <h2 class="title">{{ t('landing.faq') }}</h2>
+          <p class="also">{{ t('landing.also') }}</p>
           <ul>
             <li v-for="other in others" :key="other.slug">
               <a :href="landingPath(other)">{{ other.nav }} <span aria-hidden="true">→</span></a>

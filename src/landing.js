@@ -1,5 +1,9 @@
+import { LANDINGS_EN } from './landing.en.js'
+import { ICONS } from './landingIcons.js'
+
 /**
- * Pages de service (en français uniquement) : une URL par recherche visée sur Google.
+ * Pages de service : une URL par recherche visée sur Google. En français ici, en anglais dans
+ * `landing.en.js` ; `id` relie les deux versions d'une même page.
  *
  * Seule source des textes, lue par `LandingPage.vue` et par `scripts/seo.mjs`. N'y mettre que des
  * faits vérifiables : les missions citées viennent de la section Réalisations (`projects.items`).
@@ -7,23 +11,10 @@
  * `scene` : objet interactif du haut de page. `blocks` : sections, dans l'ordre. `need` : réponse
  * déjà choisie dans le formulaire de contact.
  */
-const ICONS = {
-  layout: 'M4 5h16v14H4zM4 10h16M10 10v9',
-  cart: 'M3 4h3l2.5 11h9.500L20.500 8H7M10 19.500h.01M17 19.500h.01',
-  tag: 'M4 4h8l8 8-8 8-8-8zM8.500 8.500h.01',
-  bug: 'M8 9a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0zM3 12h5M16 12h5M5 6l3 3M19 6l-3 3M5 19l3-3M19 19l-3-3',
-  move: 'M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4',
-  star: 'M12 3.500l2.600 5.400 5.900.800-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.800z',
-  key: 'M11 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM11 12h10M17 12v4M21 12v3',
-  plug: 'M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4',
-  brush: 'M14 4l6 6-9 9H5v-6zM12 6l6 6',
-  page: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
-  edit: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
-  bolt: 'M13 3L5 14h6l-1 7 8-11h-6z',
-}
-
-export const LANDINGS = [
+const LANDINGS_FR = [
   {
+    id: 'shopify',
+    locale: 'fr',
     slug: 'developpeur-shopify-freelance',
     nav: 'Développeur Shopify freelance',
     title: 'Développeur Shopify freelance – Hudayfa Koujdal',
@@ -113,6 +104,8 @@ export const LANDINGS = [
     ],
   },
   {
+    id: 'migration',
+    locale: 'fr',
     slug: 'migration-woocommerce-shopify',
     nav: 'Migration WooCommerce vers Shopify',
     title: 'Migration WooCommerce vers Shopify – Hudayfa Koujdal',
@@ -214,6 +207,8 @@ export const LANDINGS = [
     ],
   },
   {
+    id: 'website',
+    locale: 'fr',
     slug: 'creation-site-internet',
     nav: 'Création de site internet',
     title: 'Création de site internet par un freelance – Hudayfa Koujdal',
@@ -283,16 +278,28 @@ export const LANDINGS = [
   },
 ]
 
+export const LANDINGS = [...LANDINGS_FR, ...LANDINGS_EN]
+
 export const landingPath = ({ slug }) => `/${slug}`
 
 export const landingFromPath = (pathname) =>
   LANDINGS.find((page) => landingPath(page) === pathname.replace(/\/$/, ''))
 
+export const landingsIn = (locale) => LANDINGS.filter((page) => page.locale === locale)
+
+/** Adresse de la même page dans chaque langue : `{ fr, en }`. */
+export const landingPaths = ({ id }) =>
+  Object.fromEntries(
+    LANDINGS.filter((page) => page.id === id).map((page) => [page.locale, landingPath(page)]),
+  )
+
 /** Page qui développe un service de la section Services de l'accueil. */
-export const LANDING_BY_SERVICE = {
-  store: LANDINGS[0],
-  sales: LANDINGS[0],
-  support: LANDINGS[0],
-  migration: LANDINGS[1],
-  showcase: LANDINGS[2],
+const BY_SERVICE = {
+  store: 'shopify',
+  sales: 'shopify',
+  support: 'shopify',
+  migration: 'migration',
+  showcase: 'website',
 }
+export const landingForService = (service, locale) =>
+  landingsIn(locale).find(({ id }) => id === BY_SERVICE[service])

@@ -13,11 +13,7 @@ const PRODUCTS = [
   { id: 'classic', price: 45, shape: 'M38 22h24v6.5a30 30 0 1 1-24 0z' },
   { id: 'signature', price: 79, shape: 'M24 42h52l-6 46H30z M38 42c0-24 24-24 24 0', bag: true },
 ]
-const VIEWS = [
-  { id: 'home', label: 'Accueil' },
-  { id: 'product', label: 'Produit' },
-  { id: 'cart', label: 'Panier' },
-]
+const VIEWS = ['home', 'product', 'cart']
 
 const { t, tm, rt } = useI18n()
 const root = ref(null)
@@ -56,12 +52,12 @@ const open = (product) => {
     <div class="window">
       <div class="bar">
         <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span>Votre boutique</span>
+        <span>{{ t('landing.store.name') }}</span>
       </div>
 
       <div class="shop">
         <div class="head">
-          <strong>Votre boutique</strong>
+          <strong>{{ t('landing.store.name') }}</strong>
           <span class="menu" aria-hidden="true"
             ><span v-for="item in tm('try.demo.store.menu')" :key="rt(item)">{{
               rt(item)
@@ -102,7 +98,7 @@ const open = (product) => {
             <div class="info">
               <p class="name">{{ name(chosen) }}</p>
               <p>{{ euros(chosen.price) }}</p>
-              <div class="sizes" role="group" aria-label="Taille">
+              <div class="sizes" role="group" :aria-label="t('landing.store.size')">
                 <button
                   v-for="item in ['S', 'M', 'L']"
                   :key="item"
@@ -113,12 +109,14 @@ const open = (product) => {
                   {{ item }}
                 </button>
               </div>
-              <button type="button" class="cta" @click="addToCart">Ajouter au panier</button>
+              <button type="button" class="cta" @click="addToCart">
+                {{ t('landing.store.add') }}
+              </button>
             </div>
           </div>
 
           <div v-else key="cart" class="view cart">
-            <p class="name">{{ cart.length ? 'Votre panier' : 'Votre panier est vide' }}</p>
+            <p class="name">{{ t(cart.length ? 'landing.store.cart' : 'landing.store.empty') }}</p>
             <ul>
               <li v-for="(product, i) in cart" :key="product.id" :style="{ '--i': i }">
                 <span class="thumb" aria-hidden="true">
@@ -131,22 +129,23 @@ const open = (product) => {
               </li>
             </ul>
             <p v-if="cart.length" class="total">
-              <span>Total</span><strong>{{ euros(total) }}</strong>
+              <span>{{ t('landing.store.total') }}</span
+              ><strong>{{ euros(total) }}</strong>
             </p>
             <button v-else type="button" class="cta" @click="view = 'home'">
-              Voir les produits
+              {{ t('landing.store.browse') }}
             </button>
           </div>
         </Transition>
       </div>
     </div>
 
-    <fieldset class="views" :style="{ '--i': VIEWS.findIndex(({ id }) => id === view) }">
-      <legend class="sr-only">Page de la boutique à afficher</legend>
+    <fieldset class="views" :style="{ '--i': VIEWS.indexOf(view) }">
+      <legend class="sr-only">{{ t('landing.store.choose') }}</legend>
       <span aria-hidden="true" class="pill"></span>
-      <label v-for="{ id, label } in VIEWS" :key="id">
+      <label v-for="id in VIEWS" :key="id">
         <input v-model="view" type="radio" name="store-view" :value="id" class="sr-only" />
-        <span>{{ label }}</span>
+        <span>{{ t(`landing.store.views.${id}`) }}</span>
       </label>
     </fieldset>
   </div>

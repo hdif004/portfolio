@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import GlideList from '../GlideList.vue'
-import { LANDING_BY_SERVICE, landingPath } from '../../landing.js'
+import { landingForService, landingPath } from '../../landing.js'
 import { navigateTo } from '../../navigation.js'
 
 const { t, tm, rt, locale } = useI18n()
@@ -20,7 +20,11 @@ const TOOLS =
   'Shopify, Liquid, JavaScript, WordPress, WooCommerce, Vue.js, Nuxt, React, Tailwind CSS, PHP, Git.'
 
 const items = computed(() =>
-  SERVICES.map((service) => ({ ...service, title: t(`services.items.${service.id}.title`) })),
+  SERVICES.map((service) => ({
+    ...service,
+    title: t(`services.items.${service.id}.title`),
+    page: landingForService(service.id, locale.value),
+  })),
 )
 const tools = ref(null)
 </script>
@@ -55,13 +59,9 @@ const tools = ref(null)
             <a class="btn btn-light" href="#contact" @click.prevent="navigateTo('contact')">{{
               t('services.talk')
             }}</a>
-            <!-- Les pages de service n'existent qu'en français. -->
-            <a
-              v-if="locale === 'fr' && LANDING_BY_SERVICE[item.id]"
-              class="page-link text-link"
-              :href="landingPath(LANDING_BY_SERVICE[item.id])"
-              >{{ LANDING_BY_SERVICE[item.id].nav }}</a
-            >
+            <a v-if="item.page" class="page-link text-link" :href="landingPath(item.page)">{{
+              item.page.nav
+            }}</a>
             <p v-if="item.example">{{ t('services.example', { name: item.example }) }}</p>
           </div>
         </GlideList>

@@ -433,6 +433,59 @@
     "privacy": "Your details are only used to answer your request.",
     "fromDemo": "Already noted"
   },
+  "landing": {
+    "breadcrumb": "Breadcrumb",
+    "faq": "Frequently asked questions",
+    "also": "See also",
+    "store": {
+      "name": "Your store",
+      "views": {
+        "home": "Home",
+        "product": "Product",
+        "cart": "Cart"
+      },
+      "choose": "Store page to show",
+      "size": "Size",
+      "add": "Add to cart",
+      "cart": "Your cart",
+      "empty": "Your cart is empty",
+      "total": "Total",
+      "browse": "See the products"
+    },
+    "editor": {
+      "name": "Theme editor",
+      "preview": "Section preview",
+      "settings": "Section settings",
+      "heading": "Heading",
+      "collection": "The collection",
+      "columns": "Columns",
+      "color": "Colour",
+      "colors": {
+        "green": "Green",
+        "blue": "Blue",
+        "clay": "Clay"
+      },
+      "price": "Prices",
+      "button": "Button",
+      "all": "View all"
+    },
+    "move": {
+      "label": "Products moving from WooCommerce to Shopify",
+      "checks": {
+        "products": "Products",
+        "reviews": "Customer reviews",
+        "urls": "Redirected addresses"
+      },
+      "replay": "Replay"
+    },
+    "device": {
+      "choose": "View the website on",
+      "desktop": "Computer",
+      "mobile": "Phone",
+      "desktopAlt": "The Isaac Alpine website on a computer",
+      "mobileAlt": "The Isaac Alpine website on a phone"
+    }
+  },
   "footer": {
     "role": "Hudayfa Koujdal, freelance web developer.",
     "top": "Back to top",

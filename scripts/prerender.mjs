@@ -8,7 +8,7 @@
  * On produit ces fichiers à partir du même gabarit `dist/index.html` :
  *   - `dist/index.html`    → https://devay.dev/    (français, langue par défaut)
  *   - `dist/en.html`       → https://devay.dev/en  (anglais, servi sans .html grâce à `cleanUrls`)
- *   - `dist/<slug>.html`  → https://devay.dev/<slug>  (pages de `src/landing.js`, en français)
+ *   - `dist/<slug>.html`  → https://devay.dev/<slug>  (pages de `src/landing.js`)
  * Chacun reçoit le HTML de l'application rendu dans sa langue, son `lang`, ses métadonnées et ses
  * balises `hreflang`. Le JavaScript client lit la langue dans l'URL et hydrate ce markup.
  */
@@ -25,7 +25,7 @@ const OUTPUTS = [
   { locale: 'fr', outPath: templatePath },
   { locale: 'en', outPath: resolve(root, 'dist/en.html') },
   ...LANDINGS.map((page) => ({
-    locale: 'fr',
+    locale: page.locale,
     outPath: resolve(root, `dist/${page.slug}.html`),
     page,
   })),

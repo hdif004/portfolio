@@ -33,13 +33,43 @@
   <url>
     <loc>https://devay.dev/developpeur-shopify-freelance</loc>
     <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://devay.dev/developpeur-shopify-freelance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://devay.dev/en/freelance-shopify-developer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://devay.dev/developpeur-shopify-freelance" />
+  </url>
+  <url>
+    <loc>https://devay.dev/en/freelance-shopify-developer</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://devay.dev/developpeur-shopify-freelance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://devay.dev/en/freelance-shopify-developer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://devay.dev/developpeur-shopify-freelance" />
   </url>
   <url>
     <loc>https://devay.dev/migration-woocommerce-shopify</loc>
     <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://devay.dev/migration-woocommerce-shopify" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://devay.dev/en/woocommerce-to-shopify-migration" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://devay.dev/migration-woocommerce-shopify" />
+  </url>
+  <url>
+    <loc>https://devay.dev/en/woocommerce-to-shopify-migration</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://devay.dev/migration-woocommerce-shopify" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://devay.dev/en/woocommerce-to-shopify-migration" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://devay.dev/migration-woocommerce-shopify" />
   </url>
   <url>
     <loc>https://devay.dev/creation-site-internet</loc>
     <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://devay.dev/creation-site-internet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://devay.dev/en/website-development" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://devay.dev/creation-site-internet" />
+  </url>
+  <url>
+    <loc>https://devay.dev/en/website-development</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://devay.dev/creation-site-internet" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://devay.dev/en/website-development" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://devay.dev/creation-site-internet" />
   </url>
 </urlset>

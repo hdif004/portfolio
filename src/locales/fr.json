@@ -436,6 +436,59 @@
     "privacy": "Vos informations servent uniquement à répondre à votre demande.",
     "fromDemo": "Déjà noté"
   },
+  "landing": {
+    "breadcrumb": "Fil d'Ariane",
+    "faq": "Questions fréquentes",
+    "also": "Voir aussi",
+    "store": {
+      "name": "Votre boutique",
+      "views": {
+        "home": "Accueil",
+        "product": "Produit",
+        "cart": "Panier"
+      },
+      "choose": "Page de la boutique à afficher",
+      "size": "Taille",
+      "add": "Ajouter au panier",
+      "cart": "Votre panier",
+      "empty": "Votre panier est vide",
+      "total": "Total",
+      "browse": "Voir les produits"
+    },
+    "editor": {
+      "name": "Éditeur de thème",
+      "preview": "Aperçu de la section",
+      "settings": "Réglages de la section",
+      "heading": "Titre",
+      "collection": "La collection",
+      "columns": "Colonnes",
+      "color": "Couleur",
+      "colors": {
+        "green": "Vert",
+        "blue": "Bleu",
+        "clay": "Terre cuite"
+      },
+      "price": "Prix",
+      "button": "Bouton",
+      "all": "Tout voir"
+    },
+    "move": {
+      "label": "Des produits passent de WooCommerce à Shopify",
+      "checks": {
+        "products": "Produits",
+        "reviews": "Avis clients",
+        "urls": "Adresses redirigées"
+      },
+      "replay": "Rejouer"
+    },
+    "device": {
+      "choose": "Voir le site sur",
+      "desktop": "Ordinateur",
+      "mobile": "Téléphone",
+      "desktopAlt": "Le site Isaac Alpine sur ordinateur",
+      "mobileAlt": "Le site Isaac Alpine sur téléphone"
+    }
+  },
   "footer": {
     "role": "Hudayfa Koujdal, développeur web freelance.",
     "top": "Retour en haut",

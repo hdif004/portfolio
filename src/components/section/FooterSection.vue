@@ -1,6 +1,6 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
-import { LANDINGS, landingPath } from '../../landing.js'
+import { landingPath, landingsIn } from '../../landing.js'
 import { navigateTo, sectionHref, SECTIONS } from '../../navigation.js'
 
 const props = defineProps({
@@ -9,10 +9,11 @@ const props = defineProps({
 })
 
 const { t, locale } = useI18n()
+const hrefOf = (id) => sectionHref(id, props.home, locale.value)
 const year = new Date().getFullYear()
 
 const go = (event, id) => {
-  if (!sectionHref(id, props.home).startsWith('#')) return
+  if (!hrefOf(id).startsWith('#')) return
   event.preventDefault()
   navigateTo(id)
 }
@@ -23,19 +24,14 @@ const go = (event, id) => {
     <div class="wrap content">
       <p class="role">{{ t('footer.role') }}</p>
       <nav :aria-label="t('a11y.footerNav')" class="links">
-        <a
-          v-for="id in SECTIONS.slice(1)"
-          :key="id"
-          :href="sectionHref(id, home)"
-          @click="go($event, id)"
-          >{{ t(`nav.${id}`) }}</a
-        >
+        <a v-for="id in SECTIONS.slice(1)" :key="id" :href="hrefOf(id)" @click="go($event, id)">{{
+          t(`nav.${id}`)
+        }}</a>
         <span class="break"></span>
-        <!-- Les pages de service n'existent qu'en français. -->
-        <template v-if="locale === 'fr'">
-          <a v-for="page in LANDINGS" :key="page.slug" :href="landingPath(page)">{{ page.nav }}</a>
-          <span class="break"></span>
-        </template>
+        <a v-for="page in landingsIn(locale)" :key="page.slug" :href="landingPath(page)">{{
+          page.nav
+        }}</a>
+        <span class="break"></span>
         <a
           href="https://www.linkedin.com/in/hudayfa-koujdal-930068258/"
           target="_blank"

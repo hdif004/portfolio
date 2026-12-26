@@ -15,14 +15,14 @@ const PRODUCTS = [
 ]
 /** Couleur principale et couleur douce, comme dans la démo de l'accueil. */
 const COLORS = [
-  { name: 'Vert', deep: '#2f5d3a', pale: '#e3ebde' },
-  { name: 'Bleu', deep: '#27406b', pale: '#dfe7f3' },
-  { name: 'Terre cuite', deep: '#93452b', pale: '#f5e4db' },
+  { id: 'green', deep: '#2f5d3a', pale: '#e3ebde' },
+  { id: 'blue', deep: '#27406b', pale: '#dfe7f3' },
+  { id: 'clay', deep: '#93452b', pale: '#f5e4db' },
 ]
 
 const { t } = useI18n()
 const root = ref(null)
-const title = ref('La collection')
+const title = ref(t('landing.editor.collection'))
 const columns = ref(3)
 const color = ref(COLORS[0])
 const showPrice = ref(true)
@@ -46,11 +46,11 @@ const { stop } = usePlayOnView(
   >
     <div class="bar">
       <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span>Éditeur de thème</span>
+      <span>{{ t('landing.editor.name') }}</span>
     </div>
 
     <div class="editor">
-      <div class="preview" role="group" aria-label="Aperçu de la section">
+      <div class="preview" role="group" :aria-label="t('landing.editor.preview')">
         <p class="heading">{{ title || '\u00a0' }}</p>
         <TransitionGroup tag="ul" name="tile" class="grid" :style="{ '--columns': columns }">
           <li v-for="product in PRODUCTS.slice(0, columns)" :key="product.id">
@@ -64,18 +64,18 @@ const { stop } = usePlayOnView(
           </li>
         </TransitionGroup>
         <Transition name="tile">
-          <span v-if="showButton" class="all">Tout voir</span>
+          <span v-if="showButton" class="all">{{ t('landing.editor.all') }}</span>
         </Transition>
       </div>
 
-      <div class="panel" role="group" aria-label="Réglages de la section">
+      <div class="panel" role="group" :aria-label="t('landing.editor.settings')">
         <label class="field">
-          <span>Titre</span>
+          <span>{{ t('landing.editor.heading') }}</span>
           <input v-model="title" type="text" maxlength="24" autocomplete="off" />
         </label>
 
         <fieldset class="field">
-          <legend>Colonnes</legend>
+          <legend>{{ t('landing.editor.columns') }}</legend>
           <div class="columns" :style="{ '--i': columns - 1 }">
             <span aria-hidden="true" class="pill"></span>
             <label v-for="n in 3" :key="n">
@@ -92,9 +92,9 @@ const { stop } = usePlayOnView(
         </fieldset>
 
         <fieldset class="field">
-          <legend>Couleur</legend>
+          <legend>{{ t('landing.editor.color') }}</legend>
           <div class="colors">
-            <label v-for="item in COLORS" :key="item.name" :style="{ '--swatch': item.deep }">
+            <label v-for="item in COLORS" :key="item.id" :style="{ '--swatch': item.deep }">
               <input
                 v-model="color"
                 type="radio"
@@ -102,17 +102,17 @@ const { stop } = usePlayOnView(
                 :value="item"
                 class="sr-only"
               />
-              <span class="sr-only">{{ item.name }}</span>
+              <span class="sr-only">{{ t(`landing.editor.colors.${item.id}`) }}</span>
             </label>
           </div>
         </fieldset>
 
         <label class="switch">
-          <span>Prix</span>
+          <span>{{ t('landing.editor.price') }}</span>
           <input v-model="showPrice" type="checkbox" role="switch" />
         </label>
         <label class="switch">
-          <span>Bouton</span>
+          <span>{{ t('landing.editor.button') }}</span>
           <input v-model="showButton" type="checkbox" role="switch" />
         </label>
       </div>

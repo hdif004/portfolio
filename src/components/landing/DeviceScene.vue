@@ -1,12 +1,11 @@
 <script setup>
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { usePlayOnView } from '../../composables/usePlayOnView.js'
 
 /** Un vrai site livré, qui passe de l'ordinateur au téléphone. */
-const MODES = [
-  { id: 'desktop', label: 'Ordinateur' },
-  { id: 'mobile', label: 'Téléphone' },
-]
+const MODES = ['desktop', 'mobile']
+const { t } = useI18n()
 const root = ref(null)
 const mode = ref('desktop')
 
@@ -37,7 +36,7 @@ const { stop } = usePlayOnView(
               /previews/isaac-alpine-desktop.webp     1200w
             "
             sizes="(min-width: 900px) 580px, 90vw"
-            alt="Le site Isaac Alpine sur ordinateur"
+            :alt="t('landing.device.desktopAlt')"
             width="1200"
             height="750"
             :aria-hidden="mode !== 'desktop'"
@@ -45,7 +44,7 @@ const { stop } = usePlayOnView(
           <img
             class="mobile"
             src="/previews/isaac-alpine-mobile.webp"
-            alt="Le site Isaac Alpine sur téléphone"
+            :alt="t('landing.device.mobileAlt')"
             width="390"
             height="844"
             :aria-hidden="mode !== 'mobile'"
@@ -54,10 +53,10 @@ const { stop } = usePlayOnView(
       </div>
     </div>
 
-    <fieldset class="modes" :style="{ '--i': MODES.findIndex(({ id }) => id === mode) }">
-      <legend class="sr-only">Voir le site sur</legend>
+    <fieldset class="modes" :style="{ '--i': MODES.indexOf(mode) }">
+      <legend class="sr-only">{{ t('landing.device.choose') }}</legend>
       <span aria-hidden="true" class="pill"></span>
-      <label v-for="{ id, label } in MODES" :key="id">
+      <label v-for="id in MODES" :key="id">
         <input
           v-model="mode"
           type="radio"
@@ -66,7 +65,7 @@ const { stop } = usePlayOnView(
           class="sr-only"
           @change="stop"
         />
-        <span>{{ label }}</span>
+        <span>{{ t(`landing.device.${id}`) }}</span>
       </label>
     </fieldset>
   </div>

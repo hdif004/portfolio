@@ -1,5 +1,5 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref, useId } from 'vue'
+import { inject, onBeforeUnmount, onMounted, ref, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { LOCALE_PATHS } from '../i18n.js'
 
@@ -11,6 +11,9 @@ defineProps({
   /** Dans le menu mobile : les langues s'ouvrent à côté du globe, pas en dessous. */
   inline: { type: Boolean, default: false },
 })
+
+/** Les pages de service indiquent leurs propres adresses ; sinon, celles de l'accueil. */
+const paths = inject('localePaths', LOCALE_PATHS)
 
 const NAMES = { fr: 'Français', en: 'English' }
 
@@ -79,7 +82,7 @@ onBeforeUnmount(() => {
     </button>
     <Transition name="choices">
       <ul v-show="open" :id="id" class="choices">
-        <li v-for="(path, code) in LOCALE_PATHS" :key="code">
+        <li v-for="(path, code) in paths" :key="code">
           <a
             :href="path"
             :hreflang="code"

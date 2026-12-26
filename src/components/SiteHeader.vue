@@ -10,7 +10,8 @@ const props = defineProps({
   home: { type: Boolean, default: true },
 })
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const hrefOf = (id) => sectionHref(id, props.home, locale.value)
 
 /** Le logo ramène à l'accueil et le bouton vert au contact : inutile de les répéter ici. */
 const NAV = ['about', 'projects', 'services']
@@ -21,7 +22,7 @@ const logo = ref(null)
 
 const go = (event, id) => {
   open.value = false
-  if (!sectionHref(id, props.home).startsWith('#')) return
+  if (!hrefOf(id).startsWith('#')) return
   event.preventDefault()
   navigateTo(id)
 }
@@ -111,7 +112,7 @@ onBeforeUnmount(() => {
   >
     <div class="bar">
       <a
-        :href="sectionHref('hero', home)"
+        :href="hrefOf('hero')"
         class="logo"
         :aria-label="t('brand')"
         @click="go($event, 'hero')"
@@ -131,7 +132,7 @@ onBeforeUnmount(() => {
         <a
           v-for="id in NAV"
           :key="id"
-          :href="sectionHref(id, home)"
+          :href="hrefOf(id)"
           :data-id="id"
           :aria-current="active === id ? 'true' : undefined"
           @pointerenter="movePill(id)"
@@ -165,7 +166,7 @@ onBeforeUnmount(() => {
         <a
           v-for="(id, i) in SECTIONS"
           :key="id"
-          :href="sectionHref(id, home)"
+          :href="hrefOf(id)"
           :style="{ '--i': i }"
           @click="go($event, id)"
           >{{ t(`nav.${id}`) }}</a

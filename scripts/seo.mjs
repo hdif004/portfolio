@@ -5,7 +5,7 @@
  * son propre `canonical` et les deux pages se référencent mutuellement via `hreflang`, pour que
  * Google indexe les deux versions et serve la bonne selon la langue de l'internaute.
  */
-import { landingPath } from '../src/landing.js'
+import { landingPath, landingPaths } from '../src/landing.js'
 
 export const SITE = 'https://devay.dev'
 
@@ -224,7 +224,10 @@ export function renderHead(locale) {
 /** Balises SEO d'une page de service (voir `src/landing.js`). */
 export function renderLandingHead(landing) {
   const url = `${SITE}${landingPath(landing)}`
-  const image = PAGES.fr.image
+  const home = PAGES[landing.locale]
+  const other = landing.locale === 'fr' ? PAGES.en : PAGES.fr
+  const paths = landingPaths(landing)
+  const image = home.image
   const a = escapeAttr
   const person = {
     '@type': 'Person',
@@ -241,7 +244,7 @@ export function renderLandingHead(landing) {
         url,
         name: landing.title,
         description: landing.description,
-        inLanguage: PAGES.fr.inLanguage,
+        inLanguage: home.inLanguage,
         isPartOf: { '@id': `${SITE}/#website` },
         author: person,
       },
@@ -257,7 +260,7 @@ export function renderLandingHead(landing) {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE}/` },
+          { '@type': 'ListItem', position: 1, name: landing.locale === 'fr' ? 'Accueil' : 'Home', item: home.url },
           { '@type': 'ListItem', position: 2, name: landing.nav, item: url },
         ],
       },
@@ -269,6 +272,9 @@ export function renderLandingHead(landing) {
     <meta name="author" content="Hudayfa Koujdal" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="${url}" />
+    <link rel="alternate" hreflang="fr" href="${SITE}${paths.fr}" />
+    <link rel="alternate" hreflang="en" href="${SITE}${paths.en}" />
+    <link rel="alternate" hreflang="x-default" href="${SITE}${paths.fr}" />
     <meta name="theme-color" content="#fbfaf6" />
 
     <meta property="og:type" content="website" />
@@ -279,8 +285,9 @@ export function renderLandingHead(landing) {
     <meta property="og:image" content="${image}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="${a(TEXT.fr.imageAlt)}" />
-    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:image:alt" content="${a(TEXT[landing.locale].imageAlt)}" />
+    <meta property="og:locale" content="${home.ogLocale}" />
+    <meta property="og:locale:alternate" content="${other.ogLocale}" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>`

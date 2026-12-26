@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { siShopify } from 'simple-icons'
 import { usePlayOnView } from '../../composables/usePlayOnView.js'
 
@@ -15,8 +16,9 @@ const TILES = Array.from({ length: 6 }, (_, i) => ({
   row: Math.floor(i / 3),
 }))
 /** Ce qui suit les produits, une fois arrivés. */
-const CHECKS = ['Produits', 'Avis clients', 'Adresses redirigées']
+const CHECKS = ['products', 'reviews', 'urls']
 
+const { t } = useI18n()
 const root = ref(null)
 const moved = ref(0)
 const checked = ref(0)
@@ -39,7 +41,7 @@ const { play } = usePlayOnView(
 
 <template>
   <div ref="root" class="scene">
-    <div class="board" role="img" aria-label="Des produits passent de WooCommerce à Shopify">
+    <div class="board" role="img" :aria-label="t('landing.move.label')">
       <div class="window old">
         <div class="bar">WooCommerce</div>
         <span v-for="n in 6" :key="n" class="slot"></span>
@@ -63,12 +65,12 @@ const { play } = usePlayOnView(
 
     <div class="foot">
       <ul class="checks">
-        <li v-for="(label, i) in CHECKS" :key="label" :class="{ 'is-on': i < checked }">
+        <li v-for="(id, i) in CHECKS" :key="id" :class="{ 'is-on': i < checked }">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-          {{ label }}
+          {{ t(`landing.move.checks.${id}`) }}
         </li>
       </ul>
-      <button type="button" class="replay" @click="play">Rejouer</button>
+      <button type="button" class="replay" @click="play">{{ t('landing.move.replay') }}</button>
     </div>
   </div>
 </template>
