@@ -3,22 +3,9 @@ import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ProjectDetail from '../ProjectDetail.vue'
 import ProjectVisual from '../ProjectVisual.vue'
+import { PROJECTS } from '../../projects.js'
 
 const { t, tm, rt } = useI18n()
-
-/**
- * Uniquement des missions livrées pour des clients. `id` : textes dans les fichiers de langue.
- * `preview` : captures `public/previews/<preview>-desktop.webp` et `-mobile.webp`, générées par
- * `npm run screenshots` (les boutiques Shopify refusent d'être affichées dans une iframe).
- */
-const projects = [
-  { id: 'isaac', host: 'isaac-alpine.com', preview: 'isaac-alpine' },
-  { id: 'amadal', host: 'amadal.ma', preview: 'amadal' },
-  { id: 'santibe', host: 'santibe.fr', preview: 'santibe' },
-  { id: 'soliferme', host: 'soliferme.fr', preview: 'soliferme' },
-  { id: 'soraali', host: 'soraali.com', preview: 'soraali' },
-  { id: 'mudaparis', host: 'mudaparis.com', preview: 'mudaparis' },
-].map((project) => ({ ...project, link: `https://${project.host}` }))
 
 const detail = ref(null)
 const openDetail = (project, event) =>
@@ -34,7 +21,7 @@ const openDetail = (project, event) =>
       <!-- Mobile : carrousel au doigt. À partir de la tablette : grille de deux colonnes. -->
       <ul class="list">
         <li
-          v-for="(project, i) in projects"
+          v-for="(project, i) in PROJECTS"
           :key="project.id"
           v-reveal="{ from: i % 2 ? 'riseAlt' : 'rise', delay: (i % 2) * 130 }"
         >

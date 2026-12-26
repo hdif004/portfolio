@@ -6,7 +6,7 @@
 >
   <url>
     <loc>https://devay.dev/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://devay.dev/" />
@@ -19,7 +19,7 @@
   </url>
   <url>
     <loc>https://devay.dev/en</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://devay.dev/" />
@@ -29,5 +29,17 @@
       <image:loc>https://devay.dev/og-image-en.jpg</image:loc>
       <image:title>Hudayfa Koujdal – Freelance Shopify web developer</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://devay.dev/developpeur-shopify-freelance</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://devay.dev/migration-woocommerce-shopify</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://devay.dev/creation-site-internet</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>

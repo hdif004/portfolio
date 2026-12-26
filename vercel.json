@@ -7,6 +7,12 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.devay.dev" }],
+      "destination": "https://devay.dev/:path*",
+      "permanent": true
+    },
+    {
       "source": "/portfolio",
       "destination": "/",
       "permanent": true

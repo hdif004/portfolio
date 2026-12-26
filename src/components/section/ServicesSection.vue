@@ -2,9 +2,10 @@
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { prefersReducedMotion } from '../../motion.js'
+import { LANDING_BY_SERVICE, landingPath } from '../../landing.js'
 import { navigateTo } from '../../navigation.js'
 
-const { t, tm, rt } = useI18n()
+const { t, tm, rt, locale } = useI18n()
 
 const SERVICES = [
   { id: 'store', example: 'Soliferme' },
@@ -138,6 +139,13 @@ const pick = async (id) => {
                       href="#contact"
                       @click.prevent="navigateTo('contact')"
                       >{{ t('services.talk') }}</a
+                    >
+                    <!-- Les pages de service n'existent qu'en français. -->
+                    <a
+                      v-if="locale === 'fr' && LANDING_BY_SERVICE[id]"
+                      class="page-link text-link"
+                      :href="landingPath(LANDING_BY_SERVICE[id])"
+                      >{{ LANDING_BY_SERVICE[id].nav }}</a
                     >
                     <p v-if="example">{{ t('services.example', { name: example }) }}</p>
                   </div>
@@ -374,6 +382,13 @@ h3 button {
   font-size: 14px;
 }
 
+.page-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
 .tools {
   margin-top: 28px;
   color: var(--color-ink-soft);
@@ -388,6 +403,7 @@ h3 button {
 @media (min-width: 640px) {
   .foot {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 24px;
   }

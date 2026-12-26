@@ -5,16 +5,35 @@
  * son propre `canonical` et les deux pages se référencent mutuellement via `hreflang`, pour que
  * Google indexe les deux versions et serve la bonne selon la langue de l'internaute.
  */
+import { landingPath } from '../src/landing.js'
+
 export const SITE = 'https://devay.dev'
 
 export const PAGES = {
-  fr: { path: '/', url: `${SITE}/`, image: `${SITE}/og-image.jpg`, htmlLang: 'fr', ogLocale: 'fr_FR', inLanguage: 'fr-FR' },
-  en: { path: '/en', url: `${SITE}/en`, image: `${SITE}/og-image-en.jpg`, htmlLang: 'en', ogLocale: 'en_US', inLanguage: 'en' },
+  fr: {
+    path: '/',
+    url: `${SITE}/`,
+    image: `${SITE}/og-image.jpg`,
+    htmlLang: 'fr',
+    ogLocale: 'fr_FR',
+    inLanguage: 'fr-FR',
+  },
+  en: {
+    path: '/en',
+    url: `${SITE}/en`,
+    image: `${SITE}/og-image-en.jpg`,
+    htmlLang: 'en',
+    ogLocale: 'en_US',
+    inLanguage: 'en',
+  },
 }
 
 const SAME_AS = [
   'https://github.com/hdif004',
   'https://www.linkedin.com/in/hudayfa-koujdal-930068258/',
+  'https://www.codeur.com/-hudayfak',
+  'https://www.collective.work/profile/hudayfa-koujdal',
+  'https://contra.com/hudayfa_koujdal_wasfbpje',
 ]
 const EMAIL = 'mailto:hudayfa.k.pro@gmail.com'
 
@@ -22,10 +41,11 @@ const TEXT = {
   fr: {
     title: 'Hudayfa Koujdal – Développeur web freelance Shopify',
     description:
-      'Développeur web freelance : boutiques Shopify, sites WordPress et applications internes sur mesure (CRM, outils de gestion). Six clients depuis novembre 2025.',
+      'Hudayfa Koujdal, développeur web freelance : boutiques Shopify, sites WordPress et applications internes sur mesure. Six clients depuis novembre 2025.',
     ogDescription:
       'Migrations, refontes et corrections sur Shopify et WordPress. Six clients depuis novembre 2025.',
-    imageAlt: 'Hudayfa Koujdal, développeur web freelance : boutiques, sites et applications internes',
+    imageAlt:
+      'Hudayfa Koujdal, développeur web freelance : boutiques, sites et applications internes',
     jobTitle: 'Développeur web freelance',
     personDescription:
       'Hudayfa Koujdal est un développeur web freelance. Il réalise des migrations, des refontes et des corrections sur Shopify et WordPress, et propose des applications internes sur mesure, comme un CRM.',
@@ -63,7 +83,7 @@ const TEXT = {
   en: {
     title: 'Hudayfa Koujdal – Freelance Shopify web developer',
     description:
-      'Freelance web developer: Shopify stores, WordPress sites and custom internal apps (CRM, management tools). Six clients since November 2025.',
+      'Hudayfa Koujdal, freelance web developer: Shopify stores, WordPress sites and custom internal apps. Six clients since November 2025.',
     ogDescription:
       'Migrations, redesigns and fixes on Shopify and WordPress. Six clients since November 2025.',
     imageAlt: 'Hudayfa Koujdal, freelance web developer: stores, websites and internal apps',
@@ -115,7 +135,9 @@ function jsonLd(locale) {
         '@type': 'Person',
         '@id': `${SITE}/#hudayfa`,
         name: 'Hudayfa Koujdal',
-        url: page.url,
+        givenName: 'Hudayfa',
+        familyName: 'Koujdal',
+        url: `${SITE}/`,
         image: page.image,
         email: EMAIL,
         jobTitle: t.jobTitle,
@@ -143,18 +165,19 @@ function jsonLd(locale) {
         '@id': `${SITE}/#website`,
         url: `${SITE}/`,
         name: 'Hudayfa Koujdal',
+        alternateName: 'DevAy',
         inLanguage: [PAGES.fr.inLanguage, PAGES.en.inLanguage],
         publisher: { '@id': `${SITE}/#hudayfa` },
       },
       {
-        '@type': 'WebPage',
+        '@type': 'ProfilePage',
         '@id': `${page.url}#webpage`,
         url: page.url,
         name: t.title,
         description: t.description,
         inLanguage: page.inLanguage,
         isPartOf: { '@id': `${SITE}/#website` },
-        about: { '@id': `${SITE}/#hudayfa` },
+        mainEntity: { '@id': `${SITE}/#hudayfa` },
       },
     ],
   }
@@ -196,6 +219,71 @@ export function renderHead(locale) {
     <meta name="twitter:image:alt" content="${a(t.imageAlt)}" />
 
     <script type="application/ld+json">${JSON.stringify(jsonLd(locale)).replace(/</g, '\\u003c')}</script>`
+}
+
+/** Balises SEO d'une page de service (voir `src/landing.js`). */
+export function renderLandingHead(landing) {
+  const url = `${SITE}${landingPath(landing)}`
+  const image = PAGES.fr.image
+  const a = escapeAttr
+  const person = {
+    '@type': 'Person',
+    '@id': `${SITE}/#hudayfa`,
+    name: 'Hudayfa Koujdal',
+    url: `${SITE}/`,
+  }
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: landing.title,
+        description: landing.description,
+        inLanguage: PAGES.fr.inLanguage,
+        isPartOf: { '@id': `${SITE}/#website` },
+        author: person,
+      },
+      {
+        '@type': 'Service',
+        '@id': `${url}#service`,
+        url,
+        name: landing.h1,
+        serviceType: landing.serviceType,
+        description: landing.description,
+        provider: { '@id': `${SITE}/#hudayfa` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE}/` },
+          { '@type': 'ListItem', position: 2, name: landing.nav, item: url },
+        ],
+      },
+    ],
+  }
+
+  return `<title>${a(landing.title)}</title>
+    <meta name="description" content="${a(landing.description)}" />
+    <meta name="author" content="Hudayfa Koujdal" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="${url}" />
+    <meta name="theme-color" content="#fbfaf6" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hudayfa Koujdal" />
+    <meta property="og:url" content="${url}" />
+    <meta property="og:title" content="${a(landing.title)}" />
+    <meta property="og:description" content="${a(landing.description)}" />
+    <meta property="og:image" content="${image}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${a(TEXT.fr.imageAlt)}" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>`
 }
 
 /** Contenu de secours affiché sans JavaScript. */

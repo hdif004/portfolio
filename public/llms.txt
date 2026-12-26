@@ -15,6 +15,12 @@
 - Application interne sur mesure : CRM, suivi des commandes, tableaux de bord.
 - Dépannage et suivi : bugs Liquid et JavaScript, ajustements, optimisation.
 
+## Pages
+
+- Développeur Shopify freelance : https://devay.dev/developpeur-shopify-freelance
+- Migration WooCommerce vers Shopify : https://devay.dev/migration-woocommerce-shopify
+- Création de site internet : https://devay.dev/creation-site-internet
+
 ## Réalisations
 
 - **Mudaparis** (novembre 2025) — migration WooCommerce → Shopify d'une marque de tenues

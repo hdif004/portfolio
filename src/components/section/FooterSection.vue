@@ -1,9 +1,21 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
+import { LANDINGS, landingPath } from '../../landing.js'
 import { navigateTo, SECTIONS } from '../../navigation.js'
 
-const { t } = useI18n()
+const props = defineProps({
+  /** Hors de l'accueil, les liens de section ramènent à la page d'accueil. */
+  home: { type: Boolean, default: true },
+})
+
+const { t, locale } = useI18n()
 const year = new Date().getFullYear()
+
+const go = (event, id) => {
+  if (!props.home) return
+  event.preventDefault()
+  navigateTo(id)
+}
 </script>
 
 <template>
@@ -14,11 +26,16 @@ const year = new Date().getFullYear()
         <a
           v-for="id in SECTIONS.slice(1)"
           :key="id"
-          :href="`#${id}`"
-          @click.prevent="navigateTo(id)"
+          :href="home ? `#${id}` : `/#${id}`"
+          @click="go($event, id)"
           >{{ t(`nav.${id}`) }}</a
         >
         <span class="break"></span>
+        <!-- Les pages de service n'existent qu'en français. -->
+        <template v-if="locale === 'fr'">
+          <a v-for="page in LANDINGS" :key="page.slug" :href="landingPath(page)">{{ page.nav }}</a>
+          <span class="break"></span>
+        </template>
         <a
           href="https://www.linkedin.com/in/hudayfa-koujdal-930068258/"
           target="_blank"
@@ -26,7 +43,7 @@ const year = new Date().getFullYear()
           >LinkedIn</a
         >
         <a href="https://github.com/hdif004" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="#top" @click.prevent="navigateTo('hero')">{{ t('footer.top') }}</a>
+        <a v-if="home" href="#top" @click="go($event, 'hero')">{{ t('footer.top') }}</a>
       </nav>
       <p class="rights">© {{ year }} Hudayfa Koujdal. {{ t('footer.rights') }}</p>
     </div>
@@ -91,7 +108,7 @@ const year = new Date().getFullYear()
   }
 
   .content {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
     align-items: center;
     gap: 28px;
   }

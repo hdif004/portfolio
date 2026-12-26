@@ -2,7 +2,9 @@
 import './assets/main.css'
 import { createApp, createSSRApp } from 'vue'
 import App from './App.vue'
+import LandingPage from './LandingPage.vue'
 import { createAppI18n, detectLocale } from './i18n'
+import { landingFromPath } from './landing.js'
 import { pauseOffscreen } from './directives/pauseOffscreen'
 import { reveal } from './directives/reveal'
 import { tilt } from './directives/tilt'
@@ -20,7 +22,9 @@ try {
 const root = document.getElementById('app')
 const create = root.hasChildNodes() ? createSSRApp : createApp
 
-create(App)
+const page = landingFromPath(window.location.pathname)
+
+create(page ? LandingPage : App, page && { page })
   .use(createAppI18n(detectLocale()))
   .directive('pause-offscreen', pauseOffscreen)
   .directive('reveal', reveal)
