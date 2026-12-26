@@ -3,73 +3,112 @@
  *
  * Seule source des textes, lue par `LandingPage.vue` et par `scripts/seo.mjs`. N'y mettre que des
  * faits vérifiables : les missions citées viennent de la section Réalisations (`projects.items`).
+ *
+ * `scene` : objet interactif du haut de page. `blocks` : sections, dans l'ordre. `need` : réponse
+ * déjà choisie dans le formulaire de contact.
  */
+const ICONS = {
+  layout: 'M4 5h16v14H4zM4 10h16M10 10v9',
+  cart: 'M3 4h3l2.5 11h9.500L20.500 8H7M10 19.500h.01M17 19.500h.01',
+  tag: 'M4 4h8l8 8-8 8-8-8zM8.500 8.500h.01',
+  bug: 'M8 9a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0zM3 12h5M16 12h5M5 6l3 3M19 6l-3 3M5 19l3-3M19 19l-3-3',
+  move: 'M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4',
+  star: 'M12 3.500l2.600 5.400 5.900.800-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.800z',
+  key: 'M11 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM11 12h10M17 12v4M21 12v3',
+  plug: 'M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4',
+  brush: 'M14 4l6 6-9 9H5v-6zM12 6l6 6',
+  page: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
+  edit: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
+  bolt: 'M13 3L5 14h6l-1 7 8-11h-6z',
+}
+
 export const LANDINGS = [
   {
     slug: 'developpeur-shopify-freelance',
     nav: 'Développeur Shopify freelance',
     title: 'Développeur Shopify freelance – Hudayfa Koujdal',
     description:
-      'Hudayfa Koujdal, développeur Shopify freelance : thème Liquid, page produit, panier, correction de bugs et migration. Quatre boutiques Shopify à voir.',
+      'Hudayfa Koujdal, développeur Shopify freelance : création de boutique, thème sur mesure, correction de bugs et migration. Quatre boutiques Shopify à voir.',
     serviceType: 'Développement Shopify',
     h1: 'Développeur Shopify freelance',
-    intro: [
-      "Je suis Hudayfa Koujdal, développeur web freelance. J'interviens sur le code des boutiques Shopify : créer une page à partir d'une maquette, refaire un panier, corriger un bug ou reprendre une boutique venue d'une autre plateforme.",
-      "Depuis novembre 2025, j'ai travaillé sur quatre boutiques Shopify. Elles sont présentées plus bas, avec ce que j'ai fait sur chacune.",
-    ],
-    sections: [
+    intro:
+      'Je suis Hudayfa Koujdal. Je crée des boutiques Shopify, je fais évoluer celles qui existent et je corrige ce qui ne marche pas, directement dans le code du thème.',
+    scene: 'store',
+    need: 'store',
+    blocks: [
       {
-        title: 'Ce que je peux faire sur votre boutique',
-        list: [
+        type: 'cards',
+        eyebrow: 'Votre boutique',
+        title: 'Ce que je peux faire pour vous',
+        items: [
           [
-            'Intégrer une maquette',
-            "Votre page d'accueil ou votre page produit, développée en Liquid à partir du design que vous fournissez.",
+            ICONS.layout,
+            'Créer votre boutique',
+            "De la maquette à la mise en ligne, avec des sections réglables depuis l'éditeur.",
           ],
           [
-            'Retravailler le panier',
-            'Panier latéral, barre de progression vers la livraison offerte, suggestions de produits.',
+            ICONS.brush,
+            'Faire évoluer le thème',
+            "Page d'accueil, page produit, collections, panier : on reprend ce qui doit l'être, sans tout refaire.",
           ],
           [
-            'Modifier la page produit',
-            'Ajouter, déplacer ou transformer des blocs quand les réglages du thème ne suffisent plus.',
+            ICONS.plug,
+            'Ajouter une fonctionnalité',
+            'Développée sur mesure quand les réglages du thème ne suffisent plus.',
           ],
           [
+            ICONS.bug,
             'Corriger un bug',
-            'Un ajout au panier qui ne marche plus, un affichage cassé, une erreur JavaScript.',
+            'Un bouton qui ne répond plus, un affichage cassé, une erreur JavaScript.',
           ],
           [
+            ICONS.move,
             'Migrer vers Shopify',
             'Produits, collections, avis clients et redirections depuis WooCommerce.',
           ],
         ],
       },
       {
-        title: 'Du code dans le thème plutôt qu’une application de plus',
-        paragraphs: [
-          "Beaucoup de fonctions peuvent être développées directement dans le thème. C'est ce que j'ai fait pour Sàntibé : la barre de livraison offerte et les suggestions du panier fonctionnent sans application tierce, donc sans abonnement supplémentaire pour elles.",
-          "Ce n'est pas toujours le bon choix. Pour des besoins comme les abonnements ou un programme de fidélité, une application existante est souvent plus raisonnable qu'un développement sur mesure.",
-        ],
+        type: 'projects',
+        subtitle: 'Quatre boutiques Shopify depuis novembre 2025.',
+        ids: ['santibe', 'soliferme', 'soraali', 'mudaparis'],
+        notes: {
+          santibe: 'La refonte du panier : son interface et son parcours.',
+          soliferme: "Toute la page d'accueil, réalisée à partir d'une maquette fournie.",
+          soraali: "La correction des bugs à l'ajout au panier.",
+          mudaparis:
+            'Plus de 100 produits transférés de WooCommerce, avec les avis et les redirections.',
+        },
       },
       {
-        title: 'Le thème Horizon',
+        type: 'editor',
+        title: 'Tout se règle depuis votre éditeur Shopify',
         paragraphs: [
-          "Horizon est un thème gratuit de Shopify, construit avec des blocs que l'on peut imbriquer. Je l'ai utilisé pour Soliferme, Soraali et Mudaparis : intégration d'une page d'accueil, correction de l'ajout au panier et configuration du thème après une migration.",
+          "Chaque section que je code est pensée pour l'éditeur de thème. Vous aviez trois colonnes et vous n'en voulez plus que deux ? Vous le changez vous-même, sans toucher au code et sans m'appeler.",
+          'Colonnes, couleurs, textes, images, boutons, ordre des blocs, éléments à afficher ou à masquer : votre boutique évolue avec vous.',
         ],
       },
     ],
-    projects: ['santibe', 'soliferme', 'soraali', 'mudaparis'],
     faq: [
+      [
+        'Pourrai-je modifier ma boutique moi-même ?',
+        "Oui, et pas seulement les textes et les photos. Je prévois les réglages de chaque section dans l'éditeur Shopify : nombre de colonnes, couleurs, ordre des blocs, éléments à afficher ou non.",
+      ],
       [
         'Pouvez-vous intervenir sur une boutique déjà en ligne ?',
         "Oui. Les modifications se préparent sur une copie du thème. Vous les vérifiez avec un lien d'aperçu, puis on publie.",
       ],
       [
+        'Travaillez-vous avec le thème Horizon ?',
+        "Oui. J'y intègre des maquettes, j'ajoute des fonctions, je corrige des bugs et je le configure après une migration.",
+      ],
+      [
         'Prenez-vous les petites missions ?',
-        "Oui. Pour Soraali, par exemple, il s'agissait uniquement de corriger des bugs à l'ajout au panier.",
+        'Oui. Corriger un seul bug ou modifier un seul bloc, cela me va aussi.',
       ],
       [
         'Combien coûte une intervention ?',
-        "Cela dépend du travail demandé, je n'affiche donc pas de prix au hasard. Décrivez votre besoin dans le formulaire, avec l'adresse de votre boutique : je la regarde avant de vous répondre.",
+        "Cela dépend du travail demandé. Donnez-moi l'adresse de votre boutique dans le formulaire : je la regarde avant de vous répondre.",
       ],
     ],
   },
@@ -78,59 +117,87 @@ export const LANDINGS = [
     nav: 'Migration WooCommerce vers Shopify',
     title: 'Migration WooCommerce vers Shopify – Hudayfa Koujdal',
     description:
-      "Migration de WooCommerce vers Shopify par un développeur freelance : produits, collections, avis et redirections 301. L'exemple de la boutique Mudaparis.",
+      'Migration de WooCommerce vers Shopify par un développeur freelance : produits, collections, avis et redirections 301. Votre boutique reste ouverte.',
     serviceType: 'Migration WooCommerce vers Shopify',
     h1: 'Migration WooCommerce vers Shopify',
-    intro: [
-      "Changer de plateforme, ce n'est pas seulement copier des produits. Il faut aussi reprendre les collections, les avis et les images, puis rediriger chaque ancienne adresse pour que vos clients et Google retrouvent vos pages.",
-      "Je suis Hudayfa Koujdal, développeur web freelance. J'ai réalisé cette migration pour Mudaparis, une marque de tenues traditionnelles marocaines pour hommes.",
-    ],
-    sections: [
+    intro:
+      'Je suis Hudayfa Koujdal, développeur web freelance. Je transfère vos produits, vos collections et vos avis, puis je redirige chaque ancienne adresse pour que vos clients et Google vous retrouvent.',
+    scene: 'move',
+    need: 'platform',
+    blocks: [
       {
-        title: 'L’exemple de Mudaparis',
-        paragraphs: [
-          'La boutique est passée de WooCommerce à Shopify en novembre 2025. Voici ce qui a été fait :',
-        ],
-        list: [
+        type: 'cards',
+        eyebrow: 'Votre boutique',
+        title: 'Ce que je déménage pour vous',
+        items: [
           [
-            'Le catalogue',
-            'Plus de 100 produits et plus de dix collections transférés, par export CSV et script.',
+            ICONS.tag,
+            'Les produits',
+            'Fiches, prix, variantes et images, par export et par script quand le catalogue est grand.',
           ],
-          ['Les avis clients', 'Repris eux aussi, pour ne pas repartir de zéro.'],
-          ['Les adresses', 'Toutes les anciennes URL redirigées en 301 vers les nouvelles pages.'],
-          ['Le thème', 'Configuration du thème Shopify Horizon.'],
-        ],
-      },
-      {
-        title: 'Pourquoi les redirections comptent autant',
-        paragraphs: [
-          "Shopify impose la forme de ses adresses : un produit se trouve toujours sous /products/ et une collection sous /collections/. Les adresses de WooCommerce sont différentes, donc presque toutes vos pages changent d'URL.",
-          "Sans redirection, un lien partagé, un favori ou un résultat Google mène à une page d'erreur. Une redirection 301 envoie le visiteur au bon endroit et indique à Google que la page a déménagé. Des variations de positions restent possibles pendant quelques semaines, même quand tout est bien fait.",
-        ],
-      },
-      {
-        title: 'Ce qu’il faut vérifier avant de commencer',
-        list: [
           [
+            ICONS.layout,
+            'Les collections',
+            'Vos catégories deviennent des collections Shopify, avec les bons produits dedans.',
+          ],
+          [
+            ICONS.star,
+            'Les avis clients',
+            'Ils suivent vos produits : vous ne repartez pas de zéro.',
+          ],
+          [ICONS.move, 'Les adresses', 'Chaque ancienne page est redirigée vers la nouvelle.'],
+        ],
+      },
+      {
+        type: 'code',
+        title: 'Chaque ancienne adresse mène au bon endroit',
+        paragraphs: [
+          'Shopify impose la forme de ses adresses : un produit est toujours sous /products/, une collection sous /collections/. Presque toutes vos pages changent donc d’URL.',
+          'Une redirection 301 envoie le visiteur sur la bonne page et prévient Google du déménagement. Vos positions peuvent bouger quelques semaines, même quand tout est bien fait.',
+        ],
+        file: 'redirections (exemple)',
+        lines: [
+          [['/produit/tunique-verte']],
+          [['  301 → '], ['/products/tunique-verte', 1]],
+          [['/categorie-produit/tuniques']],
+          [['  301 → '], ['/collections/tuniques', 1]],
+          [['/a-propos']],
+          [['  301 → '], ['/pages/a-propos', 1]],
+        ],
+      },
+      {
+        type: 'cards',
+        eyebrow: 'Avant de commencer',
+        title: 'Ce qui ne se transfère pas tout seul',
+        items: [
+          [
+            ICONS.key,
             'Les mots de passe',
-            'Ils ne se transfèrent pas vers Shopify. Vos clients devront réactiver leur compte ou se connecter avec un code reçu par e-mail.',
+            'Vos clients devront réactiver leur compte ou se connecter avec un code reçu par e-mail.',
           ],
           [
+            ICONS.plug,
             'Les extensions',
-            'Une extension WooCommerce ne fonctionne pas sur Shopify. Il faut lister celles que vous utilisez et décider lesquelles remplacer.',
+            'Celles de WooCommerce ne marchent pas sur Shopify. On décide ensemble lesquelles remplacer.',
           ],
           [
+            ICONS.brush,
             'Le design',
-            'Un thème WordPress ne se transfère pas non plus. La boutique est remontée sur un thème Shopify.',
+            'Un thème WordPress ne se transfère pas : la boutique est remontée sur un thème Shopify.',
           ],
           [
-            'Les articles et pages',
-            'Le contenu du blog et des pages doit être repris, puis redirigé comme les produits.',
+            ICONS.page,
+            'Les articles et les pages',
+            'Leur contenu est à reprendre, puis à rediriger comme les produits.',
           ],
         ],
       },
+      {
+        type: 'case',
+        id: 'mudaparis',
+        text: 'Une marque de tenues traditionnelles marocaines pour hommes, passée de WooCommerce à Shopify.',
+      },
     ],
-    projects: ['mudaparis'],
     faq: [
       [
         'Ma boutique sera-t-elle fermée pendant la migration ?',
@@ -142,7 +209,7 @@ export const LANDINGS = [
       ],
       [
         'Combien coûte une migration ?',
-        "Le nombre de produits, les extensions à remplacer et le design font varier le travail. Envoyez-moi l'adresse de votre boutique, je la regarde avant de vous répondre.",
+        "Le nombre de produits, les extensions à remplacer et le design font varier le travail. Donnez-moi l'adresse de votre boutique : je la regarde avant de vous répondre.",
       ],
     ],
   },
@@ -153,49 +220,53 @@ export const LANDINGS = [
     description:
       'Création et refonte de site internet par Hudayfa Koujdal, développeur freelance : design, développement Nuxt ou WordPress, vitesse et référencement.',
     serviceType: 'Création de site internet',
-    h1: 'Création de site internet par un développeur freelance',
-    intro: [
-      "Je suis Hudayfa Koujdal, développeur web freelance. Je crée et je refais des sites vitrines : un site qui présente votre activité clairement, s'affiche vite et permet de vous contacter.",
-      'Vous parlez directement à la personne qui développe votre site, du premier message aux ajustements après la mise en ligne.',
-    ],
-    sections: [
+    h1: 'Création de site internet sur mesure',
+    intro:
+      "Je suis Hudayfa Koujdal, développeur web freelance. Je crée des sites qui présentent votre activité clairement, s'affichent vite et vous apportent des demandes. Vous parlez directement à la personne qui développe le vôtre.",
+    scene: 'device',
+    need: 'showcase',
+    blocks: [
       {
-        title: 'Deux sites, deux besoins différents',
-        list: [
-          [
-            'Isaac Alpine, un site créé de zéro',
-            "Un service de chauffeurs privés à Genève et dans les Alpes. J'ai conçu le design et développé le site avec Nuxt, en français et en anglais, avec une page par destination et un formulaire de demande de réservation. J'ai aussi créé la fiche Google de l'entreprise.",
-          ],
-          [
-            'Amadal, une refonte',
-            "Une entreprise de systèmes d'irrigation. Le site est développé en React et relié à WordPress, pour que le client modifie lui-même son contenu. La page d'accueil s'affiche en moins d'une seconde, mesurée avec PageSpeed Insights.",
-          ],
-        ],
+        type: 'projects',
+        sand: true,
+        subtitle: 'Un site créé de zéro et une refonte.',
+        ids: ['isaac', 'amadal'],
+        notes: {
+          isaac:
+            'Design et développement complets, en français et en anglais, avec une page par destination et un formulaire de réservation.',
+          amadal:
+            "Un site React relié à WordPress, que le client modifie lui-même. L'accueil s'affiche en moins d'une seconde (PageSpeed Insights).",
+        },
       },
+      { type: 'try' },
       {
-        title: 'Quelle technique pour votre site ?',
-        list: [
+        type: 'cards',
+        eyebrow: 'Quelle technique ?',
+        title: 'On choisit selon votre usage',
+        items: [
           [
-            'Vous modifiez souvent le contenu',
-            'WordPress vous donne un espace d’administration. Il peut être relié à un site développé à part, comme pour Amadal.',
+            ICONS.edit,
+            'Vous modifiez souvent',
+            "WordPress vous donne un espace d'administration. Il peut être relié à un site développé à part, comme pour Amadal.",
           ],
           [
+            ICONS.bolt,
             'Le contenu change peu',
             'Un site en Nuxt est léger et rapide, sans extensions à mettre à jour.',
           ],
-          ['Vous vendez des produits', 'Shopify gère le paiement, les commandes et le stock.'],
-        ],
-      },
-      {
-        title: 'Le référencement, dès la construction',
-        paragraphs: [
-          "Une page par service ou par destination, des titres clairs, un site rapide et lisible sur mobile, un plan du site pour Google : ces bases se posent pendant le développement. Pour une activité locale, la fiche Google de l'entreprise compte aussi beaucoup.",
-          'Cela ne garantit pas la première place. Elle dépend aussi de vos concurrents, de vos contenus et des sites qui parlent de vous.',
+          [
+            ICONS.cart,
+            'Vous vendez en ligne',
+            'Shopify gère le paiement, les commandes et le stock.',
+          ],
         ],
       },
     ],
-    projects: ['isaac', 'amadal'],
     faq: [
+      [
+        'Mon site sera-t-il bien référencé ?',
+        'Les bases sont posées pendant le développement : une page par service, des titres clairs, un site rapide et un plan du site pour Google. La première place, elle, dépend aussi de vos concurrents et des sites qui parlent de vous.',
+      ],
       [
         'Que faut-il préparer ?',
         "Rien d'obligatoire pour en parler. Si vous avez déjà un logo, des photos, des textes, un nom de domaine ou une maquette, dites-le-moi dans le formulaire.",
@@ -206,7 +277,7 @@ export const LANDINGS = [
       ],
       [
         'Combien coûte un site ?',
-        'Cela dépend du nombre de pages, des langues et des fonctions. Racontez-moi votre projet en quelques lignes et je vous réponds sous 24 heures.',
+        'Cela dépend du nombre de pages, des langues et des fonctions. Racontez-moi votre projet et je vous réponds sous 24 heures.',
       ],
     ],
   },

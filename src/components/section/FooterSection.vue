@@ -1,7 +1,7 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
 import { LANDINGS, landingPath } from '../../landing.js'
-import { navigateTo, SECTIONS } from '../../navigation.js'
+import { navigateTo, sectionHref, SECTIONS } from '../../navigation.js'
 
 const props = defineProps({
   /** Hors de l'accueil, les liens de section ramènent à la page d'accueil. */
@@ -12,7 +12,7 @@ const { t, locale } = useI18n()
 const year = new Date().getFullYear()
 
 const go = (event, id) => {
-  if (!props.home) return
+  if (!sectionHref(id, props.home).startsWith('#')) return
   event.preventDefault()
   navigateTo(id)
 }
@@ -26,7 +26,7 @@ const go = (event, id) => {
         <a
           v-for="id in SECTIONS.slice(1)"
           :key="id"
-          :href="home ? `#${id}` : `/#${id}`"
+          :href="sectionHref(id, home)"
           @click="go($event, id)"
           >{{ t(`nav.${id}`) }}</a
         >
@@ -43,7 +43,7 @@ const go = (event, id) => {
           >LinkedIn</a
         >
         <a href="https://github.com/hdif004" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a v-if="home" href="#top" @click="go($event, 'hero')">{{ t('footer.top') }}</a>
+        <a href="#top" @click.prevent="navigateTo('hero')">{{ t('footer.top') }}</a>
       </nav>
       <p class="rights">© {{ year }} Hudayfa Koujdal. {{ t('footer.rights') }}</p>
     </div>

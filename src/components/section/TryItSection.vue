@@ -5,6 +5,11 @@ import { lead } from '../../composables/useLead.js'
 import { prefersReducedMotion } from '../../motion.js'
 import { navigateTo } from '../../navigation.js'
 
+const props = defineProps({
+  /** Type de site choisi à l'arrivée. */
+  initial: { type: String, default: 'store' },
+})
+
 const { t, tm, rt } = useI18n()
 
 const PALETTES = [
@@ -44,7 +49,7 @@ const TYPES = {
 }
 const TYPE_IDS = Object.keys(TYPES)
 
-const type = ref('store')
+const type = ref(props.initial)
 const demo = computed(() => TYPES[type.value])
 const demoText = (key) => t(`try.demo.${type.value}.${key}`)
 const menu = computed(() => tm(`try.demo.${type.value}.menu`).map((item) => rt(item)))

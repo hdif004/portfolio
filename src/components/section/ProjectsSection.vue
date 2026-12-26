@@ -5,7 +5,19 @@ import ProjectDetail from '../ProjectDetail.vue'
 import ProjectVisual from '../ProjectVisual.vue'
 import { PROJECTS } from '../../projects.js'
 
+const props = defineProps({
+  /** Pages de service : seulement ces projets, dans cet ordre. */
+  ids: { type: Array, default: null },
+  subtitle: { type: String, default: '' },
+  /** Une phrase par projet (`id` → texte), sous les étiquettes. */
+  notes: { type: Object, default: () => ({}) },
+})
+
 const { t, tm, rt } = useI18n()
+
+const projects = props.ids
+  ? props.ids.map((id) => PROJECTS.find((project) => project.id === id))
+  : PROJECTS
 
 const detail = ref(null)
 const openDetail = (project, event) =>
@@ -16,12 +28,12 @@ const openDetail = (project, event) =>
   <section id="projects" class="section">
     <div class="wrap">
       <h2 v-reveal class="title">{{ t('projects.title') }}</h2>
-      <p v-reveal="{ delay: 80 }" class="subtitle">{{ t('projects.subtitle') }}</p>
+      <p v-reveal="{ delay: 80 }" class="subtitle">{{ subtitle || t('projects.subtitle') }}</p>
 
       <!-- Mobile : carrousel au doigt. À partir de la tablette : grille de deux colonnes. -->
       <ul class="list">
         <li
-          v-for="(project, i) in PROJECTS"
+          v-for="(project, i) in projects"
           :key="project.id"
           v-reveal="{ from: i % 2 ? 'riseAlt' : 'rise', delay: (i % 2) * 130 }"
         >
@@ -39,6 +51,7 @@ const openDetail = (project, event) =>
                   {{ rt(tag) }}
                 </li>
               </ul>
+              <p v-if="notes[project.id]" class="note">{{ notes[project.id] }}</p>
               <div class="links">
                 <!-- Le bouton couvre toute la carte ; le lien vers le site passe au-dessus. -->
                 <button type="button" class="more" @click="openDetail(project, $event)">
@@ -62,7 +75,7 @@ const openDetail = (project, event) =>
 
       <p v-pause-offscreen class="swipe">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-        {{ t('projects.swipe') }}
+        {{ t(ids ? 'projects.swipeSome' : 'projects.swipe') }}
       </p>
     </div>
 
@@ -149,6 +162,13 @@ h3 {
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 8px;
+}
+
+.note {
+  margin: 4px 0 8px;
+  color: var(--color-ink-soft);
+  font-size: 15px;
+  line-height: 1.55;
 }
 
 .links {

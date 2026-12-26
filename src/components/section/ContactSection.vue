@@ -10,6 +10,11 @@ const EMAIL = 'hudayfa.k.pro@gmail.com'
 /** Le temps de voir son choix se colorer avant de passer à la question suivante. */
 const AUTO_NEXT_DELAY = 320
 
+const props = defineProps({
+  /** Besoin déjà choisi à l'arrivée, selon la page. */
+  need: { type: String, default: '' },
+})
+
 const { t } = useI18n()
 const {
   answers,
@@ -25,6 +30,8 @@ const {
   send,
   reset,
 } = useProjectForm()
+
+if (props.need) setNeed(props.need)
 
 const heading = ref(null)
 const layout = ref(null)

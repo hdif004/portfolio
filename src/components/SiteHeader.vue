@@ -3,7 +3,12 @@ import { nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import LanguagePicker from './LanguagePicker.vue'
 import LogoDevay from './LogoDevay.vue'
-import { navigateTo, SECTIONS } from '../navigation.js'
+import { navigateTo, sectionHref, SECTIONS } from '../navigation.js'
+
+const props = defineProps({
+  /** Faux sur les pages de service : les liens ramènent à l'accueil. */
+  home: { type: Boolean, default: true },
+})
 
 const { t } = useI18n()
 
@@ -14,8 +19,10 @@ const open = ref(false)
 const burger = ref(null)
 const logo = ref(null)
 
-const go = (id) => {
+const go = (event, id) => {
   open.value = false
+  if (!sectionHref(id, props.home).startsWith('#')) return
+  event.preventDefault()
   navigateTo(id)
 }
 
@@ -72,6 +79,8 @@ onMounted(() => {
   window.addEventListener('focusin', onFocus)
   onScroll()
 
+  if (!props.home) return
+
   // Section qui passe au milieu de l'écran.
   observer = new IntersectionObserver(
     (entries) => {
@@ -102,10 +111,10 @@ onBeforeUnmount(() => {
   >
     <div class="bar">
       <a
-        href="#hero"
+        :href="sectionHref('hero', home)"
         class="logo"
         :aria-label="t('brand')"
-        @click.prevent="go('hero')"
+        @click="go($event, 'hero')"
         @pointerenter="$event.pointerType === 'mouse' && logo.cut()"
         @focus="$event.target.matches(':focus-visible') && logo.cut()"
       >
@@ -122,18 +131,18 @@ onBeforeUnmount(() => {
         <a
           v-for="id in NAV"
           :key="id"
-          :href="`#${id}`"
+          :href="sectionHref(id, home)"
           :data-id="id"
           :aria-current="active === id ? 'true' : undefined"
           @pointerenter="movePill(id)"
-          @click.prevent="go(id)"
+          @click="go($event, id)"
           >{{ t(`nav.${id}`) }}</a
         >
       </nav>
 
       <div class="actions">
         <LanguagePicker class="lang" />
-        <a class="btn btn-primary start" href="#contact" @click.prevent="go('contact')">{{
+        <a class="btn btn-primary start" href="#contact" @click="go($event, 'contact')">{{
           t('nav.start')
         }}</a>
         <button
@@ -156,9 +165,9 @@ onBeforeUnmount(() => {
         <a
           v-for="(id, i) in SECTIONS"
           :key="id"
-          :href="`#${id}`"
+          :href="sectionHref(id, home)"
           :style="{ '--i': i }"
-          @click.prevent="go(id)"
+          @click="go($event, id)"
           >{{ t(`nav.${id}`) }}</a
         >
         <LanguagePicker inline class="menu-lang" :style="{ '--i': SECTIONS.length }" />

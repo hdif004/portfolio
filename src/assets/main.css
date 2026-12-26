@@ -230,6 +230,13 @@
   }
 }
 
+/* D'une page à l'autre, un fondu : on reste sur le même site. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 /* Directive v-pause-offscreen : les animations en boucle s'arrêtent hors de l'écran. */
 .is-offscreen,
 .is-offscreen *,

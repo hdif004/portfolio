@@ -1,5 +1,6 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
+import IconCard from '../IconCard.vue'
 import { navigateTo } from '../../navigation.js'
 
 const { t } = useI18n()
@@ -31,15 +32,11 @@ const promises = [
       <ul class="promises">
         <li v-for="(promise, i) in promises" :key="promise.id" class="promise-item">
           <div v-reveal="{ from: 'deal', delay: i * 140 }">
-            <div v-tilt class="card promise">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path :d="promise.icon" /></svg>
-              </span>
-              <div>
-                <h3>{{ t(`about.promises.${promise.id}.title`) }}</h3>
-                <p>{{ t(`about.promises.${promise.id}.text`) }}</p>
-              </div>
-            </div>
+            <IconCard
+              :icon="promise.icon"
+              :title="t(`about.promises.${promise.id}.title`)"
+              :text="t(`about.promises.${promise.id}.text`)"
+            />
           </div>
         </li>
       </ul>
@@ -79,38 +76,8 @@ const promises = [
   gap: 14px;
 }
 
-.promise {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  padding: 20px;
-  box-shadow: var(--shadow-soft);
-  transform: perspective(800px) rotate(calc(var(--r) * (1 - var(--on, 0))))
-    rotateX(calc(var(--ty, 0) * -5deg)) rotateY(calc(var(--tx, 0) * 6deg));
-  transition:
-    transform 0.4s var(--ease-out),
-    border-color 0.2s;
-}
-
 .promise-item {
   --r: -1.5deg;
-}
-
-/* Au survol, la carte se redresse, suit la souris et son icône s'anime. */
-@media (hover: hover) {
-  .promise:hover {
-    --on: 1;
-    border-color: var(--color-green);
-  }
-
-  .promise:hover .icon {
-    background: var(--color-green);
-    transform: rotate(-8deg) scale(1.1);
-  }
-
-  .promise:hover .icon svg {
-    stroke: #fff;
-  }
 }
 
 .promise-item:nth-child(2) {
@@ -119,41 +86,6 @@ const promises = [
 
 .promise-item:nth-child(3) {
   --r: -1deg;
-}
-
-.icon {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--color-green-pale);
-  transition:
-    background-color 0.25s,
-    transform 0.35s var(--ease-spring);
-}
-
-.icon svg {
-  width: 22px;
-  fill: none;
-  stroke: var(--color-green);
-  transition: stroke 0.25s;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-h3 {
-  font-size: 17px;
-  font-weight: 700;
-}
-
-.promise p {
-  margin-top: 4px;
-  color: var(--color-ink-soft);
-  font-size: 15px;
-  line-height: 1.55;
 }
 
 .actions {
@@ -214,20 +146,12 @@ h3 {
     font-size: 18px;
   }
 
-  .promise {
-    padding: 24px 26px;
-  }
-
   .promise-item:nth-child(2) {
     margin-left: 48px;
   }
 
   .promise-item:nth-child(3) {
     margin-left: 16px;
-  }
-
-  h3 {
-    font-size: 18px;
   }
 }
 </style>

@@ -10,6 +10,12 @@ import { settleNow } from './settle.js'
 /** Sections du menu, dans l'ordre de la page. */
 export const SECTIONS = ['hero', 'about', 'projects', 'services', 'contact']
 
+/** Adresse d'une section. Les pages de service n'ont que le contact : le reste est sur l'accueil. */
+export const sectionHref = (id, home) => {
+  if (home || id === 'contact') return `#${id}`
+  return id === 'hero' ? '/' : `/#${id}`
+}
+
 let beforeLeavingHero = null
 
 /** Enregistre (ou retire, avec `null`) la fonction asynchrone à jouer avant la navigation. */
