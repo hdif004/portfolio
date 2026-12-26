@@ -7,9 +7,9 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.devay.dev" }],
-      "destination": "https://devay.dev/:path*",
+      "destination": "https://devay.dev/$1",
       "permanent": true
     },
     {
